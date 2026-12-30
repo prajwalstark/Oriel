@@ -475,7 +475,8 @@ public final class HomeActivity extends Activity {
             List<WindowsApps.App> first = new ArrayList<>();
             for (WindowsApps.App a : programs) if (a.pinned > 0) first.add(a);
             first.sort((x, y) -> Integer.compare(x.pinned, y.pinned));
-            for (WindowsApps.App a : programs) if (a.pinned == 0 && first.size() < MOST_PROGRAMS) first.add(a);
+            for (WindowsApps.App a : programs) if (a.pinned == 0 && Programs.isOne(a.target)) first.add(a);
+            for (WindowsApps.App a : programs) if (a.pinned == 0 && !Programs.isOne(a.target) && first.size() < MOST_PROGRAMS) first.add(a);
             int columns = getResources().getConfiguration().screenWidthDp >= WIDE ? 8 : 4;
             LinearLayout grid = ui.column();
             grid.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(8));

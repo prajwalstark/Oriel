@@ -27,6 +27,9 @@ goto done
 rd /s /q vlc 2>nul
 %Z% x -y -bso0 -bsp1 vlc.7z -ovlc || goto failed
 md "%ProgramFiles%\VideoLAN" 2>nul
+rem Open, its program cannot be deleted, and then the rest of it has to stay, too.
+del /q "%ProgramFiles%\VideoLAN\VLC\vlc.exe" 2>nul
+if exist "%ProgramFiles%\VideoLAN\VLC\vlc.exe" goto failed
 rd /s /q "%ProgramFiles%\VideoLAN\VLC" 2>nul
 for /d %%d in (vlc\*) do move "%%d" "%ProgramFiles%\VideoLAN\VLC" >nul
 if not exist "%ProgramFiles%\VideoLAN\VLC\vlc.exe" goto failed
@@ -58,6 +61,8 @@ echo   4 of 4
 %Z% x -y -bso0 -bsp1 chrome\chrome.7z -ochrome || goto failed
 del chrome\chrome.7z
 md "%ProgramFiles%\Google\Chrome" 2>nul
+del /q "%ProgramFiles%\Google\Chrome\Application\chrome.exe" 2>nul
+if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" goto failed
 rd /s /q "%ProgramFiles%\Google\Chrome\Application" 2>nul
 move chrome\Chrome-bin "%ProgramFiles%\Google\Chrome\Application" >nul
 if not exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" goto failed

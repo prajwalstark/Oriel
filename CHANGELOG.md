@@ -15,8 +15,9 @@ The first version, made from PocketNT 0.3.3 and what came after it up to commit 
 - **A log viewer** that shows what matters first.
 - **Settings in a file,** to take to another phone. Values that are out of range or unknown are left out.
 - **Light and dark** in one new set of colours, for the whole app.
-- **Get programs says how it went.** It never opens a setup wizard; before, its small window closed without a word, or stayed behind others. Now the app
-  says when a program is installed, with a button that opens it, and when it did not work. A download also gets installed if the desktop screen was closed meanwhile.
+- **Get programs says how it went.** Installing has no window in Windows, so nothing was to be seen after the download. Now the app shows that it installs,
+  says when that is done, with a button that opens the program, and when it did not work. It asks to close a program before that is installed again, because VLC would
+  lose its files otherwise. A download also gets installed if the desktop screen was closed meanwhile. The home screen shows these programs before others.
 
 **Changed**
 

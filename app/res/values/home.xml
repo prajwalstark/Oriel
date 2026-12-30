@@ -35,11 +35,14 @@
     <string name="programs_none">No programs listed yet</string>
     <string name="program_installing">Installing %1$s. This can take a minute.</string>
     <string name="program_no_wizard">No setup window opens. The app tells you when it\'s ready.</string>
-    <string name="program_slow">%1$s is taking very long to install. Look for the \"Installing\" window in Windows.</string>
+    <string name="program_slow">%1$s is taking very long to install. If it doesn\'t appear in Start, try again.</string>
+    <string name="program_hide">Hide</string>
+    <string name="program_close">Close %1$s first</string>
+    <string name="program_close_about">It\'s open in Windows, so its files can\'t be replaced.</string>
     <string name="program_ready">%1$s is installed</string>
     <string name="program_ready_about">You\'ll find it on the desktop and in Start.</string>
     <string name="program_open">Open</string>
-    <string name="program_not_ready">The download arrived, but it couldn\'t be installed. Check that the phone has enough free space, then try again.</string>
+    <string name="program_not_ready">The download arrived, but it couldn\'t be installed. Close %1$s if it\'s open, check that the phone has enough free space, then try again.</string>
     <string name="programs_all">All programs</string>
     <string name="programs_get_about">Browsers, editors, players and more</string>
     <string name="storage_taken">%1$s used by Oriel and Windows</string>

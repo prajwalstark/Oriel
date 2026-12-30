@@ -76,6 +76,14 @@ final class Programs {
         else all.ask(SEVEN_ZIP, go);  // the shell installs what was downloaded (shell/files.cpp)
     }
 
+    /** Whether it is one of these: who gets a program wants to find it. */
+    static boolean isOne(String target) {
+        String t = target.replace('\\', '/').toLowerCase(java.util.Locale.ROOT);
+        for (Program[] some : new Program[][] {BASICS, EVERYDAY})
+            for (Program p : some) if (p != SEVEN_ZIP && t.endsWith("/program files/" + p.exe.toLowerCase(java.util.Locale.ROOT))) return true;
+        return false;
+    }
+
     private boolean has(Program p) {
         return new File(root, "Program Files/" + p.exe).isFile();
     }
@@ -152,6 +160,11 @@ final class Programs {
 
     @SuppressWarnings("deprecation")
     private void get(Program p, Runnable then) {
+        if (has(p) && isOpen(p)) {  // its files cannot be replaced then, and some would be gone
+            new AlertDialog.Builder(a).setTitle(a.getString(R.string.program_close, p.name)).setMessage(R.string.program_close_about)
+                    .setPositiveButton(R.string.net_retry, (d, w) -> get(p, then)).setNegativeButton(R.string.cancel, null).show();
+            return;
+        }
         if (root.getUsableSpace() < (p.needs + p.mb) * 1_000_000L) {
             fail(p, a.getString(R.string.program_space, p.needs + p.mb));
             return;
@@ -201,9 +214,9 @@ final class Programs {
                         say(R.string.program_failed, p);
                         return;
                     }
-                    begin(p);
+                    android.app.Dialog told = begin(p);
                     Session.get(a).link().start(CMD + run);
-                    follow(p);
+                    follow(p, told);
                     return;
                 }
                 shown.dismiss();
@@ -216,9 +229,9 @@ final class Programs {
                 }
                 if (then != null) then.run();
                 else {
-                    begin(p);
+                    android.app.Dialog told = begin(p);
                     a.launch(CMD + run);
-                    follow(p);
+                    follow(p, told);
                 }
             });
         }, "pocketnt-program").start();
@@ -233,10 +246,34 @@ final class Programs {
         return new File(root, "ProgramData/PocketNT/" + p.id + "." + how);
     }
 
-    private void begin(Program p) {
+    private static boolean isOpen(Session session, Program p) {
+        String exe = p == SEVEN_ZIP ? "7zFM.exe" : p.exe.substring(p.exe.lastIndexOf('/') + 1);
+        for (Session.Window w : session.windows()) if (w.file().equalsIgnoreCase(exe)) return true;
+        return false;
+    }
+
+    private boolean isOpen(Program p) {
+        Session session = Session.get(a);
+        return session.running() && isOpen(session, p);
+    }
+
+    /** What shows that it is being installed, null if that was only said. */
+    @SuppressWarnings("deprecation")
+    private android.app.Dialog begin(Program p) {
         mark(p, "done").delete();
         mark(p, "failed").delete();
-        say(R.string.program_installing, p);
+        if (a.isDestroyed() || a.isFinishing() || !a.isShown()) {
+            say(R.string.program_installing, p);
+            return null;
+        }
+        ProgressDialog d = new ProgressDialog(a);
+        d.setTitle(p.name);
+        d.setMessage(a.getString(R.string.program_installing, p.name));
+        d.setIndeterminate(true);
+        d.setCanceledOnTouchOutside(false);
+        d.setButton(AlertDialog.BUTTON_NEGATIVE, a.getString(R.string.program_hide), (x, w) -> { });
+        d.show();
+        return d;
     }
 
     /** A line that is seen from anywhere, also when the desktop is not in front. */
@@ -252,23 +289,32 @@ final class Programs {
         a.launch(p.id.equals("chrome") ? exe + "\t--no-first-run\t--no-default-browser-check" : exe);
     }
 
-    /** get.cmd has a window that closes by itself, and may be behind others. So the app says when it is done, or did not work. */
-    private void follow(Program p) {
+    /** get.cmd has no window: what a program that is started from here writes goes nowhere. So the app says when it is done, or did not work. */
+    private void follow(Program p, android.app.Dialog told) {
         Context app = a.getApplicationContext();
         android.os.Handler main = new android.os.Handler(app.getMainLooper());
         main.postDelayed(new Runnable() {
             private int seconds;
+
+            private void gone() {
+                if (told != null && told.isShowing() && !a.isDestroyed()) told.dismiss();
+            }
 
             @Override
             public void run() {
                 boolean done = mark(p, "done").isFile(), failed = mark(p, "failed").isFile();
                 if (!done && !failed) {
                     seconds++;
-                    if (!Session.get(app).running() && seconds > STARTING) say(R.string.program_failed, p);  // Windows was closed over it
-                    else if (seconds >= LONGEST) say(R.string.program_slow, p);
-                    else main.postDelayed(this, 1000);
+                    boolean ended = !Session.get(app).running() && seconds > STARTING;
+                    if (!ended && seconds < LONGEST) {
+                        main.postDelayed(this, 1000);
+                        return;
+                    }
+                    gone();
+                    say(ended ? R.string.program_failed : R.string.program_slow, p);  // ended: Windows was closed over it
                     return;
                 }
+                gone();
                 boolean there = done && has(p);
                 if (there) Session.get(app).listPrograms();
                 if (a.isDestroyed() || a.isFinishing() || !a.isShown()) {
@@ -278,7 +324,7 @@ final class Programs {
                 AlertDialog.Builder b = new AlertDialog.Builder(a).setNegativeButton(R.string.close, null);
                 if (there) b.setTitle(a.getString(R.string.program_ready, p.name)).setMessage(R.string.program_ready_about)
                         .setPositiveButton(R.string.program_open, (d, w) -> open(p));
-                else b.setTitle(a.getString(R.string.program_failed, p.name)).setMessage(R.string.program_not_ready)
+                else b.setTitle(a.getString(R.string.program_failed, p.name)).setMessage(a.getString(R.string.program_not_ready, p.name))
                         .setPositiveButton(R.string.net_retry, (d, w) -> get(p, null));
                 b.show();
             }
