@@ -6,7 +6,7 @@ This takes a macOS or Linux computer with the Android NDK, SDK build tools, CMak
 [Zig](https://ziglang.org), Python 3 and a JDK.
 
 ```bash
-git clone https://github.com/everettjf/PocketNT.git && cd PocketNT
+git clone https://github.com/prajwalstark/Oriel.git && cd Oriel
 ```
 
 | Script | Builds |
@@ -17,17 +17,17 @@ git clone https://github.com/everettjf/PocketNT.git && cd PocketNT
 | `./scripts/build_apk.sh` | the app, with all of the above; run it last |
 
 ```bash
-adb install -r build-apk/PocketNT.apk
+adb install -r build-apk/Oriel.apk
 ```
 
 A newer APK brings its own shell, graphics driver and audio library along; the Windows files stay.
-`POCKETNT_RELEASE=1` makes the APK of a release, which cannot be debugged; `scripts/sign_apk.sh` then signs it with the
+`ORIEL_RELEASE=1` makes the APK of a release, which cannot be debugged; `scripts/sign_apk.sh` then signs it with the
 releases' key, which only the maintainer has.
-`POCKETNT_APP_ID=com.pocketnt.app.test` makes an app that can be installed beside the usual one, with a Windows of its own.
+`ORIEL_APP_ID=org.oriel.app.test` makes an app that can be installed beside the usual one, with a Windows of its own.
 
 ## The root filesystem
 
-To work on PocketNT itself it is quicker to run it from a shell than in the app. The C: drive is then made on the
+To work on the engine itself it is quicker to run it from a shell than in the app. The C: drive is then made on the
 computer. This needs `wimlib-imagex` and an `.esd` or `.wim` file ([where to get it](windows-image.md)); from an ISO, take
 `sources/install.wim`. Set `--lang` to the language of the image, and `--index` to the edition. The driver and the
 shell built above go into it.
@@ -40,20 +40,20 @@ This takes about 4 GB. With `--small` it takes about 600 MB and has console prog
 the image's Microsoft Edge goes along, another 750 MB.
 
 ```bash
-adb shell mkdir -p /data/local/tmp/pnt && adb push build/android/pocketnt build/android/pntgpu build/android/pntsound rootfs /data/local/tmp/pnt/
+adb shell mkdir -p /data/local/tmp/pnt && adb push build/android/oriel build/android/pntgpu build/android/pntsound rootfs /data/local/tmp/pnt/
 ```
 
 ```bash
-adb shell "cd /data/local/tmp/pnt && ./pocketnt --root rootfs cmd.exe /c ver"
+adb shell "cd /data/local/tmp/pnt && ./oriel --root rootfs cmd.exe /c ver"
 ```
 
 ## Device workflow
 
-Everything runs from `/data/local/tmp/pnt` on the device: the `pocketnt`, `pntgpu` and `pntsound`
+Everything runs from `/data/local/tmp/pnt` on the device: the `oriel`, `pntgpu` and `pntsound`
 binaries and the `rootfs` directory made by `scripts/make_rootfs.py`.
 
 ```bash
-./scripts/build_kernel.sh && adb push build/android/pocketnt build/android/pntgpu build/android/pntsound /data/local/tmp/pnt/
+./scripts/build_kernel.sh && adb push build/android/oriel build/android/pntgpu build/android/pntsound /data/local/tmp/pnt/
 ```
 
 The Direct3D driver and the audio library are Windows DLLs, built with zig. `make_rootfs.py` puts them
@@ -70,20 +70,20 @@ So is the shell, `pntshell.exe`, which shows the desktop, Start and the taskbar:
 ```
 
 ```bash
-adb shell "cd /data/local/tmp/pnt && ./pocketnt --root rootfs --log k.log -v notepad.exe"
+adb shell "cd /data/local/tmp/pnt && ./oriel --root rootfs --log k.log -v notepad.exe"
 ```
 
 Start `pntshell.exe` in place of `notepad.exe` for the whole desktop. The first start on a new root
 makes the user's account and takes some seconds longer. The app needs neither of the two pushes above: an
 APK built after them brings the DLLs and the shell along.
 
-GUI programs write `screen.bmp` next to `rootfs` unless `POCKETNT_SCREEN` says otherwise:
+GUI programs write `screen.bmp` next to `rootfs` unless `ORIEL_SCREEN` says otherwise:
 
 ```bash
 adb pull /data/local/tmp/pnt/screen.bmp && sips -s format png screen.bmp --out screen.png
 ```
 
-To drive a GUI program from the shell, point `POCKETNT_INPUT` at a file and append lines
+To drive a GUI program from the shell, point `ORIEL_INPUT` at a file and append lines
 to it while the program runs:
 
 ```text
@@ -105,24 +105,24 @@ r<TAB>explorer.exe<TAB>C:\   start a program, with tabs between its arguments
 window of its own:
 
 ```bash
-adb shell am start -n com.pocketnt.app/.MainActivity --es run notepad.exe
+adb shell am start -n org.oriel.app/.MainActivity --es run notepad.exe
 ```
 
 To see how the app is on a phone whose GPU does not fit, or when there is a new version, start a debug build with
 `--es gpu "no test"` or `--es latest 9.9`.
 
 ```bash
-adb shell "am start -n com.pocketnt.app/.MainActivity --es own 'C:\\Windows\\regedit.exe'"
+adb shell "am start -n org.oriel.app/.MainActivity --es own 'C:\\Windows\\regedit.exe'"
 ```
 
 The app can also take a root made on a computer. Push it as an archive and let the app import it:
 
 ```bash
-COPYFILE_DISABLE=1 tar -C rootfs -cf rootfs.tar . && adb push rootfs.tar /sdcard/Android/data/com.pocketnt.app/files/
+COPYFILE_DISABLE=1 tar -C rootfs -cf rootfs.tar . && adb push rootfs.tar /sdcard/Android/data/org.oriel.app/files/
 ```
 
 ```bash
-adb shell am start -S -n com.pocketnt.app/.MainActivity --ez import true
+adb shell am start -S -n org.oriel.app/.MainActivity --ez import true
 ```
 
 The desktop takes keys about 14 seconds after its start.
@@ -142,30 +142,30 @@ Environment variables for debugging:
 
 | Variable | Effect |
 | --- | --- |
-| `POCKETNT_LOGTIME=1` | the time in front of each line, on one clock for all processes |
-| `POCKETNT_NTTRACE=errors` or `all` | with `-v`, record NT errors or entry and exit events for [offline analysis](user-boot.md) |
-| `POCKETNT_STACK=NtService` | who calls this service (needs `-vv`) |
-| `POCKETNT_SLOW=300` | every system call that takes this many milliseconds, and who called it |
-| `POCKETNT_COUNT=10` | every that many seconds, which services each process called most, how long they took, and how many faults were dealt with |
-| `POCKETNT_VERBOSE=2` | the level that `-v` stands for, also in the app, which gives no other |
-| `POCKETNT_HRTRACE=a.dll,b.dll` | every failing result these modules' status checks see |
-| `POCKETNT_BREAK=a.dll+rva,...` | the registers whenever this code is reached |
-| `POCKETNT_BREAKMEM=1` | with `POCKETNT_BREAK`, also the memory around what `x2` points to |
-| `POCKETNT_WATCH=x,y` | who draws on this point of the screen |
-| `POCKETNT_SCREEN_SIZE=1600x1000` | the size of the screen |
-| `POCKETNT_DPI=168` | the DPI of the session, 96 to 480; 96 if not set |
-| `POCKETNT_GFLAGS=0x70` | `NtGlobalFlag`; 0x70 turns the heap's checks on |
-| `POCKETNT_GPU=0` | no GPU adapter: Direct3D programs get WARP |
-| `POCKETNT_LOG_LIMIT=2000000` | with `-v`, no more details once the log has this many bytes; the app sets it |
-| `POCKETNT_SHARED_IMAGES=0` | every process reads DLLs into memory of its own |
-| `POCKETNT_SOUND=file.wav` | what programs play goes into this file, not to the speaker |
-| `POCKETNT_GPU_LOG=1` | `pntgpu` logs every command it is given |
-| `POCKETNT_GPU_OLD=1` | `pntgpu` does without what Vulkan 1.1 lacks |
-| `POCKETNT_SERVICES=Themes=4,WerSvc=3` | when services start: 2 with Windows, 3 when a program wants them, 4 never |
-| `POCKETNT_GPU_MEMORY=imported` | this way of sharing memory with the GPU and no other: `exported`, `plain`, `dmabuf` or `imported` |
-| `POCKETNT_GPU_CACHE=FILE` | where the pipelines that the GPU's driver has made are kept; without it `rootfs.pipelines`, beside the root |
-| `POCKETNT_GPU_SPIRV=DIR` | the SPIR-V of every shader is written there, for `spirv-dis` and `spirv-val` of the NDK |
-| `POCKETNT_GPU_LACKS=null,d24` | the GPU is one without these: `null` descriptors, instance `divisor`, `demote`, 24 bits of depth (`d24`), texels of alpha alone (`a8`), the block formats 1 to 3 (`bc`), 4 and 5 (`rgtc`), 6 and 7 (`bptc`), typed buffers that begin at any 16 bytes (`align`: only at 64), images it can compress (`compression`), vertex buffers that keep their strides (`strides`: older drivers of Mali mix them up), typed buffers of more than 65536 texels in one view (`texels`: PowerVR has no more), draws of as many vertices as were streamed out (`streamed`: Mali), clip distances (`clip`: Mali). `zero`: new images are magenta, which shows who counts on zeros |
+| `ORIEL_LOGTIME=1` | the time in front of each line, on one clock for all processes |
+| `ORIEL_NTTRACE=errors` or `all` | with `-v`, record NT errors or entry and exit events for [offline analysis](user-boot.md) |
+| `ORIEL_STACK=NtService` | who calls this service (needs `-vv`) |
+| `ORIEL_SLOW=300` | every system call that takes this many milliseconds, and who called it |
+| `ORIEL_COUNT=10` | every that many seconds, which services each process called most, how long they took, and how many faults were dealt with |
+| `ORIEL_VERBOSE=2` | the level that `-v` stands for, also in the app, which gives no other |
+| `ORIEL_HRTRACE=a.dll,b.dll` | every failing result these modules' status checks see |
+| `ORIEL_BREAK=a.dll+rva,...` | the registers whenever this code is reached |
+| `ORIEL_BREAKMEM=1` | with `ORIEL_BREAK`, also the memory around what `x2` points to |
+| `ORIEL_WATCH=x,y` | who draws on this point of the screen |
+| `ORIEL_SCREEN_SIZE=1600x1000` | the size of the screen |
+| `ORIEL_DPI=168` | the DPI of the session, 96 to 480; 96 if not set |
+| `ORIEL_GFLAGS=0x70` | `NtGlobalFlag`; 0x70 turns the heap's checks on |
+| `ORIEL_GPU=0` | no GPU adapter: Direct3D programs get WARP |
+| `ORIEL_LOG_LIMIT=2000000` | with `-v`, no more details once the log has this many bytes; the app sets it |
+| `ORIEL_SHARED_IMAGES=0` | every process reads DLLs into memory of its own |
+| `ORIEL_SOUND=file.wav` | what programs play goes into this file, not to the speaker |
+| `ORIEL_GPU_LOG=1` | `pntgpu` logs every command it is given |
+| `ORIEL_GPU_OLD=1` | `pntgpu` does without what Vulkan 1.1 lacks |
+| `ORIEL_SERVICES=Themes=4,WerSvc=3` | when services start: 2 with Windows, 3 when a program wants them, 4 never |
+| `ORIEL_GPU_MEMORY=imported` | this way of sharing memory with the GPU and no other: `exported`, `plain`, `dmabuf` or `imported` |
+| `ORIEL_GPU_CACHE=FILE` | where the pipelines that the GPU's driver has made are kept; without it `rootfs.pipelines`, beside the root |
+| `ORIEL_GPU_SPIRV=DIR` | the SPIR-V of every shader is written there, for `spirv-dis` and `spirv-val` of the NDK |
+| `ORIEL_GPU_LACKS=null,d24` | the GPU is one without these: `null` descriptors, instance `divisor`, `demote`, 24 bits of depth (`d24`), texels of alpha alone (`a8`), the block formats 1 to 3 (`bc`), 4 and 5 (`rgtc`), 6 and 7 (`bptc`), typed buffers that begin at any 16 bytes (`align`: only at 64), images it can compress (`compression`), vertex buffers that keep their strides (`strides`: older drivers of Mali mix them up), typed buffers of more than 65536 texels in one view (`texels`: PowerVR has no more), draws of as many vertices as were streamed out (`streamed`: Mali), clip distances (`clip`: Mali). `zero`: new images are magenta, which shows who counts on zeros |
 
 `--system` runs a program as the system account, as services run.
 
@@ -285,7 +285,7 @@ measures how fast programs are: the same work, built for ARM64, x64 and x86.
 
 All but `test_gpu.sh` run in the Android emulator too, on a Mac with an Apple chip, with an image of 4 KB pages. There are two limits:
 
-- PocketNT cannot use the emulator's GPU, so `gpu` and `graphics` fail. `sound` and `network` can fail for its clock and network.
+- The engine cannot use the emulator's GPU, so `gpu` and `graphics` fail. `sound` and `network` can fail for its clock and network.
 - Windows reads the processor's cycle counter (`mrs x, pmccntr_el0`), at which the emulator itself ends; phones report a fault
   that the kernel answers. In a root only for the emulator, replace these instructions (`0xD53B9D00` with the
   register in the low five bits) in all DLLs and programs by `mrs x, cntvct_el0` (`0xD53BE040`).
@@ -316,7 +316,7 @@ makers of the programs in *Get programs* the same, and compares the checksums. G
 
 ## How fast it is
 
-`scripts/bench.sh` on a Pixel 10 Pro with PocketNT 0.2.6, the better of two runs. The same source is built for each kind of processor; x64 and x86 go through Prism.
+`scripts/bench.sh` on a Pixel 10 Pro with version 0.2.6, the better of two runs. The same source is built for each kind of processor; x64 and x86 go through Prism.
 
 | Work, in a second | ARM64 | x64 | x86 |
 | --- | --- | --- | --- |

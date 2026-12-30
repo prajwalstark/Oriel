@@ -17,7 +17,7 @@ static LRESULT CALLBACK hook(int code, WPARAM wp, LPARAM lp) {
     return CallNextHookEx(nullptr, code, wp, lp);
 }
 
-// The app sends what is typed in lines. Here they come from a file, which POCKETNT_INPUT names.
+// The app sends what is typed in lines. Here they come from a file, which ORIEL_INPUT names.
 static void type(const char *what, const char *lines, WORD character = 0) {
     g_key = g_scan = 0, g_shift = false;
     HANDLE f = CreateFileW(L"C:\\t\\input.txt", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_ALWAYS, 0, nullptr);

@@ -36,7 +36,7 @@ static void vlog(const char* fmt, va_list ap) {
     char buf[2048];
     std::memcpy(buf, g_log_prefix, g_log_prefix_len);
     int at = g_log_prefix_len;
-    static const bool time = std::getenv("POCKETNT_LOGTIME");  // seconds since some start, for all processes
+    static const bool time = std::getenv("ORIEL_LOGTIME");  // seconds since some start, for all processes
     if (time) {
         timespec t;
         clock_gettime(CLOCK_MONOTONIC, &t);
@@ -53,7 +53,7 @@ static void vlog(const char* fmt, va_list ap) {
 
 bool log_details() {
     static const long limit = [] {
-        const char* v = std::getenv("POCKETNT_LOG_LIMIT");
+        const char* v = std::getenv("ORIEL_LOG_LIMIT");
         return v ? std::atol(v) : 0;
     }();
     if (g_verbose != 1 || limit <= 0) return g_verbose >= 1;

@@ -30,7 +30,7 @@ bool is_one(u32 w) {
 }
 bool is_cas(u32 w) { return (w & kCasMask) == kCas && ((w >> 23 & 1) || !(w >> 31)); }
 
-// The stand-ins of POCKETNT_OLD_CPU: 001x 000 in the first bits is no instruction. The bits that differ among the
+// The stand-ins of ORIEL_OLD_CPU: 001x 000 in the first bits is no instruction. The bits that differ among the
 // real ones are kept: 31, 30, 23, 22, 20 to 12 and 9 to 0.
 constexpr u32 kGone = 0x20000000, kGoneMask = 0xFE000000;
 u32 hide(u32 w) {
@@ -98,7 +98,7 @@ void cas_pair(u64* at, u64 expected[2], const u64 v[2]) {
 }  // namespace
 
 bool old_cpu() {
-    static const bool old = std::getenv("POCKETNT_OLD_CPU") != nullptr;
+    static const bool old = std::getenv("ORIEL_OLD_CPU") != nullptr;
     return old;
 }
 

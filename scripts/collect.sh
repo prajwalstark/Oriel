@@ -8,7 +8,7 @@ NDK="${ANDROID_NDK_HOME:-$(ls -d "$SDK"/ndk/* 2>/dev/null | sort -V | tail -1)}"
 STRIP="$(ls "$NDK"/toolchains/llvm/prebuilt/*/bin/llvm-strip | head -1)"
 LIB="$ROOT/prebuilt/lib/arm64-v8a" ASSETS="$ROOT/prebuilt/assets"
 mkdir -p "$LIB" "$ASSETS"
-for f in pocketnt pntgpu pntsound pntsetup; do
+for f in oriel pntgpu pntsound pntsetup; do
   "$STRIP" --strip-debug -o "$LIB/lib$f.so" "$ROOT/build/android/$f"
 done
 for f in orielcore orieljni; do "$STRIP" --strip-debug -o "$LIB/lib$f.so" "$ROOT/build/core/lib$f.so"; done

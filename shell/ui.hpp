@@ -6,7 +6,7 @@ namespace ui {
 
 // These are the app's theme, dark or light. The registry has it, also for a shell that is started again without the app.
 extern COLORREF kBar, kPanel, kBorder, kHover, kActive, kField, kText, kFaint, kAccent, kAlert;
-constexpr wchar_t kKey[] = L"Software\\PocketNT\\Shell";  // what the shell keeps, of the user's
+constexpr wchar_t kKey[] = L"Software\\Oriel\\Shell";  // what the shell keeps, of the user's
 void keep_theme(const wchar_t *name);
 void load_theme();
 HMENU popup_menu();  // an empty one, dark if the theme is

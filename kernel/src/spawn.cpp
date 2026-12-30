@@ -418,7 +418,7 @@ void zygote_start() {
 
 void spawn_init(const std::vector<std::string>& kernel_args) {
     find_self();
-    g_child_args = {"pocketnt"};
+    g_child_args = {"oriel"};
     g_child_args.insert(g_child_args.end(), kernel_args.begin(), kernel_args.end());
     g_child_args.push_back("--child");
 }

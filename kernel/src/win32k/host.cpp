@@ -19,8 +19,8 @@
 //                     z <width> <height> [dpi]             desktop pixels and optional live scale
 //                     r<TAB>program<TAB>argument...          starts a program
 //
-// Without one, input comes from the file or FIFO POCKETNT_INPUT, and the frame is also
-// written to the BMP file POCKETNT_SCREEN when it has changed.
+// Without one, input comes from the file or FIFO ORIEL_INPUT, and the frame is also
+// written to the BMP file ORIEL_SCREEN when it has changed.
 #include "host.hpp"
 
 #include "blend.hpp"
@@ -754,7 +754,7 @@ void arrange(std::vector<std::shared_ptr<Client>>& all) {
                 if (c->frame) munmap(c->frame, kFrameHeader + size_t(c->frame_w) * c->frame_h * 4);
                 if (c->memory >= 0) ::close(c->memory);
                 const size_t size = kFrameHeader + size_t(vw) * vh * 4;
-                c->memory = static_cast<int>(syscall(SYS_memfd_create, "pocketnt-view", 1 /*MFD_CLOEXEC*/));
+                c->memory = static_cast<int>(syscall(SYS_memfd_create, "oriel-view", 1 /*MFD_CLOEXEC*/));
                 c->frame = nullptr;
                 c->frame_w = vw;
                 c->frame_h = vh;
@@ -884,7 +884,7 @@ i64 now_us() {
 }
 
 [[noreturn]] void compose_loop(bool write_file) {
-    const char* path = write_file ? std::getenv("POCKETNT_SCREEN") : nullptr;
+    const char* path = write_file ? std::getenv("ORIEL_SCREEN") : nullptr;
     auto* h = reinterpret_cast<FrameHeader*>(g_frame);
     u64 written = 0, last_reap = 0, last_drawn = 0;
     pid_t loader = -1, lsass = -1, logon = -1, scheduler = -1, manager = -1, present = -1;
@@ -1117,9 +1117,9 @@ i64 now_us() {
         }
         if (display().theme == 1) {
             display().theme = 2;
-            setenv("POCKETNT_THEME_LOADER", "1", 1);
+            setenv("ORIEL_THEME_LOADER", "1", 1);
             loader = run_program("r\t--no-console\trundll32.exe\tUXInit.dll,ThemesOnEarlyCreateSession", true);
-            unsetenv("POCKETNT_THEME_LOADER");
+            unsetenv("ORIEL_THEME_LOADER");
         } else if (display().theme == 2 && (loader < 0 || kill(loader, 0) != 0)) {
             display().theme = 3;
         }
@@ -1135,7 +1135,7 @@ i64 now_us() {
 
 // service: one that does not keep the session alive.
 pid_t run_program(const std::string& line, bool service) {
-    std::vector<std::string> args = {"pocketnt"};
+    std::vector<std::string> args = {"oriel"};
     args.insert(args.end(), g_args.begin(), g_args.end());
     for (size_t at = line.find('\t'); at != std::string::npos;) {
         size_t next = line.find('\t', at + 1);
@@ -1428,7 +1428,7 @@ void end_session(bool restart) {
     display().ev.notify_all();
 }
 
-bool theme_loader() { return std::getenv("POCKETNT_THEME_LOADER") != nullptr; }
+bool theme_loader() { return std::getenv("ORIEL_THEME_LOADER") != nullptr; }
 
 void want_theme() {
     if (fcntl(kLivenessFd, F_GETFD) < 0) return;  // the loader itself, or a service
@@ -1477,7 +1477,7 @@ void host_main(int liveness, int liveness_write, int w, int h, const std::string
         std::thread(accept_all, s).detach();
         compose_loop(false);
     }
-    if (const char* in = std::getenv("POCKETNT_INPUT")) std::thread(follow_input_file, std::string(in)).detach();
+    if (const char* in = std::getenv("ORIEL_INPUT")) std::thread(follow_input_file, std::string(in)).detach();
     std::thread([liveness, launcher = getppid()] {
         char b;
         while (::read(liveness, &b, 1) < 0 && errno == EINTR) {}

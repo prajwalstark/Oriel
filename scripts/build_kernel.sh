@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the pocketnt kernel for Android arm64 with the NDK (from macOS or Linux).
+# Builds the oriel kernel for Android arm64 with the NDK (from macOS or Linux).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NDK="${ANDROID_NDK_HOME:-}"
@@ -13,4 +13,4 @@ cmake -S "$ROOT/kernel" -B "$OUT" -G Ninja \
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-29 \
   -DCMAKE_BUILD_TYPE="${BUILD_TYPE:-Release}" >/dev/null
 cmake --build "$OUT"
-echo "[kernel] $OUT/pocketnt, $OUT/pntgpu, $OUT/pntsound, $OUT/pntsetup"
+echo "[kernel] $OUT/oriel, $OUT/pntgpu, $OUT/pntsound, $OUT/pntsetup"

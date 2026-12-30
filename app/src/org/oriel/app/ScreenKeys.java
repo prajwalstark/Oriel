@@ -80,7 +80,7 @@ final class ScreenKeys {
         read();
     }
 
-    /** From what was kept: also another window of PocketNT may have changed it. */
+    /** From what was kept: also another window of Oriel may have changed it. */
     void read() {
         release();
         for (Key k : keys) frame.removeView(k);

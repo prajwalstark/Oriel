@@ -45,7 +45,7 @@ final class Cleanup {
                         .setPositiveButton(R.string.bar_clean, (d, w) -> clean(a, root, after)).setNegativeButton(R.string.cancel, null);
                 b.show();
             });
-        }, "pocketnt-clean").start();
+        }, "oriel-clean").start();
     }
 
     @SuppressWarnings("deprecation")
@@ -60,7 +60,7 @@ final class Cleanup {
                 wait.dismiss();
                 after.run();
             });
-        }, "pocketnt-clean").start();
+        }, "oriel-clean").start();
     }
 
     /** How much there is, and away with it if that is wanted. */

@@ -133,12 +133,12 @@ static std::string callers(Call& c) {
     return bt;
 }
 
-// POCKETNT_COUNT=10 logs every that many seconds which services this process called most, and for how long.
+// ORIEL_COUNT=10 logs every that many seconds which services this process called most, and for how long.
 static void count_call(u32 ssn, u64 ns) {
     struct Count { std::atomic<u32> calls; std::atomic<u64> ns; };
     static auto* all = new Count[0x10000]();
     static const u64 every = [] {
-        const u64 s = std::strtoull(std::getenv("POCKETNT_COUNT"), nullptr, 10);
+        const u64 s = std::strtoull(std::getenv("ORIEL_COUNT"), nullptr, 10);
         return (s ? s : 10) * 1000000000ull;
     }();
     static std::atomic<u64> since{0};
@@ -170,7 +170,7 @@ static void count_call(u32 ssn, u64 ns) {
 enum class NtTrace { Off, Errors, All };
 
 static NtTrace nt_trace_mode() {
-    const char* mode = std::getenv("POCKETNT_NTTRACE");
+    const char* mode = std::getenv("ORIEL_NTTRACE");
     if (mode && !std::strcmp(mode, "all")) return NtTrace::All;
     if (mode && !std::strcmp(mode, "errors")) return NtTrace::Errors;
     return NtTrace::Off;
@@ -207,8 +207,8 @@ void dispatch_syscall(u32 ssn, Call& c) {
             logf("[%llu] %s(%llx, %llx, %llx, %llx, %llx, %llx)", static_cast<unsigned long long>(c.th ? c.th->tid : 0),
                  s.name, (unsigned long long)c.x(0), (unsigned long long)c.x(1), (unsigned long long)c.x(2),
                  (unsigned long long)c.x(3), (unsigned long long)c.x(4), (unsigned long long)c.x(5));
-            // POCKETNT_STACK=NtSomething logs who calls that service.
-            static const char* stack = std::getenv("POCKETNT_STACK");
+            // ORIEL_STACK=NtSomething logs who calls that service.
+            static const char* stack = std::getenv("ORIEL_STACK");
             if (stack && std::strcmp(stack, s.name) == 0) dump_state(c.uc, 0);
         }
         Recent* recent = nullptr;
@@ -216,9 +216,9 @@ void dispatch_syscall(u32 ssn, Call& c) {
             recent = &g_recent[g_recent_at.fetch_add(1) % kRecent];
             *recent = {ssn, static_cast<u32>(c.th ? c.th->tid : 0), 0x103, {c.x(0), c.x(1), c.x(2), c.x(3)}};
         }
-        // POCKETNT_SLOW=300 logs the services that take that many milliseconds, and who called them.
-        static const u64 slow = std::getenv("POCKETNT_SLOW") ? std::strtoull(std::getenv("POCKETNT_SLOW"), nullptr, 10) : 0;
-        static const bool count = std::getenv("POCKETNT_COUNT") != nullptr;
+        // ORIEL_SLOW=300 logs the services that take that many milliseconds, and who called them.
+        static const u64 slow = std::getenv("ORIEL_SLOW") ? std::strtoull(std::getenv("ORIEL_SLOW"), nullptr, 10) : 0;
+        static const bool count = std::getenv("ORIEL_COUNT") != nullptr;
         u64 args[4]{};
         std::chrono::steady_clock::time_point began;
         if (slow || count) {

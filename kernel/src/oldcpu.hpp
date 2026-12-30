@@ -10,7 +10,7 @@ namespace pn {
 
 // Windows 11 is made for ARMv8.1 and later: its libraries use the atomic instructions that came with it everywhere, and
 // some of ARMv8.3. Phones with Cortex-A53, A57, A72 or A73 (Snapdragon 680, for example) are ARMv8.0, where those
-// instructions are illegal. The kernel does their work there. POCKETNT_OLD_CPU=1 makes a newer phone behave as such a one.
+// instructions are illegal. The kernel does their work there. ORIEL_OLD_CPU=1 makes a newer phone behave as such a one.
 bool old_cpu();
 
 // AT_HWCAP, without what the processor is supposed not to have.

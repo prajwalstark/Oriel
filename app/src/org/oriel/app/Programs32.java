@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * What Windows needs for 32-bit programs, for those who installed it with a PocketNT before 0.2.5. It comes from the image
+ * What Windows needs for 32-bit programs, for those who installed it with an early version of the engine. It comes from the image
  * Windows was made from: at once if that is still on the phone, else from Microsoft's server, once the user agreed.
  */
 final class Programs32 {
@@ -129,7 +129,7 @@ final class Programs32 {
             working = false;
             String s = said;
             if (s != null) new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(ctx, s, Toast.LENGTH_LONG).show());
-        }, "pocketnt-32").start();
+        }, "oriel-32").start();
     }
 
     private static long told;

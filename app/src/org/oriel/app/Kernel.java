@@ -18,9 +18,9 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Runs pocketnt, the user-mode NT kernel, as a child of the app.
+ * Runs oriel, the user-mode NT kernel, as a child of the app.
  *
- * pocketnt ships as lib/arm64-v8a/libpocketnt.so so that Android installs it into the
+ * oriel ships as lib/arm64-v8a/liboriel.so so that Android installs it into the
  * app's native library directory, the one place an app may execute its own files from.
  * What runs here is the session host: one desktop that every program shares, served on an
  * abstract socket that {@link Link} connects to and starts programs through.
@@ -42,10 +42,25 @@ final class Kernel {
 
     Kernel(Context ctx) {
         this.ctx = ctx.getApplicationContext();
+        takeOver();
+    }
+
+    /**
+     * Up to 1.0.0 the logs, and the app's folder in Windows, had the name of the project that Oriel is made from (NOTICE.md). The first
+     * start of a later version gives them Oriel's. The kernel does the same with what it keeps (kernel/src/registry.cpp).
+     */
+    private void takeOver() {
+        String former = "PocketNT";
+        File programs = new File(root(), "ProgramData"), old = new File(programs, former), now = new File(programs, Brand.NAME);
+        if (old.isDirectory() && !now.exists() && !old.renameTo(now)) Log.i(TAG, "not taken over: " + old);
+        for (int i = 0; i < LOGS; i++) {
+            File log = new File(ctx.getFilesDir(), former.toLowerCase(java.util.Locale.ROOT) + (i == 0 ? "" : "." + i) + ".log");
+            if (log.isFile() && !log(i).exists() && !log.renameTo(log(i))) Log.i(TAG, "not taken over: " + log);
+        }
     }
 
     File binary() {
-        return new File(ctx.getApplicationInfo().nativeLibraryDir, "libpocketnt.so");
+        return new File(ctx.getApplicationInfo().nativeLibraryDir, "liboriel.so");
     }
 
     File root() {
@@ -98,7 +113,7 @@ final class Kernel {
                 }
             }
         }
-        new Thread(() -> deleteTree(old), "pocketnt-tidy").start();
+        new Thread(() -> deleteTree(old), "oriel-tidy").start();
     }
 
     static void deleteTree(File f) {
@@ -115,7 +130,7 @@ final class Kernel {
 
     /** The log of the session that runs or ran last (0), or of one before it. */
     File log(int ago) {
-        return new File(ctx.getFilesDir(), ago == 0 ? "pocketnt.log" : "pocketnt." + ago + ".log");
+        return new File(ctx.getFilesDir(), ago == 0 ? "oriel.log" : "oriel." + ago + ".log");
     }
 
     /** Begins a new log. Who comes to report a problem has often started Windows again since, so some old ones stay. */
@@ -218,7 +233,7 @@ final class Kernel {
         if (unfit != null) throw new IOException(unfit);
         nextLog();
         updatePrograms();
-        socket = "pocketnt." + android.os.Process.myPid() + "." + System.nanoTime();
+        socket = "oriel." + android.os.Process.myPid() + "." + System.nanoTime();
         List<String> cmd = new ArrayList<>();
         cmd.add(binary().getAbsolutePath());
         cmd.add("--root");
@@ -243,14 +258,14 @@ final class Kernel {
                 .redirectErrorStream(true)
                 .redirectOutput(ProcessBuilder.Redirect.appendTo(log()));
         pb.environment().put("TMPDIR", ctx.getCacheDir().getAbsolutePath());
-        pb.environment().put("POCKETNT_SCREEN_SIZE", width + "x" + height);
-        pb.environment().put("POCKETNT_PRIVATE_GROUP", "1");
-        pb.environment().put("POCKETNT_DPI", String.valueOf(dpi));
-        pb.environment().put("POCKETNT_LOG_LIMIT", "2000000");
-        pb.environment().put("POCKETNT_SERVICES", Services.setting(ctx));
-        pb.environment().put("POCKETNT_LOGTIME", "1");
-        if (Gpu.unfit()) pb.environment().put("POCKETNT_GPU", "0");
-        if (Gpu.old()) pb.environment().put("POCKETNT_GPU_OLD", "1");
+        pb.environment().put("ORIEL_SCREEN_SIZE", width + "x" + height);
+        pb.environment().put("ORIEL_PRIVATE_GROUP", "1");
+        pb.environment().put("ORIEL_DPI", String.valueOf(dpi));
+        pb.environment().put("ORIEL_LOG_LIMIT", "2000000");
+        pb.environment().put("ORIEL_SERVICES", Services.setting(ctx));
+        pb.environment().put("ORIEL_LOGTIME", "1");
+        if (Gpu.unfit()) pb.environment().put("ORIEL_GPU", "0");
+        if (Gpu.old()) pb.environment().put("ORIEL_GPU_OLD", "1");
         if ((ctx.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {  // files/environment: NAME=value lines, for tests
             File more = new File(ctx.getFilesDir(), "environment");
             if (more.exists())
@@ -279,7 +294,7 @@ final class Kernel {
             } catch (InterruptedException ignored) {
                 Thread.currentThread().interrupt();
             }
-        }, "pocketnt-watch").start();
+        }, "oriel-watch").start();
         Log.i(TAG, "started " + cmd);
     }
 

@@ -1,6 +1,6 @@
 # Hardware reporting
 
-PocketNT reads the Android host's hardware at run time and gives it to Windows programs through the interfaces
+The engine reads the Android host's hardware at run time and gives it to Windows programs through the interfaces
 they already use. Nothing is fixed to one phone model.
 
 ## Processor and system
@@ -44,8 +44,8 @@ kernel (`kernel/src/hostgpu.cpp`). The kernel uses that for:
   `D3DKMT_QUERYADAPTERINFO` (`ADAPTERREGISTRYINFO`, `DRIVER_DESCRIPTION`, `PHYSICALADAPTERDEVICEIDS`).
 - One process asks, once in a session, and the others read the answer from the session's memory.
 
-A program may have half of the phone's memory for its pictures, whatever Vulkan says: Android ends PocketNT for much more. Without
-the GPU (`POCKETNT_GPU=0`, no driver or a failed check) there is the *Microsoft Basic Render Driver* alone, by which programs know
+A program may have half of the phone's memory for its pictures, whatever Vulkan says: Android ends the app for much more. Without
+the GPU (`ORIEL_GPU=0`, no driver or a failed check) there is the *Microsoft Basic Render Driver* alone, by which programs know
 that the processor draws, and the phone's GPU is not asked.
 
 ## Devices
@@ -66,14 +66,14 @@ Queries (`DevGetObjects`, `DevCreateObjectQuery`; `pnputil` lists with them) fin
   fan, voltages) or kernel-mode hardware monitoring drivers. Those readings are left unknown, not simulated.
 - HWiNFO's x64 and ARM64 builds can read the SMBIOS, registry, processor topology, caches, frequencies,
   DXGI and D3DKMT information above. Queries that need a Windows kernel driver, MSR/PCI config access, ACPI
-  sensor tables, SMBus or EC access cannot be served without root or loading a driver, which PocketNT does
+  sensor tables, SMBus or EC access cannot be served without root or loading a driver, which the engine does
   not do. SMBIOS serial numbers and UUIDs are left absent because Android does not expose them reliably to
   apps.
 - Windows' performance counters for GPU engines are not there yet, so Task Manager has no page for the GPU.
-- The Windows display driver is PocketNT's Vulkan driver (`pntd3d.dll`), not a native Windows GPU vendor
-  driver. Its WDDM/UMD version is reported as PocketNT's build; the host Vulkan driver name/version is
+- The Windows display driver is the engine's own Vulkan driver (`pntd3d.dll`), not a native Windows GPU vendor
+  driver. Its WDDM/UMD version is reported as the engine's build; the host Vulkan driver name/version is
   exposed in the adapter registry information string.
-- `msinfo32.exe` relies on WMI for many pages and PocketNT does not run WMI; the registry and firmware
+- `msinfo32.exe` relies on WMI for many pages and the engine does not run WMI; the registry and firmware
   table values are available to it and other programs that read those interfaces directly.
 - Tests run on a physical device cover Task Manager, dxdiag, msinfo32 and HWiNFO only when those programs
   are installed in the Windows image; automated guest checks are in `tests/guest/hardware.cmd`.

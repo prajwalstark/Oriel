@@ -129,7 +129,7 @@ final class Link {
         this.width = width;
         this.height = height;
         this.listener = listener;
-        new Thread(this::run, "pocketnt-link").start();
+        new Thread(this::run, "oriel-link").start();
     }
 
     /** The display has another size now; 0, 0 when nobody sees it. */

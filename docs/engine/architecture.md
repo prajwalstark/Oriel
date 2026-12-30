@@ -1,11 +1,11 @@
 # Architecture
 
-PocketNT is one program, `pocketnt`, that plays the part of the Windows kernel for the
+The engine is one program, `oriel`, that plays the part of the Windows kernel for the
 Windows code it loads. This page follows a program from start to its first window.
 
 ## One Windows process, one host process
 
-Each Windows process is a Linux process running its own copy of `pocketnt`. Windows code
+Each Windows process is a Linux process running its own copy of `oriel`. Windows code
 and the kernel share that process's address space. `AddressSpace` (`vm.hpp`) keeps the
 Windows view of it: every range Windows code can see was reserved through it, with its
 allocation base, state, protection and type, and those are applied to the host mapping.
@@ -26,7 +26,7 @@ and the state of kernel objects that more than one process uses (`ke.hpp`) are t
 thread, KUSER_SHARED_DATA, the process parameters, the
 API set schema and the NLS tables. The thread enters `LdrInitializeThunk`, and the
 Windows loader in `ntdll` takes over: it loads DLLs, runs their initializers and calls the
-program's entry point. PocketNT only answers its system calls.
+program's entry point. The engine only answers its system calls.
 
 The page with the time that programs read (KUSER_SHARED_DATA) is one for the session. The host keeps it: 250 times a
 second while something is drawn, 64 times when nothing happens.
@@ -132,10 +132,10 @@ x64 programs. What differs is listed in the file, and `image.cpp` applies it whe
 assemblies in WinSxS. Here (`sxs.cpp`) it says two things: common controls are always version 6, and
 where the DLLs of assemblies are. Private assemblies are directories next to the program. Shared ones, such as the libraries
 of Visual C++ 2005 and 2008, are put into WinSxS by installers, through `sxs.dll`. Windows' own leaves that to its servicing service,
-which PocketNT does not have, so programs get `pntsxs.dll` (`driver/sxs`): it keeps shared assemblies as files, and passes the rest on to
+which the engine does not have, so programs get `pntsxs.dll` (`driver/sxs`): it keeps shared assemblies as files, and passes the rest on to
 Windows' `sxs.dll`. Of several versions of a shared DLL, programs get the newest.
 
-**x64 programs.** PocketNT has no translator. Windows 11 for Arm brings one, Prism (`xtajit64.dll`), an ordinary DLL that `ntdll` loads
+**x64 programs.** The engine has no translator. Windows 11 for Arm brings one, Prism (`xtajit64.dll`), an ordinary DLL that `ntdll` loads
 into the process of an x64 program. System DLLs run in their x64 view, whose code is still ARM64 (Microsoft calls it
 [ARM64EC](https://learn.microsoft.com/en-us/windows/arm/arm64ec)), so only the program's own code is translated. What the kernel does for it:
 
@@ -239,7 +239,7 @@ GDI. It lives in `kernel/src/win32k`.
   `hid.dll` can read, for DirectInput and raw input. The configuration manager's requests, which SetupAPI makes too, find these
   interfaces and no others, and list the two among the other devices (`nt/devices.cpp`); who registered for news of devices gets them through a WNF state.
 - **Input** (`input.cpp`). Pointer, key and character events come from the app, or as lines from
-  `POCKETNT_INPUT`. `TranslateMessage` maps a US layout; text from the phone's keyboard
+  `ORIEL_INPUT`. `TranslateMessage` maps a US layout; text from the phone's keyboard
   arrives as characters. The host also tells the app where the pointer is and its shape; with the
   mouse of the app on, the app draws that pointer itself and sends it through the same lines.
 
@@ -329,7 +329,7 @@ with the old parts, for each of the three processors. It draws with Direct3D 11,
 The GPU adapter is there when `pntgpu` is next to the kernel and `pntd3d.dll` in System32;
 otherwise programs get WARP. The app first runs `pntgpu --probe`, which opens the driver, looks for what
 is needed and draws a picture into shared memory. If that fails, crashes or hangs, it starts Windows with
-`POCKETNT_GPU=0`.
+`ORIEL_GPU=0`.
 
 GPUs differ, and `pntgpu` makes up for it (`server.cpp`):
 
@@ -364,7 +364,7 @@ Known limits:
 ## The Android app
 
 `app/` is a small Java app built without Gradle (`scripts/build_apk.sh`). The kernel ships
-as `lib/arm64-v8a/libpocketnt.so`, since an app may only execute files from its native
+as `lib/arm64-v8a/liboriel.so`, since an app may only execute files from its native
 library directory; `libpntgpu.so` next to it is `pntgpu`. The app imports a root into its
 private files, or makes one on the phone (below). `libpntsound.so` is `pntsound`. The APK also carries
 `pntshell.exe`, `pntd3d.dll`, `pntaudio.dll`, `pntsxs.dll` and `pntui.dll` and replaces those in the root when they differ.

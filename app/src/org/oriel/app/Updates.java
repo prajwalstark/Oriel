@@ -24,7 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Whether there is a newer PocketNT. At most once a day the app asks GitHub for the address of the latest release, which
+ * Whether there is a newer Oriel. At most once a day the app asks GitHub for the address of the latest release, which
  * ends in its version. If that is newer, it reads what has changed, and shows it. The browser gets the new version
  * when the user wants it, and Android installs it, which asks and takes only one with the same signature. It can be turned off.
  */
@@ -129,7 +129,7 @@ final class Updates {
             a.runOnUiThread(() -> {
                 if (!a.isDestroyed() && !a.isFinishing()) then.is(latest, news);
             });
-        }, "pocketnt-updates").start();
+        }, "oriel-updates").start();
     }
 
     /**

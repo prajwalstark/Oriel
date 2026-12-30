@@ -30,7 +30,7 @@ static ULONG CALLBACK heard(void* context, ULONG type, void* data) {
     return 0;
 }
 
-// The app tells the kernel how the battery is, in a line. Here the line comes from a file, which POCKETNT_INPUT names.
+// The app tells the kernel how the battery is, in a line. Here the line comes from a file, which ORIEL_INPUT names.
 static void battery(int state) {
     HANDLE f = CreateFileW(L"C:\\t\\input.txt", FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_ALWAYS, 0, nullptr);
     char line[16];

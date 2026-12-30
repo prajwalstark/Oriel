@@ -20,6 +20,6 @@ for kind in "${@:-arm64 x64 x86}"; do
         zig c++ -target $cpu-windows-gnu -O2 -s -w -fno-exceptions -fno-rtti -o "build/guest/speed-$k.exe" tests/guest/src/speed.cpp -luser32
         adb push -q "build/guest/speed-$k.exe" "$PNT_DIR/rootfs/t/"
         echo "$k"
-        adb shell "cd $PNT_DIR && ./pocketnt --root rootfs 'C:\\t\\speed-$k.exe' 2>&1" </dev/null | tr -d '\r' | sed 's/^/  /'
+        adb shell "cd $PNT_DIR && ./oriel --root rootfs 'C:\\t\\speed-$k.exe' 2>&1" </dev/null | tr -d '\r' | sed 's/^/  /'
     done
 done

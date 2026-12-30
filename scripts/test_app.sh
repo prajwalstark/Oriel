@@ -9,12 +9,12 @@
 # Windows in it once, by hand; it stays. The screen has to be on and unlocked.
 set -uo pipefail  # so no grep -q below: what it leaves unread is an error
 cd "$(dirname "$0")/.."
-ID=${POCKETNT_APP_ID:-org.oriel.app.test}
+ID=${ORIEL_APP_ID:-org.oriel.app.test}
 MAIN=$ID/org.oriel.app.MainActivity
 
 if [ "${NO_BUILD:-0}" != 1 ]; then
-    POCKETNT_APP_ID=$ID ./scripts/build_apk.sh >/dev/null || exit 1
-    adb install -r build-apk/PocketNT.apk >/dev/null || exit 1
+    ORIEL_APP_ID=$ID ./scripts/build_apk.sh >/dev/null || exit 1
+    adb install -r build-apk/Oriel.apk >/dev/null || exit 1
 fi
 if ! adb shell "run-as $ID ls files/rootfs/Windows/System32/ntdll.dll" >/dev/null 2>&1; then
     echo "Windows is not installed in $ID: open it and do that first"
@@ -22,7 +22,7 @@ if ! adb shell "run-as $ID ls files/rootfs/Windows/System32/ntdll.dll" >/dev/nul
 fi
 
 pass=0 fail=0
-said() { adb logcat -d -s PocketNT:I | grep -a '\[test\]'; }
+said() { adb logcat -d -s Oriel:I | grep -a '\[test\]'; }
 result() {  # name, what is wrong
     if [ -z "$2" ]; then
         echo "ok   $1"
@@ -53,7 +53,7 @@ start() {  # more for am
 }
 more() { adb shell "am start -n $MAIN $*" >/dev/null 2>&1; }
 faults() {
-    adb shell "run-as $ID grep -a '\[crash\]' files/pocketnt.log" | head -2
+    adb shell "run-as $ID grep -a '\[crash\]' files/oriel.log" | head -2
     adb logcat -d -b crash | grep -a "Process: $ID" | head -2
 }
 
@@ -140,8 +140,8 @@ if command -v zig >/dev/null; then
     wait_for 'shell$' 40
     more "--es run 'pntshell.exe	run	C:\Windows\Temp\x86.exe'"
     for ((i = 0; i < 20; i++)); do
-        adb logcat -d -s PocketNT:I | grep 'to Android: x86' >/dev/null && break
-        adb shell "run-as $ID grep -aE '\[boot\] C:.Windows.Temp.x86.exe' files/pocketnt.log" 2>/dev/null | grep . >/dev/null && break
+        adb logcat -d -s Oriel:I | grep 'to Android: x86' >/dev/null && break
+        adb shell "run-as $ID grep -aE '\[boot\] C:.Windows.Temp.x86.exe' files/oriel.log" 2>/dev/null | grep . >/dev/null && break
         sleep 1
     done
     [ $i -lt 20 ] && r= || r="does not run, and nothing said"
@@ -169,18 +169,18 @@ fi
 
 start "--es gpu 'no test'"
 if ! wait_for 'shell$' 40; then r="no desktop"
-elif ! adb shell "run-as $ID sh -c 'cat /proc/[0-9]*/environ 2>/dev/null; true'" | tr '\0' '\n' | grep '^POCKETNT_GPU=0' >/dev/null; then r="with the GPU"
+elif ! adb shell "run-as $ID sh -c 'cat /proc/[0-9]*/environ 2>/dev/null; true'" | tr '\0' '\n' | grep '^ORIEL_GPU=0' >/dev/null; then r="with the GPU"
 else r=; fi
 result "without the GPU" "$r"
 
-KILL='kill -9 $(pgrep -f "libpocketnt.so.*--session" | head -1)'
+KILL='kill -9 $(pgrep -f "liboriel.so.*--session" | head -1)'
 adb shell "run-as $ID sh -c '$KILL'" 2>/dev/null || adb shell "$KILL"  # Android 12 lets only root do it
 wait_for 'lost$' 10 && r= || r="the app does not notice"
 result "Windows is killed" "$r"
 start
 wait_for 'shell$' 40 && r= || r="no desktop"
 result "and starts again" "$r"
-adb shell "run-as $ID grep -a '^.app. .*ended with 137' files/pocketnt.1.log" | grep -q . && r= || r="not in the log before"
+adb shell "run-as $ID grep -a '^.app. .*ended with 137' files/oriel.1.log" | grep -q . && r= || r="not in the log before"
 result "the log of the killed one stays" "$r"
 result "no faults then" "$(faults)"
 

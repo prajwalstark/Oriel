@@ -1,6 +1,6 @@
 // The Plug and Play manager: which devices there are, and what is known of each.
 //
-// The devices are few, and those that PocketNT gives programs anyway: the computer, the processors, the display adapter, the disk,
+// The devices are few, and those that Oriel gives programs anyway: the computer, the processors, the display adapter, the disk,
 // the network and the sound; game controllers join them while they are there (nt/pad.cpp). They have no hardware identity that a driver
 // would be looked for by. The registry has their keys (Enum\ROOT\... and Control\Class\{...}\0000), as programs read these, too; they
 // are made when somebody first looks there.

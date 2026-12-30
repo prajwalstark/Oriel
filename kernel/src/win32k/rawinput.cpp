@@ -211,8 +211,8 @@ NTSYS(NtUserGetRawInputDeviceInfo) {
         return n;
     }
     case 0x20000007: {  // RIDI_DEVICENAME
-        const std::u16string name = pad >= 0 ? pad_hid_path(pad) : h == kMouse ? u"\\\\?\\ROOT#POCKETNT_MOU#0000#{378de44c-56ef-11d1-bc8c-00a0c91405dd}"
-                                                : u"\\\\?\\ROOT#POCKETNT_KBD#0000#{884b96c3-56ef-11d1-bc8c-00a0c91405dd}";
+        const std::u16string name = pad >= 0 ? pad_hid_path(pad) : h == kMouse ? u"\\\\?\\ROOT#ORIEL_MOU#0000#{378de44c-56ef-11d1-bc8c-00a0c91405dd}"
+                                                : u"\\\\?\\ROOT#ORIEL_KBD#0000#{884b96c3-56ef-11d1-bc8c-00a0c91405dd}";
         const u32 n = static_cast<u32>(name.size()) + 1, room = size;
         if (!c.arg(2) || room < n) {
             size = n;

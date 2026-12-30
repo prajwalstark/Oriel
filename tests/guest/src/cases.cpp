@@ -35,7 +35,7 @@ static void rename(const char *what, const wchar_t *from, const wchar_t *to, DWO
 }
 
 static void registry() {
-    const wchar_t *base = L"Software\\PocketNT test of cases";
+    const wchar_t *base = L"Software\\Oriel test of cases";
     HKEY all = nullptr, key = nullptr;
     DWORD made = 0, value = 1, size = sizeof value, values = 0;
     RegDeleteTreeW(HKEY_CURRENT_USER, base);

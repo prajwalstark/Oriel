@@ -52,7 +52,7 @@ final class UsbOpticalBridge implements Closeable {
 
     UsbOpticalBridge(UsbOptical.OpenDrive openDrive) {
         this.openDrive = openDrive;
-        this.socketName = "pocketnt.usb." + Process.myPid() + "." + System.nanoTime();
+        this.socketName = "oriel.usb." + Process.myPid() + "." + System.nanoTime();
     }
 
     String socketName() {
@@ -77,7 +77,7 @@ final class UsbOpticalBridge implements Closeable {
         }
         server = new LocalServerSocket(socketName);
         running = true;
-        acceptThread = new Thread(this::acceptLoop, "pocketnt-usb-optical");
+        acceptThread = new Thread(this::acceptLoop, "oriel-usb-optical");
         acceptThread.start();
         Log.i(TAG, "USB optical bridge started on @" + socketName + " (" + label
                 + ", blockSize=" + blockSize + ", blockCount=" + blockCount + ", ready=" + mediaReady + ")");
@@ -92,7 +92,7 @@ final class UsbOpticalBridge implements Closeable {
                     client.close();
                     break;
                 }
-                new Thread(() -> handleClient(client), "pocketnt-usb-client").start();
+                new Thread(() -> handleClient(client), "oriel-usb-client").start();
             } catch (IOException e) {
                 if (running) Log.i(TAG, "USB optical accept ended: " + e.getMessage());
                 break;

@@ -17,7 +17,7 @@
 namespace pn {
 
 bool pretend_old_linux() {
-    static const bool old = std::getenv("POCKETNT_OLD_LINUX") != nullptr;
+    static const bool old = std::getenv("ORIEL_OLD_LINUX") != nullptr;
     return old;
 }
 

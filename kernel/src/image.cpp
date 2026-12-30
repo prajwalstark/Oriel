@@ -70,7 +70,7 @@ thread_local bool t_arm64_view = false;
 u64 g_translator = 0, g_translator_end = 0;
 bool x64_allowed() {
     static const bool yes = [] {
-        const char* v = std::getenv("POCKETNT_X64");  // 0: do without
+        const char* v = std::getenv("ORIEL_X64");  // 0: do without
         ResolvedPath rp;
         return !(v && *v == '0') && nt_success(resolve_nt_path(u"\\??\\C:\\Windows\\System32\\xtajit64.dll", rp)) && rp.exists;
     }();
@@ -81,7 +81,7 @@ bool x86_allowed() {
     static std::atomic<bool> yes{false};
     if (yes) return true;
     static const bool off = [] {
-        const char* v = std::getenv("POCKETNT_X86");  // 0: do without
+        const char* v = std::getenv("ORIEL_X86");  // 0: do without
         return v && *v == '0';
     }();
     if (off) return false;
@@ -683,7 +683,7 @@ void tidy_shared_images() {
 }  // namespace
 
 void images_init(const std::string& root, bool tidy) {
-    if (const char* e = std::getenv("POCKETNT_SHARED_IMAGES"); e && *e == '0') return;
+    if (const char* e = std::getenv("ORIEL_SHARED_IMAGES"); e && *e == '0') return;
     g_images = root + (old_cpu() ? ".images-old-cpu" : ".images");
     if (mkdir(g_images.c_str(), 0700) != 0 && errno != EEXIST) return g_images.clear();
     for (const char* d : {"/Windows/", "/Program Files/", "/Program Files (x86)/", "/Program Files (Arm)/",

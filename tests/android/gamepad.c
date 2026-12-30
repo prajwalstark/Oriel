@@ -47,7 +47,7 @@ int main(void) {
     struct uhid_event e;
     memset(&e, 0, sizeof e);
     e.type = UHID_CREATE2;
-    strcpy((char*)e.u.create2.name, "PocketNT test controller");
+    strcpy((char*)e.u.create2.name, "Oriel test controller");
     memcpy(e.u.create2.rd_data, kDescriptor, e.u.create2.rd_size = sizeof kDescriptor);
     e.u.create2.bus = 5;  // Bluetooth
     e.u.create2.vendor = 0x045E;

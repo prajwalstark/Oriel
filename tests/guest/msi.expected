@@ -3,7 +3,7 @@ install 0
 from the package
     Installed    REG_SZ    yes
 shortcut
-    DisplayName    REG_SZ    PocketNT Test Package
+    DisplayName    REG_SZ    Oriel Test Package
 remove 0
 file gone
 shortcut gone

@@ -4,7 +4,7 @@
 namespace pn {
 
 // What newer Linux does in one call, for the phones without it: Android 10 runs on Linux 4.9 and later, and
-// forbids apps the calls it does not know itself. POCKETNT_OLD_LINUX=1 behaves as if this were such a phone.
+// forbids apps the calls it does not know itself. ORIEL_OLD_LINUX=1 behaves as if this were such a phone.
 
 bool pretend_old_linux();
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(pocketnt CXX ASM)
+project(oriel CXX ASM)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,15 +7,15 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-file(GLOB POCKETNT_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.S src/nt/*.cpp src/win32k/*.cpp)
-add_executable(pocketnt ${POCKETNT_SOURCES})
+file(GLOB ORIEL_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.S src/nt/*.cpp src/win32k/*.cpp)
+add_executable(oriel ${ORIEL_SOURCES})
 
 # x18 holds the Windows TEB while Windows code runs; the kernel must never use it.
-target_compile_options(pocketnt PRIVATE -ffixed-x18 -fno-sanitize=shadow-call-stack
+target_compile_options(oriel PRIVATE -ffixed-x18 -fno-sanitize=shadow-call-stack
   -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers -fno-rtti)
 # Static, so the only host code the seccomp filter lets through is this binary and the vDSO.
 # Far from where programs are: those that cannot be moved are for 0x400000, where static programs are too.
-target_link_options(pocketnt PRIVATE -static -Wl,-z,noexecstack -Wl,--image-base=0x1F00000000)
+target_link_options(oriel PRIVATE -static -Wl,-z,noexecstack -Wl,--image-base=0x1F00000000)
 
 # Makes the root filesystem from an image, in the app and on a computer.
 file(GLOB PNTSETUP_SOURCES CONFIGURE_DEPENDS ../setup/*.cpp)

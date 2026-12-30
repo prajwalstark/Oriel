@@ -392,7 +392,7 @@ static void say_whats_there() {
 
 // The first process of a session: takes a place that is free.
 static void place_session() {
-    const char* wanted = getenv("POCKETNT_SESSION_AT");  // for tests
+    const char* wanted = getenv("ORIEL_SESSION_AT");  // for tests
     const u64 first = wanted ? strtoull(wanted, nullptr, 16) : 0;
     int why = 0;
     for (u64 at : kPlaces) {
@@ -420,22 +420,22 @@ static void keep_as(int fd, int want) {
 }
 
 void session_init(int w, int h, const std::string& socket, const std::vector<std::string>& kernel_args) {
-    const char* joined = getenv("POCKETNT_SESSION");
+    const char* joined = getenv("ORIEL_SESSION");
     if (joined && fcntl(kSessionFd, F_GETFD) >= 0) {
         join_session(joined);
         if (root()->magic == kMagic) return;
         fatal("the session's memory is not ours");
     }
-    int fd = static_cast<int>(syscall(SYS_memfd_create, "pocketnt-session", 0));
+    int fd = static_cast<int>(syscall(SYS_memfd_create, "oriel-session", 0));
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(kSessionSize)) != 0) fatal("memfd: %s", strerror(errno));
     keep_as(fd, kSessionFd);
-    fd = static_cast<int>(syscall(SYS_memfd_create, "pocketnt-frame", 0));
+    fd = static_cast<int>(syscall(SYS_memfd_create, "oriel-frame", 0));
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(kFrameSize)) != 0) fatal("memfd: %s", strerror(errno));
     keep_as(fd, kFrameFd);
-    fd = static_cast<int>(syscall(SYS_memfd_create, "pocketnt-sound", 0));
+    fd = static_cast<int>(syscall(SYS_memfd_create, "oriel-sound", 0));
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(sound::kSize)) != 0) fatal("memfd: %s", strerror(errno));
     keep_as(fd, kSoundFd);
-    fd = static_cast<int>(syscall(SYS_memfd_create, "pocketnt-time", 0));
+    fd = static_cast<int>(syscall(SYS_memfd_create, "oriel-time", 0));
     if (fd < 0 || ftruncate(fd, kPage) != 0) fatal("memfd: %s", strerror(errno));
     keep_as(fd, kTimeFd);
     float whole = 1;
@@ -447,11 +447,11 @@ void session_init(int w, int h, const std::string& socket, const std::vector<std
     r->magic = kMagic;
     char at[24];
     snprintf(at, sizeof at, "%llx", static_cast<unsigned long long>(g_session_base));
-    setenv("POCKETNT_SESSION", at, 1);
+    setenv("ORIEL_SESSION", at, 1);
     display_init(w, h);
     // The Android UI must stay responsive while the whole Windows process
     // group sleeps. Do this before the zygote or any of its helpers fork.
-    if (!socket.empty() && std::getenv("POCKETNT_PRIVATE_GROUP")) setpgid(0, 0);
+    if (!socket.empty() && std::getenv("ORIEL_PRIVATE_GROUP")) setpgid(0, 0);
     zygote_start();
 
     // The write end stays open in every process of the session; the host reads end of file

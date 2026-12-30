@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds a PocketNT root filesystem from a Windows 11 ARM64 install image.
+"""Builds a Oriel root filesystem from a Windows 11 ARM64 install image.
 
 The image (an .esd or .wim from Microsoft) is not part of this repository; no Windows file
-is. This script extracts what PocketNT uses into a staging directory once, then makes the
+is. This script extracts what Oriel uses into a staging directory once, then makes the
 root from it: System32 and the few directories beside it that the shell, the services and
 themes read, the registry hives, a user profile and our own Direct3D driver.
 

@@ -730,8 +730,8 @@ static std::u16string fewer_processes(const std::u16string& image, const std::u1
     proc.error_mode = spec.error_mode;
     *gp<u64>(p + peb::ImageBaseAddress) = eb;
     *gp<u32>(p + peb::NumberOfProcessors) = g_config.cpus;
-    // Debugging aid: POCKETNT_GFLAGS sets NtGlobalFlag (0x70 = heap tail, free and parameter checks).
-    if (const char* gf = std::getenv("POCKETNT_GFLAGS")) *gp<u32>(p + 0xBC) = static_cast<u32>(std::strtoul(gf, nullptr, 0));
+    // Debugging aid: ORIEL_GFLAGS sets NtGlobalFlag (0x70 = heap tail, free and parameter checks).
+    if (const char* gf = std::getenv("ORIEL_GFLAGS")) *gp<u32>(p + 0xBC) = static_cast<u32>(std::strtoul(gf, nullptr, 0));
     *gp<int64_t>(p + peb::CriticalSectionTimeout) = -2592000ll * 10000000ll;
     *gp<u64>(p + peb::HeapSegmentReserve) = 0x100000;
     *gp<u64>(p + peb::HeapSegmentCommit) = 0x2000;

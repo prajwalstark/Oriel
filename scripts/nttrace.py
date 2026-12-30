@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize PocketNT NT calls or replay one thread's recorded events in log order."""
+"""Summarize Oriel NT calls or replay one thread's recorded events in log order."""
 import argparse
 from collections import Counter
 from pathlib import Path

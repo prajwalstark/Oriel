@@ -148,7 +148,7 @@ void raise_exception(ucontext_t* uc, const ExceptionRecord& rec) {
 // The translator keeps x64's memory order with ARM64's ordered loads and stores, and does x64's exchanges with ARM64's atomic
 // instructions. Both need aligned addresses where x64 does not. Done here, such an access costs one signal, and not a round
 // through the program's exception handling.
-std::atomic<u32> g_faults[3];  // for POCKETNT_COUNT: unaligned accesses that had to be done here, and other faults
+std::atomic<u32> g_faults[3];  // for ORIEL_COUNT: unaligned accesses that had to be done here, and other faults
 
 static bool run_unaligned(ucontext_t* uc) {
     g_faults[0].fetch_add(1, std::memory_order_relaxed);
@@ -1111,7 +1111,7 @@ static void install_seccomp() {
     }
     std::fclose(f);
 
-    // Merge adjacent executable mappings and check the range containing pocketnt itself first,
+    // Merge adjacent executable mappings and check the range containing oriel itself first,
     // since the vast majority of host Linux syscalls originate from our own binary or libc.
     std::sort(g_host_text.begin(), g_host_text.end());
     std::vector<std::pair<u64, u64>> merged;
@@ -1159,7 +1159,7 @@ static void install_seccomp() {
     PN_INFO("[trap] seccomp active: %zu host code ranges pass, every other svc traps", g_host_text.size());
     g_untrapped = untrapped();
     if (g_untrapped) PN_INFO("[trap] this Linux does not pass every svc to the filter: Windows' DLLs get another instruction");
-    if (std::getenv("POCKETNT_UNTRAPPED")) g_untrapped = true;  // for tests
+    if (std::getenv("ORIEL_UNTRAPPED")) g_untrapped = true;  // for tests
 }
 
 // Without the handler the question where a thread is would end its process.

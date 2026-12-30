@@ -15,7 +15,7 @@ static const wchar_t *const kLibraries[] = {
     L"System.Windows.Forms", L"System.Xaml", L"WindowsBase", L"UIAutomationTypes", L"UIAutomationProvider", L"PresentationCore",
     L"PresentationFramework", L"PresentationFramework.Aero2", L"EventViewer",
 };
-static const wchar_t *const kKey = L"Software\\PocketNT";
+static const wchar_t *const kKey = L"Software\\Oriel";
 static const DWORD kList = 1;  // goes up with the list
 
 static std::wstring windows() {

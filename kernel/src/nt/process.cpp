@@ -438,7 +438,7 @@ NTSYS(NtSetInformationProcess) {
         if (is_self_process(c.arg(0))) process().error_mode = *gp<u32>(c.arg(2));
         return st::SUCCESS;
     }
-    // Routine classes accepted without log spam so .NET/Electron startups do not flood POCKETNT_LOG_LIMIT.
+    // Routine classes accepted without log spam so .NET/Electron startups do not flood ORIEL_LOG_LIMIT.
     switch (c.arg32(1)) {
         case 0x31:  // ProcessConsoleHostProcess
         case 0x70:  // ProcessPowerThrottlingState / ActivityThrottleState

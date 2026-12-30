@@ -10,8 +10,8 @@ final class Brand {
      */
     static final String REPO = "prajwalstark/Oriel";
 
-    /** What the engine is made from. The license asks to keep saying so. */
-    static final String ENGINE = "https://github.com/everettjf/PocketNT";
+    /** Where Oriel comes from, who wrote what, and the licenses. The license asks to keep saying so. */
+    static final String NOTICE = page("/blob/main/NOTICE.md");
 
     private Brand() { }
 

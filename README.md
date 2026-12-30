@@ -3,9 +3,8 @@
 **Run Windows programs on an Android phone.** ARM64 programs run directly on the phone's processor, x64 and 32-bit ones through the
 translator that Windows 11 for Arm brings. There is no virtual machine, and the phone needs no root.
 
-Oriel is based on [PocketNT](https://github.com/everettjf/PocketNT) by Everett and contributors, whose engine does the running. Oriel adds a home
-screen, health checks, a history that explains why Windows stopped, and a core written in [Blood](https://github.com/anomalyco/blood).
-[NOTICE.md](NOTICE.md) says what is whose.
+It has a home screen that shows how Windows is doing, health checks that lead to what fixes them, a history that explains why Windows stopped, and a core
+written in [Blood](https://github.com/anomalyco/blood).
 
 ## What you need
 
@@ -43,15 +42,15 @@ program can do what the app can. Do not open anything in it that you do not trus
 
 | | |
 | --- | --- |
-| [Analysis of PocketNT and improvements](docs/analysis.md) | What it does, its limits, what was improved, what is left |
-| [Features](docs/features.md) | Each feature of PocketNT and where it is here |
-| [Architecture](docs/architecture.md) | The parts, the decisions, taking fixes from PocketNT |
+| [Analysis and improvements](docs/analysis.md) | How it works, its limits, what was improved, what is left |
+| [Features](docs/features.md) | What it can do, and what changed |
+| [Architecture](docs/architecture.md) | The parts, and the decisions |
 | [Building](docs/building.md) | Android Studio, the scripts, dependencies, publishing |
 | [Tests](docs/testing.md) | What was tested, where, and what was not |
 | [Known limits](docs/limits.md) | |
-| [The engine](docs/engine/README.md) | PocketNT's own documentation |
+| [The engine](docs/engine/README.md) | How it answers Windows, and which programs were tried with it |
 
 ## License
 
-[GPL-3.0](LICENSE) with [additional terms](ADDITIONAL-TERMS.md) on PocketNT's name and icon. If you give the app to others, you have to
-offer them its source under the same license.
+[GPL-3.0](LICENSE) with [additional terms](ADDITIONAL-TERMS.md). Oriel is a changed version of another GPL-3.0 project, which its engine comes from:
+[NOTICE.md](NOTICE.md) says which, who wrote it, and what was changed. If you give the app to others, you have to offer them its source under the same license.

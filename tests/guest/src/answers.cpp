@@ -219,18 +219,18 @@ static void trace() {
     };
     TRACEHANDLE h = 0;
     fresh();
-    printf("trace before: %lu", ControlTraceW(0, L"PocketNT test", &t.p, EVENT_TRACE_CONTROL_QUERY));
+    printf("trace before: %lu", ControlTraceW(0, L"Oriel test", &t.p, EVENT_TRACE_CONTROL_QUERY));
     fresh();
     t.p.BufferSize = 128;
-    ULONG e = StartTraceW(&h, L"PocketNT test", &t.p);
+    ULONG e = StartTraceW(&h, L"Oriel test", &t.p);
     printf(", start: %lu %s", e, h ? "with a number" : "without");
     fresh();
-    e = ControlTraceW(0, L"PocketNT test", &t.p, EVENT_TRACE_CONTROL_QUERY);
+    e = ControlTraceW(0, L"Oriel test", &t.p, EVENT_TRACE_CONTROL_QUERY);
     printf(", query: %lu %lu KB", e, t.p.BufferSize);
     fresh();
     printf(", stop: %lu", ControlTraceW(h, nullptr, &t.p, EVENT_TRACE_CONTROL_STOP));
     fresh();
-    printf(", after: %lu\n", ControlTraceW(0, L"PocketNT test", &t.p, EVENT_TRACE_CONTROL_QUERY));
+    printf(", after: %lu\n", ControlTraceW(0, L"Oriel test", &t.p, EVENT_TRACE_CONTROL_QUERY));
 }
 
 // The processors' caches, both ways to ask, and the groups the process runs in. Java does not start without the length of a line.

@@ -6,7 +6,7 @@
 
 | What | Where | Result |
 | --- | --- | --- |
-| Engine: `pocketnt`, `pntgpu`, `pntsound`, `pntsetup` | Linux, NDK r29 | All 136 steps, no errors |
+| Engine: `oriel`, `pntgpu`, `pntsound`, `pntsetup` | Linux, NDK r29 | All 136 steps, no errors |
 | Windows programs: shell and drivers for ARM64, x64 and x86 | Linux, Zig 0.17.0 | No errors |
 | Core and its bridge for Android ARM64 | Linux, Blood 0.0.27 | No errors; the bridge has no warnings with `-Wall -Wextra -Werror` |
 | APK with `scripts/build_apk.sh --prebuilt` | Linux | 6.7 MB. No call to anything that Android 10 lacks (`check_api.py`) |
@@ -27,6 +27,7 @@
 | Signing with a key of one's own (`make_key.sh`, `sign_apk.sh`) | Linux, with a key for the test | Works, also with signs like `\` and `"` in the password. Wrong entries are asked again |
 | The same in Android Studio | The Mac, with a key for the test | The debug APK is signed with that key |
 | Moving a phone to one's own key (`switch_key.sh`) | The Mac and the same phone, by its owner; before that Linux, with a program in the place of `adb` | Works: Android took it as an update, with the date of the first installation kept. With a foreign key, two phones, or a refusal it stops and changes nothing (Linux only) |
+| Taking over what version 1.0.0 kept in Windows (`scripts/test_takeover.sh`) | ARM64 Linux, the engines of both versions, a made-up registry | Settings, programs, types of files, programs' own hives and the computer's name are there after the first and the second start. **Not run on a phone yet** |
 
 ## Tested with Windows on the phone
 
@@ -64,7 +65,7 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 3. A program started without the desktop left the home screen at "Windows is starting", and the session would have counted as a failed start.
 4. A session that ended because Android ended the whole app was missing from the history.
 5. Texts: "Running for" while asleep, "about 1 seconds", "0 minutes ago", and a restart announced while Windows was off.
-6. *Get programs* installed VLC, but nothing was to be seen of it: `get.cmd` runs without a window, in PocketNT as well, and a maximised window hid the
+6. *Get programs* installed VLC, but nothing was to be seen of it: `get.cmd` runs without a window, and a maximised window hid the
    icon. The app now shows that it installs, and says how it went. The home screen shows these programs.
 7. A program that was open could not be installed again, and the reason given was free space. VLC and Chrome would have lost their other files.
 
@@ -78,8 +79,8 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 - deleting with *Free up space*, *Install Windows again*, export and import of settings on a phone;
 - Android 10 to 16, tablets, languages written from right to left, a screen reader, large text, other makers' phones;
 - long use: the longest session was three minutes;
-- PocketNT's own tests of the engine (`tests/guest`), which need an ARM64 computer with Windows' files. The engine's code is PocketNT's, changed only in
-  names that can be seen;
+- the engine's own tests (`tests/guest`), which need an ARM64 computer with Windows' files. Oriel changed only names in the engine, and what
+  `scripts/test_takeover.sh` tests;
 - the other scripts on macOS: `make_key.sh`, `switch_key.sh` and `sign_apk.sh --prebuilt` were run there; those that build the engine and the core were not.
 
 ## Running the tests
@@ -88,5 +89,5 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 cd core && blood test            # the core
 blood test --seeds 5000          # its random tests, longer
 ./scripts/check_tree.py          # translations, and that nothing of Windows is in the repository
-./scripts/test_app.sh            # PocketNT's test of the app on a phone with Windows; not adapted to the home screen yet
+./scripts/test_app.sh            # the app on a phone with Windows; not adapted to the home screen yet
 ```

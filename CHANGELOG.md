@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+**Changed**
+
+- The engine, its files and its settings have Oriel's name now. A Windows that is there is taken over at the first start, with its programs and settings. Its
+  computer name stays as it is; a new Windows is called ORIEL.
+- *About* leads to where Oriel comes from, and who wrote what.
+
 ## 1.0.0
 
-The first version, made from PocketNT 0.3.3 and what came after it up to commit b4d415b.
+The first version. [NOTICE.md](NOTICE.md) says what it was made from.
 
 **New**
 
@@ -22,7 +30,7 @@ The first version, made from PocketNT 0.3.3 and what came after it up to commit 
 **Changed**
 
 - Back leads from the desktop to the home screen, and from there out of the app. So does shutting Windows down. *Open the desktop at once* in the settings
-  brings back the start that PocketNT has.
+  brings back a start without the home screen.
 - Reports leave out more: addresses in the network, and paths on memory cards.
 - Pauses between tries of a download vary a little, so that many phones do not all come back to the server at one moment.
 - The app looks for new versions, and opens the form for a problem, in Oriel's own repository.

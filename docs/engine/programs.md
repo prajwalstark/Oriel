@@ -1,11 +1,11 @@
 # Programs that work
 
-What was tried with PocketNT, and how each program gets there. Nearly every program in the tables has a smoke test that runs on
+What was tried with the engine by those who wrote it, and how each program gets there. Nearly every program in the tables has a smoke test that runs on
 a Pixel 10 Pro ([scripts/test_apps.sh](../scripts/test_apps.sh)): one with windows has to show them (*its window opens*) and stay without a
 fault, one for the console has to do some work of its kind and print the right thing. That is a beginning, and no promise that
-everything in a program works. [Tell us](https://github.com/everettjf/PocketNT/issues/new/choose) of what you tried, whether it works or not.
+everything in a program works. [Tell us](https://github.com/prajwalstark/Oriel/issues/new/choose) of what you tried with Oriel, whether it works or not.
 
-Last tested with PocketNT 0.2.6 and Windows 11 26H2, and those that need a newer version with that. The website has [the same list to search](https://pocketnt.com/software), made from the tables below.
+Last tested with version 0.2.6 of the engine and Windows 11 26H2, and those that need a newer version with that.
 
 ## With one tap
 
@@ -57,7 +57,7 @@ takes the version it knows. Nothing installed this way updates itself: install i
 
 ### Microsoft Office
 
-Windows' licence service does not run in PocketNT. So Office installs, but documents open only in Microsoft's
+Windows' licence service does not run here. So Office installs, but documents open only in Microsoft's
 [viewer mode](https://learn.microsoft.com/en-us/microsoft-365-apps/licensing-activation/overview-viewer-mode), to read and print. Only
 Microsoft 365 Apps for enterprise has that mode, not Office Home, Family or 2024; the file below installs it. It needs about 10 GB of free space.
 
@@ -83,7 +83,7 @@ Microsoft 365 Apps for enterprise has that mode, not Office Home, Family or 2024
    </Configuration>
    ```
 
-3. In the Command Prompt, `cd C:\Office` and `setup.exe /configure office.xml`. Leave PocketNT on the screen: Android cuts the network of an app that is not.
+3. In the Command Prompt, `cd C:\Office` and `setup.exe /configure office.xml`. Leave the app on the screen: Android cuts the network of an app that is not.
    After some 20 minutes it says that something went wrong, **error 30015-11**. That is the licence; the programs are there all the same. Close it.
 4. Allow the viewer mode. Both lines are needed: without them, Word closes with an error.
 
@@ -99,7 +99,7 @@ Who has an account leaves out the second line. Word then asks to sign in; what c
 | Program | What to get | Tested |
 | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs) | its installer for PowerShell, or npm | its screen draws and takes keys, up to the sign-in. What comes after needs an account and is **not tried** |
-| [Codex](https://developers.openai.com/codex) | its installer for PowerShell, or npm | the same, up to the sign-in; the rest is **not tried**. PocketNT does not enforce the walls that its sandbox builds |
+| [Codex](https://developers.openai.com/codex) | its installer for PowerShell, or npm | the same, up to the sign-in; the rest is **not tried**. The engine does not enforce the walls that its sandbox builds |
 | [Grok Build](https://docs.x.ai/build/overview) | its installer for PowerShell | the same, up to the sign-in; the rest is **not tried** |
 | [OpenCode](https://opencode.ai/) 2.6.7 | the ARM64 zip | its screen draws and takes text |
 | [Git](https://git-scm.com/) 2.56.1.2 | MinGit, the ARM64 zip | a repository with a commit; a clone over HTTPS |
@@ -152,7 +152,7 @@ version where there is one: it starts faster and needs less memory.
 ## For x86 (32-bit)
 
 32-bit programs run since 0.2.5, with Prism too, and so do their installers. A Windows installed by an earlier version gets the
-32-bit part of Windows when PocketNT is updated.
+32-bit part of Windows when the app is updated.
 
 | Program | What to get | Tried |
 | --- | --- | --- |
@@ -171,16 +171,16 @@ version where there is one: it starts faster and needs less memory.
 
 ## Reported by users
 
-We have not tried these ourselves: people who use PocketNT told us of them, on GitHub or Discord.
+We have not tried these ourselves: people who use the engine told us of them, on GitHub or Discord.
 
 | Program | For | What was reported |
 | --- | --- | --- |
-| [PPSSPP](https://www.ppsspp.org/) | ARM64 | plays with Direct3D 11 at several times the speed of the console, on an Adreno 610 ([#91](https://github.com/everettjf/PocketNT/issues/91)). Vulkan **does not work**; OpenGL was not tried again since 0.3.0 |
-| [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) | ARM64 | opens and runs its benchmark, **but opens slowly** ([#49](https://github.com/everettjf/PocketNT/issues/49)) |
-| [Telegram Desktop](https://desktop.telegram.org/) | ARM64, x64, x86 | installs and starts, up to the login, by the author of the fix ([#306](https://github.com/everettjf/PocketNT/pull/306)) |
+| [PPSSPP](https://www.ppsspp.org/) | ARM64 | plays with Direct3D 11 at several times the speed of the console, on an Adreno 610. Vulkan **does not work**; OpenGL was not tried again since 0.3.0 |
+| [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) | ARM64 | opens and runs its benchmark, **but opens slowly** |
+| [Telegram Desktop](https://desktop.telegram.org/) | ARM64, x64, x86 | installs and starts, up to the login, by the author of the fix |
 | [AB Download Manager](https://abdownloadmanager.com/) | not said | downloads files |
 
-More programs and games are next. [Tell us](https://github.com/everettjf/PocketNT/issues/new/choose) of those you tried.
+More programs and games are next. [Tell us](https://github.com/prajwalstark/Oriel/issues/new/choose) of those you tried.
 
 ## What to know
 
@@ -194,7 +194,7 @@ The installer of a 64-bit program is often a 32-bit program (x86). Since 0.2.5 t
 7-Zip also opens many installers. A program that was unpacked has no entry in Start: use *Show more options* → *Send to* →
 *Desktop (create shortcut)* on its `.exe`.
 
-As long as the 32-bit part of Windows is not there, PocketNT offers *Take out the program* instead: it unpacks the 64-bit program in the
+As long as the 32-bit part of Windows is not there, the app offers *Take out the program* instead: it unpacks the 64-bit program in the
 installer and puts it into Start. That is tested with Firefox, Helium and Notepad++. It cannot take programs out of installers made with
 Inno Setup, such as Telegram's, and says so.
 
@@ -219,8 +219,8 @@ these libraries has it in `C:\Windows\System32`.
 | Program | Why |
 | --- | --- |
 | [Smooth](https://github.com/fursonek/smooth) 0.6.0 | starts, but draws wrongly: it is made with parts of Windows.UI.Composition that come [later](roadmap.md) |
-| Programs that need OpenGL 4 | PocketNT has OpenGL up to 3.3 |
-| [PuwBar](https://github.com/erikpuw/puwbar) 1.0.35 | installs, but has nothing to change: it works inside Windows' own taskbar, and PocketNT has [one of its own](use.md#start-and-the-taskbar) |
+| Programs that need OpenGL 4 | The engine has OpenGL up to 3.3 |
+| [PuwBar](https://github.com/erikpuw/puwbar) 1.0.35 | installs, but has nothing to change: it works inside Windows' own taskbar, and the engine has [one of its own](use.md#start-and-the-taskbar) |
 | Settings, the Store and other packaged apps | need Windows' package platform and XAML, which come [later](roadmap.md#later) |
 | Remote Desktop Connection | it asks for the password in a window made with XAML |
 | Programs with a driver, such as virtual machines and some VPNs | drivers run in Windows' kernel, and there is none. An installer can add a signed one to Windows' store, but one that also starts it stops there |

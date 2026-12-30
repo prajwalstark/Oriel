@@ -120,7 +120,7 @@ for line in "${apps[@]}"; do
     done
     # Ask for the windows every two seconds until all are there or the time is up.
     adb shell "cd $PNT_DIR; rm -f app.log app.in; touch app.in; $typing
-        POCKETNT_INPUT=app.in timeout $secs ./pocketnt --root rootfs --log $PNT_DIR/app.log -v '$exe'$args >/dev/null 2>&1 </dev/null &
+        ORIEL_INPUT=app.in timeout $secs ./oriel --root rootfs --log $PNT_DIR/app.log -v '$exe'$args >/dev/null 2>&1 </dev/null &
         i=0; while [ \$i -lt $((secs / 2)) ]; do sleep 2; echo 'd 0' >> app.in; i=\$((i+1)); done; wait" &
     waiter=$!
     missing=$want
@@ -184,7 +184,7 @@ for line in "${tools[@]}"; do
         continue
     fi
     printf '@echo off\r\nset PATH=%s;%%PATH%%\r\ncd /d C:\\t\\tool\r\n%s\r\n' "${exe%\\*}" "${cmd// & /$'\r\n'}" | adb shell "rm -rf $R/t/tool; mkdir -p $R/t/tool; cat > $R/t/tool.cmd"
-    out=$(adb shell "cd $PNT_DIR; timeout $secs ./pocketnt --root rootfs cmd.exe /c 'C:\\t\\tool.cmd' 2>&1 </dev/null" | tr -d '\r')
+    out=$(adb shell "cd $PNT_DIR; timeout $secs ./oriel --root rootfs cmd.exe /c 'C:\\t\\tool.cmd' 2>&1 </dev/null" | tr -d '\r')
     missing=
     rest=$want
     while [ -n "$rest" ]; do

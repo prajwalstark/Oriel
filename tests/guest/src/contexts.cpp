@@ -30,7 +30,7 @@ int main() {
     setvbuf(stdout, nullptr, _IONBF, 0);
     static const char kManifest[] =
         "<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">"
-        "<assemblyIdentity type=\"win32\" name=\"PocketNT.Contexts\" version=\"1.0.0.0\"/><file name=\"pntctx.dll\"/></assembly>";
+        "<assemblyIdentity type=\"win32\" name=\"Oriel.Contexts\" version=\"1.0.0.0\"/><file name=\"pntctx.dll\"/></assembly>";
     HANDLE f = CreateFileW(L"C:\\t\\contexts.manifest", GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, 0, nullptr);
     DWORD n;
     WriteFile(f, kManifest, sizeof kManifest - 1, &n, nullptr);

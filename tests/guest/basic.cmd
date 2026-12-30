@@ -8,7 +8,7 @@ if %B% GTR 10 (echo big) else (echo small)
 for %%i in (one two three) do echo item %%i
 for /l %%n in (1,2,7) do echo n=%%n
 set S=Hello World
-echo %S:World=PocketNT%
+echo %S:World=Oriel%
 echo %S:~0,5%
 setlocal
 set A=inner

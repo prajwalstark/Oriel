@@ -55,7 +55,7 @@ u32 dwm_request(u64 data, u32 len) {
 bool watched_pixel_changed() {
     static const auto at = [] {
         struct { int x = -1, y = -1; } p;
-        if (const char* e = std::getenv("POCKETNT_WATCH")) std::sscanf(e, "%d,%d", &p.x, &p.y);
+        if (const char* e = std::getenv("ORIEL_WATCH")) std::sscanf(e, "%d,%d", &p.x, &p.y);
         return p;
     }();
     if (at.x < 0) return false;

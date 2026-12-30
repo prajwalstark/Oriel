@@ -1,6 +1,6 @@
-# PocketNT's features in Oriel
+# Features
 
-Everything that PocketNT's documentation describes is accounted for here. *Same code* means that Oriel has PocketNT's code for it,
+Everything that the original app can do ([NOTICE.md](../NOTICE.md)) is accounted for here. *Same code* means that Oriel has its code for it,
 unchanged but for names.
 
 | Feature | In Oriel |
@@ -26,11 +26,11 @@ unchanged but for names.
 | Install Windows again | Works without starting Windows now |
 | Using or not using the GPU | On the home screen's settings; offered after failed starts |
 | Reports | More is taken out of them. Opened as an issue in `Brand.REPO`, saved, or shared |
-| Looking for new versions | Same code, in `Brand.REPO`: PocketNT's versions are not Oriel's |
+| Looking for new versions | Same code, in `Brand.REPO` |
 | The app in 25 languages | Same texts. The new home screen is in English |
-| When Android ends Windows | Same steps; the explanation is in the app instead of on PocketNT's website |
+| When Android ends Windows | Same steps; the explanation is in the app instead of on a website |
 
-**Left out on purpose:** the wish for a star on PocketNT's GitHub page, and the links to its website, Discord and Telegram. They belong to
-PocketNT, and its people cannot help with a changed version.
+**Left out on purpose:** the links to the original project's website and chats, and its wish for a star on GitHub. Its people cannot help with a
+changed version.
 
 **Different:** Back on the desktop goes to the home screen first, and shutting Windows down does, too, instead of closing the app.

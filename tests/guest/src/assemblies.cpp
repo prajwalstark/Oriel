@@ -79,12 +79,12 @@ int main(int argc, char** argv) {
     wchar_t names[2][200];
     child("before");
     for (int i = 0; i < 2; ++i) {
-        swprintf(names[i], 200, L"PocketNT.Test,version=\"%hs\",publicKeyToken=\"0123456789abcdef\",processorArchitecture=\"" CPU "\",type=\"win32\"", versions[i]);
+        swprintf(names[i], 200, L"Oriel.Test,version=\"%hs\",publicKeyToken=\"0123456789abcdef\",processorArchitecture=\"" CPU "\",type=\"win32\"", versions[i]);
         char manifest[1000];
         snprintf(manifest, sizeof(manifest),
                  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n"
                  "<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n"
-                 "<assemblyIdentity type=\"win32\" name=\"PocketNT.Test\" version=\"%s\" processorArchitecture=\"" CPU "\" publicKeyToken=\"0123456789abcdef\"/>\r\n"
+                 "<assemblyIdentity type=\"win32\" name=\"Oriel.Test\" version=\"%s\" processorArchitecture=\"" CPU "\" publicKeyToken=\"0123456789abcdef\"/>\r\n"
                  "<file name=\"pnttest.dll\"/>\r\n</assembly>\r\n", versions[i]);
         Item* item = nullptr;
         const bool absent = FAILED(cache->QueryAssemblyInfo(0, names[i], nullptr));

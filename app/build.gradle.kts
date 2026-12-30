@@ -8,7 +8,7 @@ plugins {
 
 val oriel = Properties().apply { rootProject.file("oriel.properties").inputStream().use { load(it) } }
 
-require(rootProject.file("prebuilt/lib/arm64-v8a/libpocketnt.so").isFile) {
+require(rootProject.file("prebuilt/lib/arm64-v8a/liboriel.so").isFile) {
     "prebuilt/ is empty. Run scripts/build_apk.sh once, which builds the engine and the core: docs/building.md"
 }
 
@@ -51,7 +51,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    // libpocketnt.so and its like are programs: Android has to put them into a folder, from where they are started.
+    // liboriel.so and its like are programs: Android has to put them into a folder, from where they are started.
     packaging.jniLibs {
         useLegacyPackaging = true
         keepDebugSymbols += "**/*.so"

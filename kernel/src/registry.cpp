@@ -996,11 +996,11 @@ static void set_dword(RegNode& n, const char16_t* name, u32 value) {
     n.values.push_back({name, reg::REG_DWORD, std::vector<u8>(p, p + 4)});
 }
 
-// What the user chose: POCKETNT_SERVICES=NAME=start,NAME=start... with 2 at the start, 3 when a program wants it, 4 never.
+// What the user chose: ORIEL_SERVICES=NAME=start,NAME=start... with 2 at the start, 3 when a program wants it, 4 never.
 static const std::unordered_map<std::u16string, u32>& chosen_services() {
     static const auto& all = *[] {
         auto* m = new std::unordered_map<std::u16string, u32>;
-        const char* p = std::getenv("POCKETNT_SERVICES");
+        const char* p = std::getenv("ORIEL_SERVICES");
         while (p && *p) {
             const char* e = std::strchr(p, ',');
             std::string one = e ? std::string(p, e) : std::string(p);
@@ -1316,7 +1316,7 @@ static void load_hive(RegNode& n) {
         set_dword(n, u"SvcHostSplitThresholdInKB", 64u << 20);
     }
     if (n.parent && upcase(n.name) == u"SVCHOST" && upcase(n.parent->name) == u"CURRENTVERSION") fix_groups(n);
-    // GPU Performance Counters' string table normally lives in dxgmms2.sys, which PocketNT does not unpack;
+    // GPU Performance Counters' string table normally lives in dxgmms2.sys, which Oriel does not unpack;
     // pntd3d.dll carries the public counter names at the same resource IDs so PDH and Task Manager can resolve them.
     if (n.parent && upcase(n.parent->name) == u"_V2PROVIDERS" &&
         upcase(n.name) == u"{5C3B2414-FD1D-44FB-8B00-E3194209DD1A}") {
@@ -1511,8 +1511,8 @@ static void fix_software_classes() {
         return shell;
     };
     RegNode& all = ensure(*classes, u"*", false);
-    to_android(all, u"PocketNT.Open", u"open", text_of(Text::OpenAndroid));
-    to_android(all, u"PocketNT.Share", u"share", text_of(Text::ShareAndroid));
+    to_android(all, u"Oriel.Open", u"open", text_of(Text::OpenAndroid));
+    to_android(all, u"Oriel.Share", u"share", text_of(Text::ShareAndroid));
     const std::u16string ours = u"\"C:\\Windows\\System32\\pntshell.exe\" ";
     auto command = [&](RegNode& verb, const char16_t* does) {
         RegNode& c = ensure(verb, u"command", false);
@@ -1520,23 +1520,23 @@ static void fix_software_classes() {
         set_sz(c, u"", ours + does + u" \"%1\"");
     };
     // The account is an administrator, and so is all that it starts. Some programs refuse to run as one.
-    RegNode& less = ensure(ensure(ensure(*classes, u"exefile", false), u"shell", false), u"PocketNT.User", false);
+    RegNode& less = ensure(ensure(ensure(*classes, u"exefile", false), u"shell", false), u"Oriel.User", false);
     set_sz(less, u"MUIVerb", text_of(Text::NoAdmin));
     command(less, u"user");
     // "Pin to Start": Windows' own is for its Start menu, which does not run here.
     for (const char16_t* type : {u"exefile", u"lnkfile", u"Folder"}) {
         RegNode& t = ensure(*classes, type, false);
         drop_key(ensure(ensure(t, u"shellex", false), u"ContextMenuHandlers", false), u"PintoStartScreen");
-        RegNode& pin = ensure(ensure(t, u"shell", false), u"PocketNT.Pin", false);
+        RegNode& pin = ensure(ensure(t, u"shell", false), u"Oriel.Pin", false);
         set_sz(pin, u"MUIVerb", u"@%SystemRoot%\\system32\\shell32.dll,-51606", reg::REG_EXPAND_SZ);
         command(pin, u"pin");
     }
     // What no program of the image opens, our shell finds one for (shell/files.cpp), or Android has it.
     RegNode& unknown = ensure(ensure(*classes, u"Unknown", false), u"shell", false);
-    RegNode& open = ensure(unknown, u"PocketNT.File", false);
+    RegNode& open = ensure(unknown, u"Oriel.File", false);
     set_sz(open, u"MUIVerb", text_of(Text::Open));
     command(open, u"open");
-    set_sz(unknown, u"", u"PocketNT.File");
+    set_sz(unknown, u"", u"Oriel.File");
     command(ensure(unknown, u"Open", false), u"open");
     // Links, too: Windows asks which program is to open them when more than one has registered for them since the last choice.
     // Those that ask for "open" by name need it there, too: it has "openas" alone.
@@ -1572,7 +1572,7 @@ static void fix_software_classes() {
         if (reg_value(how, u"DelegateExecute") ? now.empty() : photo ? viewer : program_there(now)) continue;
         // The type of a program that is not there, such as Media Player: as long as it is known, Windows asks which one to use.
         if (!now.empty()) {
-            RegNode& mine = ensure(*classes, std::u16string(u"PocketNT") + ext, false);
+            RegNode& mine = ensure(*classes, std::u16string(u"Oriel") + ext, false);
             for (const char16_t* v : {u"", u"FriendlyTypeName"}) set_sz(mine, v, sz_of(*type, v), reg::REG_EXPAND_SZ);
             if (RegNode* icon = reg_child(*type, u"DefaultIcon")) set_sz(ensure(mine, u"DefaultIcon", false), u"", sz_of(*icon, u""), reg::REG_EXPAND_SZ);
             command(ensure(ensure(mine, u"shell", false), u"open", false), u"open");
@@ -1610,7 +1610,7 @@ static void fix_software_classes() {
                 if (RegNode* verb = reg_child(*shell, u"setdesktopwallpaper")) command(*verb, u"background");
     // Printing pictures is Photo Viewer's, too.
     if (!viewer) drop_key(ensure(ensure(kinds, u"image", false), u"shell", false), u"print");
-    // The Settings app needs the app platform. Its links open what the Control Panel has for them, or the menu of PocketNT.
+    // The Settings app needs the app platform. Its links open what the Control Panel has for them, or the menu of Oriel.
     RegNode& settings = ensure(*classes, u"ms-settings", false);
     set_sz(settings, u"URL Protocol", u"");
     RegNode& link = ensure(ensure(settings, u"shell", false), u"open", false);
@@ -1929,12 +1929,48 @@ void take_new_name() {
 
 }  // namespace
 
+constexpr char16_t kComputerName[] = u"ORIEL";
+
 std::u16string computer_name() {
     RegistryLock lk;
     RegNode* n = nullptr;
     const auto parts = split(u"\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ActiveComputerName");
     const std::u16string name = nt_success(walk(parts, parts.size(), false, n)) ? text_of(*n, u"ComputerName") : u"";
-    return name.empty() ? u"POCKETNT" : name;
+    return name.empty() ? kComputerName : name;
+}
+
+// ---- the name before 1.0.1 ---------------------------------------------------------------------
+//
+// Up to 1.0.0 what is kept in a root had the name of the project that Oriel is made from (NOTICE.md). The first start of a later
+// version gives it Oriel's: the journal, and the keys of our own programs. Nothing else looks for the name.
+constexpr char16_t kFormerName[] = u"PocketNT";
+
+// Where the journal is. The caller holds the lock, so nobody else is between looking and opening. If the old one cannot be
+// renamed it goes on as it is: a new one beside it would begin without all that was changed.
+static std::string journal_path(const std::string& folder, bool first, bool& taken_over) {
+    const std::string now = folder + "ORIEL.JOURNAL", former = folder + narrow(upcase(kFormerName)) + ".JOURNAL";
+    if (access(now.c_str(), F_OK) == 0 || access(former.c_str(), F_OK) != 0) return now;
+    if (!first) return former;
+    if (rename(former.c_str(), now.c_str()) != 0) {
+        logf("[registry] the journal keeps its old name: %s", strerror(errno));
+        return former;
+    }
+    logf("[registry] the journal of an older version was taken over");
+    return taken_over = true, now;
+}
+
+static void take_former_keys(bool taken_over) {
+    const std::u16string places[] = {u"\\REGISTRY\\MACHINE\\SOFTWARE\\", u"\\REGISTRY\\USER\\" + g_user_sid + u"\\Software\\"};
+    for (const std::u16string& at : places) {
+        std::shared_ptr<RegNode> n;
+        if (nt_success(reg_open(at + kFormerName, false, n)) && !nt_success(reg_rename(*n, u"Oriel")))
+            logf("[registry] %s%s keeps its name", narrow(at).c_str(), narrow(kFormerName).c_str());
+    }
+    // The accounts were made for the computer's name, so a computer that is there keeps it. The person can have given it another.
+    if (!taken_over) return;
+    RegNode* n = nullptr;
+    const auto parts = split(u"\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Control\\ComputerName\\ComputerName");
+    if (nt_success(walk(parts, parts.size(), false, n)) && text_of(*n, u"ComputerName") == kComputerName) set_sz(*n, u"ComputerName", upcase(kFormerName));
 }
 
 // ---- hives of programs -------------------------------------------------------------------------
@@ -1943,7 +1979,7 @@ std::u16string computer_name() {
 // \REGISTRY\A, and the file has a mark that says which they are; so they stay with it when it is renamed. What a hive from
 // elsewhere has in it is copied there when it is first loaded.
 
-constexpr char kMark[] = "PocketNT";    // and 16 bytes, in a part of the base block that Windows leaves empty
+constexpr char kMark[8] = "Oriel";  // and 16 bytes, in a part of the base block that Windows leaves empty
 constexpr off_t kMarkAt = 0xE00;
 
 // A hive with nothing but its root.
@@ -1993,7 +2029,9 @@ NTSTATUS reg_app_hive(const std::string& file, std::shared_ptr<RegNode>& out) {
     struct stat sb;
     if (fstat(fd, &sb) != 0 || !S_ISREG(sb.st_mode)) return st::ACCESS_DENIED;
     u8 mark[24] = {};
-    bool marked = pread(fd, mark, sizeof mark, kMarkAt) == sizeof mark && std::memcmp(mark, kMark, 8) == 0;
+    static const std::string former = narrow(kFormerName);  // eight letters, and as good a mark: its keys are there all the same
+    static_assert(std::size(kFormerName) == 9);
+    bool marked = pread(fd, mark, sizeof mark, kMarkAt) == sizeof mark && (!std::memcmp(mark, kMark, 8) || !std::memcmp(mark, former.data(), 8));
     const bool fresh = !marked;
     if (fresh) {
         if (sb.st_size == 0) {
@@ -2142,7 +2180,7 @@ void registry_init(const std::string& root, const std::u16string& user_sid) {
     // The image's own name is the one of the machine it was made on.
     for (const char16_t* k : {u"ComputerName", u"ActiveComputerName"}) {
         RegNode& name = ensure(ensure(ensure(ensure(*system, widen(set), false), u"Control", false), u"ComputerName", false), k, false);
-        set_sz(name, u"ComputerName", u"POCKETNT");
+        set_sz(name, u"ComputerName", kComputerName);
     }
 
     // The user has no password, and nobody can log on from elsewhere.
@@ -2260,9 +2298,10 @@ void registry_init(const std::string& root, const std::u16string& user_sid) {
         }
     }
 
-    const std::string jpath = cfg + "POCKETNT.JOURNAL";
     sh.lock.lock();
     const bool first = sh.session_start == ~0ull;
+    bool taken_over = false;
+    const std::string jpath = journal_path(cfg, first, taken_over);
     if (first) {
         mend_journal(jpath);
         compact_journal(jpath, user_sid);
@@ -2278,6 +2317,7 @@ void registry_init(const std::string& root, const std::u16string& user_sid) {
     sh.lock.unlock();
     if (first) {
         leave_temporary_profile(root);
+        take_former_keys(taken_over);
         take_new_name();
     }
 }

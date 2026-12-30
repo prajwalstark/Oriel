@@ -43,7 +43,7 @@ def newest():
 
 def wrong(mb, sha256, url):
     """What is wrong with it, None if nothing is."""
-    request = urllib.request.Request(url, method="GET" if sha256 else "HEAD", headers={"User-Agent": "PocketNT"})
+    request = urllib.request.Request(url, method="GET" if sha256 else "HEAD", headers={"User-Agent": "Oriel"})
     for turn in range(3):
         time.sleep(turn * 5)
         try:

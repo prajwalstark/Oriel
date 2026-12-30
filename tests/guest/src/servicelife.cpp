@@ -44,7 +44,7 @@ static bool reaches(SC_HANDLE s, DWORD state) {
 static DWORD make(SC_HANDLE& s) {
     wchar_t path[MAX_PATH + 16];
     swprintf(path, MAX_PATH + 16, L"%ls service", g_self);
-    s = CreateServiceW(g_scm, kName, L"PocketNT test", SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, SERVICE_AUTO_START, SERVICE_ERROR_NORMAL,
+    s = CreateServiceW(g_scm, kName, L"Oriel test", SERVICE_ALL_ACCESS, SERVICE_WIN32_OWN_PROCESS, SERVICE_AUTO_START, SERVICE_ERROR_NORMAL,
                        path, nullptr, nullptr, nullptr, nullptr, nullptr);
     return s ? 0 : GetLastError();
 }

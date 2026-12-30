@@ -13,17 +13,17 @@ cd "$(dirname "$0")/.."
 D=${PNT_DIR:-/data/local/tmp/lang} lang=$1 text=${2:-hello} out=build/languages
 installer=${INSTALLER:-}
 mkdir -p "$out"
-adb shell "mkdir -p $D/rootfs/t" && adb push -q build/android/{pocketnt,pntgpu,pntsound} "$D/" && adb push -q build/guest/pntshell.exe "$D/rootfs/Windows/System32/" || exit 1
+adb shell "mkdir -p $D/rootfs/t" && adb push -q build/android/{oriel,pntgpu,pntsound} "$D/" && adb push -q build/guest/pntshell.exe "$D/rootfs/Windows/System32/" || exit 1
 [ -z "$installer" ] || adb push -q "$installer" "$D/rootfs/t/setup.exe"
 failed=0
-stop='for p in $(pidof pocketnt); do [ "$(readlink /proc/$p/cwd)" = "$PWD" ] && kill -9 $p; done'  # only the session of this directory
+stop='for p in $(pidof oriel); do [ "$(readlink /proc/$p/cwd)" = "$PWD" ] && kill -9 $p; done'  # only the session of this directory
 check() { if [ "$2" = 0 ]; then echo "ok   $lang: $1"; else echo "FAIL $lang: $1"; failed=1; fi; }
 
 # A session with the desktop: the lines are for the kernel's input, "wait N", or "shot NAME".
 session() {  # name of the log; the lines come from standard input
     {
         echo "cd $D; rm -f l.in l.bmp $1.log; : > l.in"
-        echo "POCKETNT_INPUT=\$PWD/l.in POCKETNT_SCREEN=\$PWD/l.bmp timeout 170 ./pocketnt --root rootfs --log \$PWD/$1.log -v 'C:\\Windows\\System32\\pntshell.exe' </dev/null >/dev/null 2>&1 &"
+        echo "ORIEL_INPUT=\$PWD/l.in ORIEL_SCREEN=\$PWD/l.bmp timeout 170 ./oriel --root rootfs --log \$PWD/$1.log -v 'C:\\Windows\\System32\\pntshell.exe' </dev/null >/dev/null 2>&1 &"
         while IFS= read -r l; do
             case $l in
             wait*) echo "sleep ${l#wait }" ;;
@@ -40,7 +40,7 @@ session() {  # name of the log; the lines come from standard input
 run() {  # lines of a command file
     printf '@echo off\r\n%s\r\n' "$1" >"$out/run.cmd"
     adb push -q "$out/run.cmd" "$D/rootfs/t/run.cmd"
-    adb shell "cd $D && timeout ${2:-90} ./pocketnt --root rootfs 'C:\\Windows\\System32\\cmd.exe' /c 'C:\\t\\run.cmd' 2>/dev/null; $stop" </dev/null | tr -d '\r'
+    adb shell "cd $D && timeout ${2:-90} ./oriel --root rootfs 'C:\\Windows\\System32\\cmd.exe' /c 'C:\\t\\run.cmd' 2>/dev/null; $stop" </dev/null | tr -d '\r'
 }
 
 run 'reg query HKLM\SYSTEM\CurrentControlSet\Control\Nls\Language /v InstallLanguage & reg query "HKCU\Control Panel\International" /v LocaleName & reg query "HKLM\SYSTEM\CurrentControlSet\Control\MUI\UILanguages"' >"$out/$lang.txt"

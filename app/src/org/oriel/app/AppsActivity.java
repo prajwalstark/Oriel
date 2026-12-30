@@ -222,7 +222,7 @@ public final class AppsActivity extends Activity {
                     ((View) search.getParent()).setVisibility(all.isEmpty() ? View.INVISIBLE : View.VISIBLE);
                     fill();
                 });
-            }, "pocketnt-apps").start();
+            }, "oriel-apps").start();
         }
     };
 

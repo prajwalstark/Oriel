@@ -1,15 +1,15 @@
 # The Windows image
 
-PocketNT brings its own kernel, but the programs and DLLs of Windows itself are Microsoft's, and are not part of
+The app brings its own kernel, but the programs and DLLs of Windows itself are Microsoft's, and are not part of
 the app or of this repository. The app gets them from Microsoft, as an image of Windows 11 for ARM64. Microsoft's
 license terms apply to it.
 
 ## One version, one kind of file
 
-PocketNT is made for **Windows 11 Pro 26H2, build 26300.10251**, the version Microsoft offers now, and tested as a whole with it.
+It is made for **Windows 11 Pro 26H2, build 26300.10251**, the version Microsoft offers now, and tested as a whole with it.
 Other versions are not supported.
 
-PocketNT 0.1.0 to 0.1.2 installed 24H2. A Windows that is installed stays what it is when PocketNT is updated, but nothing is
+Versions 0.1.0 to 0.1.2 installed 24H2. A Windows that is installed stays what it is when the app is updated, but nothing is
 tested with 24H2 any more. To move to 26H2, use *Install Windows again*. Your files stay, installed
 programs and settings do not.
 
@@ -57,7 +57,7 @@ Microsoft's own root of 2011, which computers without Windows may have to be giv
 
 ## Where it is kept
 
-The app downloads into the phone's `Download/PocketNT` folder and leaves the file there, for the next time Windows is
+The app downloads into the phone's `Download/Oriel` folder and leaves the file there, for the next time Windows is
 installed. You can delete it, on the last page of the setup or in any file manager, and copy it to other devices. It stays when the
 app is removed; the app that is installed later has to be shown the file with *Choose file*, since Android hides it.
 
@@ -75,7 +75,7 @@ Windows has the language of its image. To change it, install Windows again. An E
 types Chinese, Japanese and Korean text just as well; only its own menus and dialogs are English, and old programs that do not
 know Unicode need the Windows of their language.
 
-Microsoft has each version in 38 languages, one file each. PocketNT's kernel has the code pages and fonts for all of
+Microsoft has each version in 38 languages, one file each. The kernel has the code pages and fonts for all of
 them. For the app to offer one, it takes a line in `WindowsImage.java` and at least the short check of `scripts/test_language.sh`.
 
 The app itself follows the phone's language, or the one chosen in it, of 25. Its texts are in `app/res/values/strings.xml`; a

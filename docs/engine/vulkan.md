@@ -1,10 +1,10 @@
 # Vulkan for Windows programs (design & foundation)
 
-Tracked under [issue #132](https://github.com/everettjf/PocketNT/issues/132) (*Games and emulators* for PocketNT 0.3).
+Planned under *Games and emulators* for version 0.3 of the engine.
 
 ## Why a separate ICD bridge
 
-PocketNT already runs Direct3D 11 on Android's native Vulkan driver by keeping the guest Windows
+The engine already runs Direct3D 11 on Android's native Vulkan driver by keeping the guest Windows
 library and the host Android Vulkan process separate:
 
 ```text
@@ -48,6 +48,6 @@ transport pattern used by `driver/gpu/` and `driver/umd/`.
 
 ## Limits
 
-- Games that require a kernel anti-cheat driver cannot run on PocketNT.
+- Games that require a kernel anti-cheat driver cannot run on it.
 - This PR is a **draft foundation** until Phase 1 connects the Windows ICD and daemon end to end
   with a guest test.

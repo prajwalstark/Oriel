@@ -783,7 +783,7 @@ void ensure_namespace() {
         directory(d);
     std::shared_ptr<Object> ex;
     // The service manager inspects \Driver and \FileSystem when starting services that depend on
-    // kernel drivers whose work PocketNT performs in-kernel.
+    // kernel drivers whose work Oriel performs in-kernel.
     for (const char16_t* drv : {u"NSI", u"AFD", u"TDX", u"Tcpip", u"NDIS", u"NetBT", u"NetBIOS", u"BFE",
                                 u"Mup", u"rdbss", u"mrxsmb", u"mrxsmb20", u"bowser", u"nsiproxy", u"Npfs",
                                 u"KSecDD", u"CNG", u"HTTP", u"mpsdrv"}) {

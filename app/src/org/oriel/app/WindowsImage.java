@@ -26,8 +26,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
 
 /**
- * The Windows images PocketNT is made for. They are on Microsoft's servers, in one file for each language. The app
- * keeps its copy in the phone's Download/PocketNT, where the user sees it and where it outlives the app.
+ * The Windows images Oriel is made for. They are on Microsoft's servers, in one file for each language. The app
+ * keeps its copy in the phone's Download/Oriel, where the user sees it and where it outlives the app.
  */
 final class WindowsImage {
     static final String VERSION = "26H2", EDITION = "Professional";

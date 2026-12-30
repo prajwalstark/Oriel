@@ -1130,7 +1130,7 @@ NTSTATUS afd_ioctl(Call& c, const std::shared_ptr<File>& f, u64 event, u64 apc, 
                 setsockopt(ep->fd, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
             }
             // Linux rejects binding an IPv4-mapped IPv6 address (::ffff:a.b.c.d) with EINVAL when IPV6_V6ONLY is set.
-            // Clear PocketNT's default IPV6_V6ONLY unless the program explicitly configured it.
+            // Clear Oriel's default IPV6_V6ONLY unless the program explicitly configured it.
             if (a.ss_family == AF_INET6 && ep->family == AF_INET6 && !ep->bound && !ep->v6only_set &&
                 IN6_IS_ADDR_V4MAPPED(&reinterpret_cast<sockaddr_in6&>(a).sin6_addr)) {
                 int off = 0;

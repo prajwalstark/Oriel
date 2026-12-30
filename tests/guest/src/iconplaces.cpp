@@ -144,6 +144,6 @@ int main() {
     Sleep(2000);
     printf("one that came meanwhile: there %s, icons on top of each other %d\n", yes(there), on_top());
     for (int i = 0; i < 5; ++i) folder(i, false);
-    RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\PocketNT\\Icons");
+    RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Oriel\\Icons");
     return 0;
 }

@@ -62,7 +62,7 @@ struct Keys {
 
     Keys() {
         std::memcpy(vk, kKeys, sizeof vk);
-        const char* v = std::getenv("POCKETNT_KEYBOARD");  // a layout's number, for tests
+        const char* v = std::getenv("ORIEL_KEYBOARD");  // a layout's number, for tests
         const u32 want = v ? static_cast<u32>(std::strtoul(v, nullptr, 16)) : 0;
         for (const Known& k : kKnown)
             if (want ? k.klid == want : k.lang == installed_language().lcid) known = &k;

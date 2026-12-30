@@ -13,7 +13,7 @@ void log_set_prefix(const char* prefix);
 [[gnu::format(printf, 1, 2)]] void logf(const char* fmt, ...);
 [[noreturn, gnu::format(printf, 1, 2)]] void fatal(const char* fmt, ...);
 
-// Whether the log takes details at all: not at level 0, and at level 1 only up to POCKETNT_LOG_LIMIT bytes, if that is
+// Whether the log takes details at all: not at level 0, and at level 1 only up to ORIEL_LOG_LIMIT bytes, if that is
 // set. Errors are always written.
 bool log_details();
 

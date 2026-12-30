@@ -52,7 +52,7 @@ import java.util.function.Consumer;
 
 /**
  * The first screens: the language, the license, the file with Windows, from Microsoft's server or from the user, and
- * then the work. libpntsetup.so (setup/ in the repository) reads the file and unpacks what PocketNT uses.
+ * then the work. libpntsetup.so (setup/ in the repository) reads the file and unpacks what Oriel uses.
  */
 final class Setup {
     static final int PICK = 2;  // the request code of the file chooser
@@ -661,7 +661,7 @@ final class Setup {
                 if (!activity.isShown() && (finished || message != null))
                     SessionService.tell(activity, finished ? string(R.string.ready_title) : message);
             });
-        }, "pocketnt-setup").start();
+        }, "oriel-setup").start();
     }
 
     // ---- Small view helpers ----

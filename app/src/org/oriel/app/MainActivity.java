@@ -596,7 +596,7 @@ public final class MainActivity extends PanelActivity {
             } catch (IOException e) {
                 main.post(() -> Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show());
             }
-        }, "pocketnt-files").start();
+        }, "oriel-files").start();
     }
 
     private boolean usbReceiverRegistered;
@@ -664,7 +664,7 @@ public final class MainActivity extends PanelActivity {
                 bridge.close();
                 main.post(() -> Toast.makeText(this, R.string.usb_failed, Toast.LENGTH_LONG).show());
             }
-        }, "pocketnt-usb-open").start();
+        }, "oriel-usb-open").start();
     }
 
     private boolean askedForStorage;

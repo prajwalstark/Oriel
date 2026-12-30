@@ -234,7 +234,7 @@ final class Programs {
                     follow(p, told);
                 }
             });
-        }, "pocketnt-program").start();
+        }, "oriel-program").start();
     }
 
     // ---- How the installation goes ----
@@ -243,7 +243,7 @@ final class Programs {
     private static final int STARTING = 20, LONGEST = 15 * 60;  // seconds: until Windows runs, and until something must be wrong
 
     private File mark(Program p, String how) {
-        return new File(root, "ProgramData/PocketNT/" + p.id + "." + how);
+        return new File(root, "ProgramData/Oriel/" + p.id + "." + how);
     }
 
     private static boolean isOpen(Session session, Program p) {

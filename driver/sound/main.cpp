@@ -3,7 +3,7 @@
 // (kernel/src/win32k/host.cpp), with the session's sound memory as descriptor 3; when nothing has
 // run for a while it ends by itself.
 //
-// POCKETNT_SOUND=file.wav writes what would be heard into a file instead, at the same speed.
+// ORIEL_SOUND=file.wav writes what would be heard into a file instead, at the same speed.
 #include <aaudio/AAudio.h>
 #include <errno.h>
 #include <linux/futex.h>
@@ -200,7 +200,7 @@ int main() {
     if (p == MAP_FAILED) return 1;
     g_shared = static_cast<Shared*>(p);
     signal(SIGPIPE, SIG_IGN);
-    const char* file = getenv("POCKETNT_SOUND");
+    const char* file = getenv("ORIEL_SOUND");
     Wav wav(file);
     g_shared->latency = 0;
     g_shared->wanted = 0;

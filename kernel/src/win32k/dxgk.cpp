@@ -54,7 +54,7 @@ constexpr u32 kAdapterInfo[2][5] = {{kGpu, kGpuLuidLow, kLuidHigh, 1, 0}, {kAdap
 
 bool have_gpu() {
     static const bool yes = [] {
-        const char* v = std::getenv("POCKETNT_GPU");  // 0: do without it
+        const char* v = std::getenv("ORIEL_GPU");  // 0: do without it
         if ((v && *v == '0') || !gpu_available()) return false;
         ResolvedPath rp;
         return nt_success(resolve_nt_path(u"\\??\\C:\\Windows\\System32\\pntd3d.dll", rp)) && rp.exists;  // and the driver
@@ -117,7 +117,7 @@ Object::~Object() {
 }
 std::pair<std::u16string, std::u16string> shown_adapter() {
     const bool gpu = have_gpu();
-    return {adapter_name(gpu), gpu ? u"POCKETNT" : u"BASICRENDER"};
+    return {adapter_name(gpu), gpu ? u"ORIEL" : u"BASICRENDER"};
 }
 std::mutex g_mu;
 std::condition_variable g_work_done;
@@ -322,7 +322,7 @@ NTSYS(NtGdiDdDDIQueryAdapterInfo) {
             if (want == u"DRIVERVERSION") return answer(driver_version);
             if (want == u"DRIVERDATE") return answer(u"1-1-2026");
             if (want == u"MATCHINGDEVICEID")
-                return answer(gpu ? u"ROOT\\POCKETNT\\0000" : u"ROOT\\BASICRENDER\\0000");
+                return answer(gpu ? u"ROOT\\ORIEL\\0000" : u"ROOT\\BASICRENDER\\0000");
             if (want == u"HARDWAREINFORMATION.BIOSSTRING") {
                 const HostGpuInfo& hw = host_gpu_info();
                 if (gpu && hw.valid)
@@ -560,7 +560,7 @@ NTSYS(NtUserDisplayConfigGetDeviceInfo) {
         return st::SUCCESS;
     case 4:  // GET_ADAPTER_NAME
         if (size < 0x114) return st::INVALID_PARAMETER;
-        put(p + 0x14, gpu ? u"\\\\?\\ROOT#PocketNT#0000" : u"\\\\?\\ROOT#BasicRender#0000");
+        put(p + 0x14, gpu ? u"\\\\?\\ROOT#Oriel#0000" : u"\\\\?\\ROOT#BasicRender#0000");
         return st::SUCCESS;
     case 9:  // GET_ADVANCED_COLOR_INFO {flags, encoding: RGB, bits a channel}
         if (size < 0x20) return st::INVALID_PARAMETER;

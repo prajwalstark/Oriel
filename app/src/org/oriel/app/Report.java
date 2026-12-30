@@ -223,7 +223,7 @@ final class Report {
         ActivityManager am = a.getSystemService(ActivityManager.class);
         ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo();
         am.getMemoryInfo(memory);
-        SharedPreferences prefs = a.getSharedPreferences("app", Context.MODE_PRIVATE);  // no version: PocketNT 0.1.2 or older installed it
+        SharedPreferences prefs = a.getSharedPreferences("app", Context.MODE_PRIVATE);  // no version: an early version of the engine installed it
         DisplayMetrics m = a.getResources().getDisplayMetrics();
         StringBuilder b = new StringBuilder();
         line(b, Brand.NAME, Updates.version(a) + ", in " + a.getResources().getConfiguration().getLocales().get(0).toLanguageTag());

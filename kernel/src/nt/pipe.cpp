@@ -3,7 +3,7 @@
 // A pipe is a pair of connected Unix sockets, so an end handed to another process is just a
 // descriptor. Names are the host's abstract socket names, which every process of the session sees and
 // which go away with the process that holds them. The n-th instance of a pipe has two:
-//   pocketnt-pipe.<session>.<hash of the name>.<n>    taken as long as the instance exists
+//   oriel-pipe.<session>.<hash of the name>.<n>    taken as long as the instance exists
 //   the same with "+" at the end                      listened on while a client may connect
 // While an end listens, its descriptor is the listening socket. A process that gets it then, by inheritance or by DuplicateHandle, gets a
 // channel to the one that it comes from: whoever takes the client sends the others its socket over that.
@@ -82,7 +82,7 @@ std::string address_base(const std::u16string& name) {
     u64 h = 0xCBF29CE484222325;
     for (char16_t ch : upper) h = (h ^ ch) * 0x100000001B3;
     char buf[80];
-    std::snprintf(buf, sizeof buf, "pocketnt-pipe.%llx.%016llx.", static_cast<unsigned long long>(session),
+    std::snprintf(buf, sizeof buf, "oriel-pipe.%llx.%016llx.", static_cast<unsigned long long>(session),
                   static_cast<unsigned long long>(h));
     return buf;
 }

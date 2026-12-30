@@ -1,15 +1,15 @@
-# PocketNT: what it is, its limits, and what Oriel does about them
+# The original app: what it is, its limits, and what Oriel does about them
 
-This looks at PocketNT at commit b4d415b (30 December 2026). It rests on its source, its documentation and its issue references. The engine was read
+This looks at the app that Oriel was made from ([NOTICE.md](../NOTICE.md)), as it was on 30 December 2026. It rests on its source, its documentation and its issue references. The engine was read
 in parts, not line by line: its entry point, start, access checks and the protocol to the app closely, the rest by its structure and documentation.
 
 ## 1. What it does
 
-PocketNT is an **Android app**, not a program for Windows. It plays the part of the Windows kernel, so that unmodified Windows programs and
+It is an **Android app**, not a program for Windows. It plays the part of the Windows kernel, so that unmodified Windows programs and
 Microsoft's own DLLs run in Android processes.
 
 1. **Setup** downloads Microsoft's image of Windows 11 for Arm (6.4 GB, 19 languages), checks its SHA-256, and unpacks it into the app's folder.
-2. **Start** launches `pocketnt`. Each Windows process is a Linux process. A seccomp filter turns every Windows system call into a signal, which
+2. **Start** launches the kernel. Each Windows process is a Linux process. A seccomp filter turns every Windows system call into a signal, which
    the kernel answers. It has handlers for 843 of them.
 3. **The desktop** is drawn into shared memory, which the app shows. Touches, keys and the clipboard go back over a socket.
 4. **Graphics** go from Direct3D 11 or OpenGL through its own driver to the phone's Vulkan. x64 and x86 programs run through Prism, Microsoft's translator.
@@ -62,10 +62,10 @@ Microsoft's own DLLs run in Android processes.
 
 | Improvement | What stands in the way |
 | --- | --- |
-| Direct3D 9 and 12 on the GPU | PocketNT plans it through Vulkan for Windows programs. A large piece of work on the driver |
+| Direct3D 9 and 12 on the GPU | The original project plans it through Vulkan for Windows programs. A large piece of work on the driver |
 | Enforcing file permissions | Each program would need a process of another user, which Android gives no app |
 | HTTPS for the Windows image | Whether Microsoft's delivery server offers it for these files has to be tried. The checksum makes it less urgent |
 | Fewer processes, so that Android ends Windows less often | Services already share processes. More of that risks their stability |
 | The new screens in the 25 languages of the app | They need people who speak them. Until then these screens are in English |
-| Speed and memory | Only worth touching with measurements on several phones. PocketNT's `scripts/bench.sh` is a start |
-| Store apps | Need Windows' licensing service. PocketNT does not work around it, and neither does Oriel |
+| Speed and memory | Only worth touching with measurements on several phones. `scripts/bench.sh` is a start |
+| Store apps | Need Windows' licensing service. Oriel does not work around it |

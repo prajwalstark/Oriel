@@ -6,7 +6,7 @@
 // recursive lock guards all of it, as win32k's own user lock does: it is taken for every
 // win32k system service and let go while a service calls out to user mode or waits.
 //
-// A session starts with the first pocketnt. It forks the session host, a process without
+// A session starts with the first oriel. It forks the session host, a process without
 // Windows code that composes the screen, takes input from outside and cleans up after
 // processes that died. The host lives as long as any process of the session does.
 #pragma once

@@ -30,7 +30,7 @@ final class About {
             does.add(() -> Help.open(a, Brand.page("")));
         }
         names.add(MainActivity.twoLines(a.getString(R.string.about_engine), a.getString(R.string.about_engine_by)));
-        does.add(() -> Help.open(a, Brand.ENGINE));
+        does.add(() -> Help.open(a, Brand.NOTICE));
         names.add(a.getString(R.string.about_license));
         does.add(() -> Help.open(a, LICENSE));
         b.setCustomTitle(head(a, b)).setItems(names.toArray(new CharSequence[0]), (d, i) -> does.get(i).run())

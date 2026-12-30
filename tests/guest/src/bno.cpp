@@ -1,4 +1,4 @@
-// Run the two roles under one PocketNT host. The system process has no stdout,
+// Run the two roles under one Oriel host. The system process has no stdout,
 // so the user process reports its last checkpoint through a global section.
 #include <windows.h>
 #include <winternl.h>

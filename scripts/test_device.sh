@@ -12,7 +12,7 @@
 #   X64=1 scripts/test_device.sh         with the programs of the tests built for x64
 #
 # The device needs the kernel's directory with a root filesystem (scripts/make_rootfs.py):
-# PNT_DIR (default /data/local/tmp/pnt) holding pocketnt and rootfs/.
+# PNT_DIR (default /data/local/tmp/pnt) holding oriel and rootfs/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -38,7 +38,7 @@ fi
 
 if [ "${NO_BUILD:-0}" != 1 ]; then
     ./scripts/build_kernel.sh >/dev/null
-    adb push -q build/android/{pocketnt,pntgpu,pntvk,pntsound} "$PNT_DIR/"
+    adb push -q build/android/{oriel,pntgpu,pntvk,pntsound} "$PNT_DIR/"
 fi
 adb shell "mkdir -p $PNT_DIR/rootfs/t"
 adb push -q tests/guest/*.cmd tests/guest/*.vbs tests/guest/*.cs "$PNT_DIR/rootfs/t/"
@@ -215,21 +215,21 @@ trap 'rm -rf "$tmp"' EXIT
 pass=0 fail=0
 for n in "${names[@]}"; do
     for ((r = 1; r <= REPEAT; r++)); do
-        env=${OLD_LINUX:+POCKETNT_OLD_LINUX=1}
-        [ -n "${OLD_CPU:-}" ] && env+=" POCKETNT_OLD_CPU=1"
-        [ -n "${UNTRAPPED:-}" ] && env+=" POCKETNT_UNTRAPPED=1"
-        [ "$n" = dpi ] && env+=" POCKETNT_DPI=192 POCKETNT_SCREEN_SIZE=2560x1600"
-        [[ $n == powersettings || $n == typing ]] && env+=" POCKETNT_INPUT=rootfs/t/input.txt"
-        [ "$n" = networks ] && env+=" POCKETNT_INPUT=$PNT_DIR/rootfs/t/net.in" && adb shell ": > $PNT_DIR/rootfs/t/net.in" </dev/null
-        [ "$n" = gamepad ] && env+=" POCKETNT_INPUT=$PNT_DIR/rootfs/t/pad.in" && adb shell ": > $PNT_DIR/rootfs/t/pad.in" </dev/null
+        env=${OLD_LINUX:+ORIEL_OLD_LINUX=1}
+        [ -n "${OLD_CPU:-}" ] && env+=" ORIEL_OLD_CPU=1"
+        [ -n "${UNTRAPPED:-}" ] && env+=" ORIEL_UNTRAPPED=1"
+        [ "$n" = dpi ] && env+=" ORIEL_DPI=192 ORIEL_SCREEN_SIZE=2560x1600"
+        [[ $n == powersettings || $n == typing ]] && env+=" ORIEL_INPUT=rootfs/t/input.txt"
+        [ "$n" = networks ] && env+=" ORIEL_INPUT=$PNT_DIR/rootfs/t/net.in" && adb shell ": > $PNT_DIR/rootfs/t/net.in" </dev/null
+        [ "$n" = gamepad ] && env+=" ORIEL_INPUT=$PNT_DIR/rootfs/t/pad.in" && adb shell ": > $PNT_DIR/rootfs/t/pad.in" </dev/null
         if [ "$n" = live_dpi ]; then
             adb shell "cd $PNT_DIR && : >rootfs/t/live_dpi.in"
-            env+=" POCKETNT_DPI=96 POCKETNT_SCREEN_SIZE=1280x800 POCKETNT_INPUT=$PNT_DIR/rootfs/t/live_dpi.in"
+            env+=" ORIEL_DPI=96 ORIEL_SCREEN_SIZE=1280x800 ORIEL_INPUT=$PNT_DIR/rootfs/t/live_dpi.in"
         fi
         # In a time zone of its own, so that the time test does not depend on the phone's.
         # What the kernel logs of DLLs that something looked for in vain comes and goes, with the number of its process.
         # Output goes through a pipe, so it is in the ANSI code page; the tests print ASCII.
-        adb shell "cd $PNT_DIR && TZ=Asia/Kolkata $env timeout 120 ./pocketnt --root rootfs cmd.exe /c C:\\\\t\\\\$n.cmd 2>&1; echo \"[exit \$?]\"" |
+        adb shell "cd $PNT_DIR && TZ=Asia/Kolkata $env timeout 120 ./oriel --root rootfs cmd.exe /c C:\\\\t\\\\$n.cmd 2>&1; echo \"[exit \$?]\"" |
             tr -d '\r' | LC_ALL=C sed -e '/^<[0-9]*> \[hard error\]/d' -e '/^\[gpu\] a transfer of a depth/d' >"$tmp/$n.out"
         if [ $update = 1 ]; then
             cp "$tmp/$n.out" "tests/guest/$n.expected"

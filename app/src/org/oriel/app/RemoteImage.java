@@ -34,7 +34,7 @@ final class RemoteImage implements Closeable {
     private final WindowsImage image;
     private final BooleanSupplier wanted;
     private final Runnable broken;
-    private final HandlerThread thread = new HandlerThread("pocketnt-image");
+    private final HandlerThread thread = new HandlerThread("oriel-image");
     private final ExecutorService loaders = Executors.newFixedThreadPool(AHEAD);
     // Used by one thread alone, that of the callback.
     private final Map<Long, Future<byte[]>> pieces = new LinkedHashMap<Long, Future<byte[]>>(16, 0.75f, true) {

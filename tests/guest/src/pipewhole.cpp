@@ -51,7 +51,7 @@ static void read_all(HANDLE p, const char* who) {
 }
 
 int main(int argc, char** argv) {
-    const char* name = "\\\\.\\pipe\\pocketnt whole";
+    const char* name = "\\\\.\\pipe\\oriel whole";
     if (argc > 1) {
         g_late = argv[1][0] == 'l';
         HANDLE p = CreateFileA(name, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, g_late ? FILE_FLAG_OVERLAPPED : 0, nullptr);

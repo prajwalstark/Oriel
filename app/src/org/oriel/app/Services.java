@@ -46,7 +46,7 @@ final class Services {
         return prefs(ctx).getBoolean("feature " + f.id, f.on);
     }
 
-    /** For the kernel's POCKETNT_SERVICES: 3 starts when it is wanted, 4 never. */
+    /** For the kernel's ORIEL_SERVICES: 3 starts when it is wanted, 4 never. */
     static String setting(Context ctx) {
         StringBuilder s = new StringBuilder();
         for (Feature f : ALL)

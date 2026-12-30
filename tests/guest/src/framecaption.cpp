@@ -8,7 +8,7 @@ static void pump(int ms) {
     }
 }
 // Probe the same mouse routing as the frontend. Calling WM_NCHITTEST directly
-// omits PocketNT's visual-caption mapping in resolve_mouse().
+// omits Oriel's visual-caption mapping in resolve_mouse().
 static int last_down = -100;
 static LRESULT CALLBACK observe(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     if (m == WM_NCLBUTTONDOWN || m == WM_LBUTTONDOWN) {

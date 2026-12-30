@@ -1,4 +1,4 @@
-// Windows Vulkan ICD (pntvk.dll / pntvk64.dll) for PocketNT.
+// Windows Vulkan ICD (pntvk.dll / pntvk64.dll) for Oriel.
 // Exports the standard Vulkan loader ICD entry points and forwards Phase 1 discovery calls over
 // D3DKMTEscape ("PNVK") -> kernel/src/win32k/vulkan.cpp -> Android pntvk daemon.
 //

@@ -13,7 +13,7 @@ test "web addresses keep only their kind" {
 
 test "mail addresses go, other uses of @ stay" {
     assert cleaned("from jane.doe+x@mail.example.org: hi") == "from ...@...: hi"
-    assert cleaned("socket @pocketnt.12.3") == "socket @pocketnt.12.3"
+    assert cleaned("socket @oriel.12.3") == "socket @oriel.12.3"
     assert cleaned("a@b") == "a@b"
 }
 

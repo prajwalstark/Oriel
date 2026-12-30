@@ -5,7 +5,7 @@
 
 #include <cstdio>
 
-static const wchar_t kKey[] = L"Software\\PocketNTKeyRights";
+static const wchar_t kKey[] = L"Software\\OrielKeyRights";
 
 static void rights(const char* what, HKEY key) {
     PUBLIC_OBJECT_BASIC_INFORMATION i{};

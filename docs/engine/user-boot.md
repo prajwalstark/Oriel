@@ -1,7 +1,7 @@
 # Windows user-mode boot
 
 The [current boot path](architecture.md) hands control to the Windows loader in
-`LdrInitializeThunk`. It starts Microsoft's SCM on demand. One PocketNT host
+`LdrInitializeThunk`. It starts Microsoft's SCM on demand. One engine host
 shares its kernel state between Windows session 0 (services) and session 1
 (interactive programs). The host's random IPC identifier is independent of both.
 
@@ -19,10 +19,10 @@ POSIX shell on the development machine.
 
 ```sh
 adb push build/session.exe /data/local/tmp/pnt/rootfs/t/session.exe
-adb shell 'cd /data/local/tmp/pnt && timeout 45 ./pocketnt --root rootfs -v --log user.log cmd.exe /c C:\\t\\session.exe user'
-adb shell 'cd /data/local/tmp/pnt && timeout 45 ./pocketnt --root rootfs --system -v --log system.log cmd.exe /c C:\\t\\session.exe system'
-adb shell 'cd /data/local/tmp/pnt && timeout 45 ./pocketnt --root rootfs sc.exe query RpcSs'
-adb shell 'cd /data/local/tmp/pnt && timeout 45 ./pocketnt --root rootfs sc.exe query RpcEptMapper'
+adb shell 'cd /data/local/tmp/pnt && timeout 45 ./oriel --root rootfs -v --log user.log cmd.exe /c C:\\t\\session.exe user'
+adb shell 'cd /data/local/tmp/pnt && timeout 45 ./oriel --root rootfs --system -v --log system.log cmd.exe /c C:\\t\\session.exe system'
+adb shell 'cd /data/local/tmp/pnt && timeout 45 ./oriel --root rootfs sc.exe query RpcSs'
+adb shell 'cd /data/local/tmp/pnt && timeout 45 ./oriel --root rootfs sc.exe query RpcEptMapper'
 ```
 
 Both probes must print PASS. The first sees session 1 for itself and 0 for
@@ -60,7 +60,7 @@ disposable test directory, use a fresh input file for the system launch.
 
 ```sh
 adb push build/bno.exe /data/local/tmp/pnt/rootfs/t/bno.exe
-adb shell 'cd /data/local/tmp/pnt && printf "r\t--system\tC:/t/bno.exe\n" > bno.input && POCKETNT_INPUT=bno.input timeout 32 ./pocketnt --root rootfs --log bno.log -v cmd.exe /c C:/t/bno.exe'
+adb shell 'cd /data/local/tmp/pnt && printf "r\t--system\tC:/t/bno.exe\n" > bno.input && ORIEL_INPUT=bno.input timeout 32 ./oriel --root rootfs --log bno.log -v cmd.exe /c C:/t/bno.exe'
 ```
 
 Expect `PASS sessions 0/1: Section Event Mutant Semaphore`. Each process
@@ -78,10 +78,10 @@ Use a real phone and a disposable Windows test root prepared as in
 kernel appends. Repeat with a fresh root and an initialized root separately.
 
 ```sh
-adb shell 'cd /data/local/tmp/pnt && POCKETNT_NTTRACE=errors POCKETNT_LOG_LIMIT=8388608 timeout 60 ./pocketnt --root rootfs --log scm-01.log -v sc.exe query RpcSs'
+adb shell 'cd /data/local/tmp/pnt && ORIEL_NTTRACE=errors ORIEL_LOG_LIMIT=8388608 timeout 60 ./oriel --root rootfs --log scm-01.log -v sc.exe query RpcSs'
 adb pull /data/local/tmp/pnt/scm-01.log
 python3 scripts/nttrace.py scm-01.log
-adb shell 'cd /data/local/tmp/pnt && POCKETNT_NTTRACE=all POCKETNT_LOGTIME=1 POCKETNT_LOG_LIMIT=8388608 timeout 60 ./pocketnt --root rootfs --log cmd-01.log -v cmd.exe /c echo PNT_ALL_OK'
+adb shell 'cd /data/local/tmp/pnt && ORIEL_NTTRACE=all ORIEL_LOGTIME=1 ORIEL_LOG_LIMIT=8388608 timeout 60 ./oriel --root rootfs --log cmd-01.log -v cmd.exe /c echo PNT_ALL_OK'
 adb pull /data/local/tmp/pnt/cmd-01.log
 python3 scripts/nttrace.py cmd-01.log --replay
 ```

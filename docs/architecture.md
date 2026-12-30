@@ -5,14 +5,14 @@
         │  Session, Kernel, Link                     │ Core
         │  process, socket, shared memory            │ JNI: bytes in, bytes out
         ▼                                            ▼
- libpocketnt.so, the NT kernel in user mode     liborielcore.so                 kernel/    C++        core/   Blood
+ liboriel.so, the NT kernel in user mode        liborielcore.so                 kernel/    C++        core/   Blood
  libpntgpu.so, libpntsound.so, libpntsetup.so   judges, explains, cleans        driver/, setup/
         │
         ▼
  Windows' own DLLs and programs, with pntshell.exe and the pnt*.dll drivers     shell/, driver/   Windows programs, built with Zig
 ```
 
-The engine is PocketNT's. [docs/engine](engine/README.md) has its own documentation, above all [architecture](engine/architecture.md).
+The engine has documentation of its own in [docs/engine](engine/README.md), above all [architecture](engine/architecture.md).
 
 ## What does what
 
@@ -39,17 +39,20 @@ plain text for `clean`. A new question needs a line in `api.blood` and a method 
 
 **The home screen is drawn with Android's own views.** The app has no dependencies, and an APK of under 7 MB.
 
-**Windows' internal names stay.** `libpocketnt.so`, `POCKETNT_*` and `Software\PocketNT` in the registry are not seen by users. Changing them
-would make every fix from PocketNT a conflict. The license allows them.
+**The engine has Oriel's name since 1.0.1.** Before, its files, its environment variables and its keys in the registry had the name of the project it comes
+from. The first start of a later version renames what is in a Windows that is there: the journal of the registry, the shell's keys, the app's folder in
+`ProgramData`, and the logs (`journal_path` and `take_former_keys` in `kernel/src/registry.cpp`, `takeOver` in `Kernel.java`). These are the only places
+that still know the old name. `scripts/test_takeover.sh` checks that nothing gets lost. Such a Windows keeps its computer name, for which its accounts
+were made. The short `pnt` in names of files stays.
 
-## Taking fixes from PocketNT
+## Taking fixes from the original project
 
-The first commit is PocketNT unchanged. To merge what is new there:
+[NOTICE.md](../NOTICE.md) has its address, and `oriel.properties` the commit that the engine comes from. Its files have their old places here, but the names
+in them differ. So make the same change to both of its versions first, the old commit and the new one, by replacing its name with `Oriel`, `oriel` and `ORIEL`.
+What then differs between the two applies here:
 
 ```sh
-git remote add upstream https://github.com/everettjf/PocketNT
-git fetch upstream
-git diff b4d415b upstream/main -- kernel driver shell setup tests | git apply --3way
+git diff OLD-RENAMED NEW-RENAMED -- kernel driver shell setup tests | git apply --3way
 ```
 
 `app/` moved to `org/oriel/app`, so changes there are carried over by hand. Put the new commit into `oriel.properties` and `NOTICE.md`.

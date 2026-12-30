@@ -1,4 +1,4 @@
-// Smoke test for PocketNT's Windows Vulkan ICD (pntvk.dll / pntvk64.dll).
+// Smoke test for Oriel's Windows Vulkan ICD (pntvk.dll / pntvk64.dll).
 // Loads the ICD, negotiates the loader interface, and exercises Phase 1 discovery queries.
 #include <windows.h>
 

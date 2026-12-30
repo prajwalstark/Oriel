@@ -122,7 +122,7 @@ static int direct2d() {
     rt->BeginDraw();
     rt->Clear(&white);
     D2D1_RECT_F box = {10, 10, 310, 60};
-    rt->DrawText(L"PocketNT", 8, tf, &box, b1, D2D1_DRAW_TEXT_OPTIONS_NONE, DWRITE_MEASURING_MODE_NATURAL);
+    rt->DrawText(L"Graphics", 8, tf, &box, b1, D2D1_DRAW_TEXT_OPTIONS_NONE, DWRITE_MEASURING_MODE_NATURAL);
     D2D1_ELLIPSE e = {{160, 150}, 80, 50};
     rt->FillEllipse(&e, b2);
     CK(rt->EndDraw(0, 0));

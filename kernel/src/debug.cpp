@@ -1,4 +1,4 @@
-// A debugging aid: POCKETNT_HRTRACE=shell32.dll,comdlg32.dll logs every failing result those
+// A debugging aid: ORIEL_HRTRACE=shell32.dll,comdlg32.dll logs every failing result those
 // modules test for.
 //
 // Compiled code tests an HRESULT or NTSTATUS with "tbnz wN, #31" (or tbz). Those instructions are
@@ -6,7 +6,7 @@
 // have done and logs the ones that saw a negative value. Nothing is changed when the variable is
 // not set.
 //
-// POCKETNT_BREAK=shell32.dll+2040a8,... logs the registers and callers at those places. The
+// ORIEL_BREAK=shell32.dll+2040a8,... logs the registers and callers at those places. The
 // instruction there has to be one the handler can stand in for: BL, MOV Xd, Xm, or PACIBSP (the
 // first of most functions), CBZ, CBNZ, TBZ or TBNZ.
 #include <sys/mman.h>
@@ -71,8 +71,8 @@ bool own_pages(u64 at, size_t len) {
 }  // namespace
 
 void debug_image_mapped(const std::string& path, u64 base) {
-    static const char* results = std::getenv("POCKETNT_HRTRACE");
-    static const char* breaks = std::getenv("POCKETNT_BREAK");
+    static const char* results = std::getenv("ORIEL_HRTRACE");
+    static const char* breaks = std::getenv("ORIEL_BREAK");
     if (!results && !breaks) return;
     std::string name = path.substr(path.find_last_of("\\/") + 1);
     for (char& ch : name) ch = static_cast<char>(std::tolower(ch));
@@ -164,8 +164,8 @@ bool debug_breakpoint(ucontext_t* uc) {
                 const u32* v = gp<u32>(m.regs[k]);
                 logf("[trace]   x%d: %x %x %x %x %x %x %x %x", k, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]);
             }
-        // POCKETNT_BREAKMEM=1: and what is around the third, a heap block for one
-        static const bool around = std::getenv("POCKETNT_BREAKMEM") != nullptr;
+        // ORIEL_BREAKMEM=1: and what is around the third, a heap block for one
+        static const bool around = std::getenv("ORIEL_BREAKMEM") != nullptr;
         for (int k = -8; around && k < 24; ++k)
             if (u64 at = (m.regs[2] & ~15ull) + static_cast<i64>(k) * 16; AddressSpace::get().readable(at, 16)) {
                 const u64* v = gp<u64>(at);

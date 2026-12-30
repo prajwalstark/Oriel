@@ -1,5 +1,5 @@
 
-HKEY_CURRENT_USER\Software\PocketNTTest
+HKEY_CURRENT_USER\Software\OrielTest
     Num    REG_DWORD    0x2a
     Str    REG_SZ    some text
 

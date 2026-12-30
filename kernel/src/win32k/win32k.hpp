@@ -20,7 +20,7 @@ u32 thread_dpi_context();  // for CLIENTINFO of a new thread (misc.cpp)
 // What the calling thread sees of composition until its next win32k call. Programs are told the
 // desktop is composited, and it is, but by no DWM: DXGI has to put its frames in windows itself.
 void show_composition(bool on);
-bool watched_pixel_changed();  // POCKETNT_WATCH=x,y names a pixel of the screen; user lock held
+bool watched_pixel_changed();  // ORIEL_WATCH=x,y names a pixel of the screen; user lock held
 u32 dwm_request(u64 data, u32 len);  // a request to the desktop window manager; an HRESULT
 
 // win32u.dll was mapped: bind its system services.

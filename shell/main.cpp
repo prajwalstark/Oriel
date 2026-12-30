@@ -1,4 +1,4 @@
-// PocketNT's shell: the desktop that shell32 provides, and a taskbar. The taskbar of Windows 11 is an
+// Oriel's shell: the desktop that shell32 provides, and a taskbar. The taskbar of Windows 11 is an
 // app package that needs the whole app platform, and Explorer does not start as the shell without it.
 #include "files.hpp"
 #include "logon.hpp"
@@ -137,7 +137,7 @@ static int icon_at(HWND list, POINT at) {
 }
 
 // The name of each, and where it is at 96 DPI. A key for the size of the screen below has them for that size.
-static constexpr wchar_t kIconPlaces[] = L"Software\\PocketNT\\Icons";
+static constexpr wchar_t kIconPlaces[] = L"Software\\Oriel\\Icons";
 
 static std::wstring places_here() {
     return std::wstring(kIconPlaces) + L"\\" + std::to_wstring(MulDiv(GetSystemMetrics(SM_CXSCREEN), 96, ui::px(96))) + L"x" +
@@ -336,7 +336,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR line, int) {
     if (args && count == 3 && !wcscmp(args[1], L"background")) return files::background(args[2]);
     if (args && count == 3 && !wcscmp(args[1], L"settings")) return files::settings(args[2]);
     // One shell per session: a second one's desktop would lie on top of all windows. Held until this process ends.
-    CreateMutexW(nullptr, TRUE, L"Local\\PocketNT.Shell");
+    CreateMutexW(nullptr, TRUE, L"Local\\Oriel.Shell");
     const bool first = GetLastError() != ERROR_ALREADY_EXISTS;
     // edge PIXELS [dark|light]: how much of the left and the right is lost to the round corners of the screen, and the colours.
     if (args && (count == 3 || count == 4) && !wcscmp(args[1], L"edge")) {

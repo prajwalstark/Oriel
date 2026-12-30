@@ -1,4 +1,4 @@
-// pocketnt: runs a 64-bit Windows program natively on Linux/Android, with this process
+// oriel: runs a 64-bit Windows program natively on Linux/Android, with this process
 // standing in for the NT kernel.
 #include <sys/stat.h>
 #include <unistd.h>
@@ -29,7 +29,7 @@ using namespace pn;
 
 static void usage() {
     std::fprintf(stderr,
-                 "usage: pocketnt [options] PROGRAM [ARGS...]\n"
+                 "usage: oriel [options] PROGRAM [ARGS...]\n"
                  "  --root DIR     Windows root directory (contains Windows\\System32); drive C:\n"
                  "  --drive D=DIR[=LABEL]  another drive\n"
                  "  --iso FILE     put this disc image into drive E:, where it stays\n"
@@ -46,13 +46,13 @@ static void usage() {
                  "PROGRAM is a Windows path (C:\\Windows\\System32\\cmd.exe), a name in System32\n"
                  "(cmd.exe), or a host path, which is reachable as drive Z:.\n"
                  "Environment:\n"
-                 "  POCKETNT_ROOT         the root, when --root is not given\n"
-                 "  POCKETNT_SCREEN       where the display is written, as a 32bpp BMP\n"
-                 "  POCKETNT_SCREEN_SIZE  WIDTHxHEIGHT of the display (default 1280x800)\n"
-                 "  POCKETNT_DPI          its DPI, 96 to 480 (default 96)\n"
-                 "  POCKETNT_INPUT        a FIFO or growing file of input lines (see win32k/input.cpp)\n"
-                 "  POCKETNT_SESSION      set for programs that join a running session\n"
-                 "  POCKETNT_GPU          0: no GPU adapter, Direct3D is drawn by WARP\n"
+                 "  ORIEL_ROOT         the root, when --root is not given\n"
+                 "  ORIEL_SCREEN       where the display is written, as a 32bpp BMP\n"
+                 "  ORIEL_SCREEN_SIZE  WIDTHxHEIGHT of the display (default 1280x800)\n"
+                 "  ORIEL_DPI          its DPI, 96 to 480 (default 96)\n"
+                 "  ORIEL_INPUT        a FIFO or growing file of input lines (see win32k/input.cpp)\n"
+                 "  ORIEL_SESSION      set for programs that join a running session\n"
+                 "  ORIEL_GPU          0: no GPU adapter, Direct3D is drawn by WARP\n"
                  "docs/development.md has the ones for debugging.\n");
     std::exit(2);
 }
@@ -97,7 +97,7 @@ int main(int argc, char** argv) {
         else if (a == "--system") as_system = true;
         else if (a == "--console") console = 1;
         else if (a == "--no-console") console = 0;
-        else if (a == "-v") g_verbose = std::getenv("POCKETNT_VERBOSE") ? std::atoi(std::getenv("POCKETNT_VERBOSE")) : 1;
+        else if (a == "-v") g_verbose = std::getenv("ORIEL_VERBOSE") ? std::atoi(std::getenv("ORIEL_VERBOSE")) : 1;
         else if (a == "-vv") g_verbose = 2;
         else if (a == "-vvv") g_verbose = 3;
         else if (a == "-h" || a == "--help") usage();
@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
     BootSpec spec;
     if (child) {
         if (!child_read_spec(spec)) {
-            std::fprintf(stderr, "pocketnt: --child without a parent\n");
+            std::fprintf(stderr, "oriel: --child without a parent\n");
             return 2;
         }
     } else if (i >= argc && session_socket.empty()) {
@@ -118,7 +118,7 @@ int main(int argc, char** argv) {
         std::snprintf(prefix, sizeof(prefix), "<%d> ", static_cast<int>(getpid()));
         log_set_prefix(prefix);
     }
-    if (const char* sz = std::getenv("POCKETNT_SCREEN_SIZE")) {
+    if (const char* sz = std::getenv("ORIEL_SCREEN_SIZE")) {
         // WIDTHxHEIGHT of the display win32k draws on
         int w = 0, h = 0;
         if (std::sscanf(sz, "%dx%d", &w, &h) == 2 && w >= 640 && h >= 400 && w <= 7680 && h <= 4320) {
@@ -126,11 +126,11 @@ int main(int argc, char** argv) {
             g_config.screen_h = h;
         }
     }
-    if (const char* dpi = std::getenv("POCKETNT_DPI")) {
+    if (const char* dpi = std::getenv("ORIEL_DPI")) {
         if (const int v = std::atoi(dpi); v >= 96 && v <= 480) g_config.dpi = static_cast<u32>(v);
     }
     if (root.empty()) {
-        const char* env = std::getenv("POCKETNT_ROOT");
+        const char* env = std::getenv("ORIEL_ROOT");
         root = env ? env : "rootfs";
     }
     {
@@ -146,10 +146,10 @@ int main(int argc, char** argv) {
             kernel_args.push_back(root);
         }
     }
-    if (!std::getenv("POCKETNT_SCREEN") && session_socket.empty())
-        setenv("POCKETNT_SCREEN", (root + "/../screen.bmp").c_str(), 1);
+    if (!std::getenv("ORIEL_SCREEN") && session_socket.empty())
+        setenv("ORIEL_SCREEN", (root + "/../screen.bmp").c_str(), 1);
     // Where the GPU's process keeps the pipelines it has made: an app's own directory is /, where nothing can be written.
-    if (!child) setenv("POCKETNT_GPU_CACHE", (root + ".pipelines").c_str(), 0);
+    if (!child) setenv("ORIEL_GPU_CACHE", (root + ".pipelines").c_str(), 0);
     fs_init(root);  // first: what serves a desktop reads the keyboard's layout from Windows' files, too
     // The desktop this program shares with others. Serving a socket, this does not return.
     win32k::session_init(g_config.screen_w, g_config.screen_h, session_socket, kernel_args);
@@ -159,7 +159,7 @@ int main(int argc, char** argv) {
     journal_init(root);
     if (!iso.empty() && !child)
         if (const NTSTATUS s = disc_mount(iso); !nt_success(s)) {
-            std::fprintf(stderr, "pocketnt: %s cannot be mounted (0x%08x)\n", iso.c_str(), s);
+            std::fprintf(stderr, "oriel: %s cannot be mounted (0x%08x)\n", iso.c_str(), s);
             return 2;
         }
     if (!usb_drive_socket.empty() && !child) {

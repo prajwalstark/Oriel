@@ -1,4 +1,4 @@
-// pntsetup makes a PocketNT root filesystem from a Windows 11 ARM64 image: an ISO, .esd or .wim file. The app runs
+// pntsetup makes a Oriel root filesystem from a Windows 11 ARM64 image: an ISO, .esd or .wim file. The app runs
 // it on the phone; it works on a computer just as well.
 //
 //   pntsetup list IMAGE                                  the editions, one a line, separated by tabs

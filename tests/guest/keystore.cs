@@ -16,17 +16,17 @@ class KeyStore {
         byte[] text = Encoding.ASCII.GetBytes("text"), signed = null;
         var old = new RSACryptoServiceProvider(2048);
         signed = old.SignData(text, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
-        Try("a key that is not there", () => CngKey.Exists("PocketNT nothing"));
+        Try("a key that is not there", () => CngKey.Exists("Oriel nothing"));
         Try("a signature is right", () => {
             var r = new RSACng();
             r.ImportParameters(old.ExportParameters(false));
             return r.VerifyData(text, signed, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
         });
         Try("a key that is kept", () => {
-            var k = CngKey.Create(CngAlgorithm.Rsa, "PocketNT test");
-            bool there = CngKey.Exists("PocketNT test");
+            var k = CngKey.Create(CngAlgorithm.Rsa, "Oriel test");
+            bool there = CngKey.Exists("Oriel test");
             k.Delete();
-            return there + ", then " + CngKey.Exists("PocketNT test");
+            return there + ", then " + CngKey.Exists("Oriel test");
         });
     }
 }

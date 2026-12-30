@@ -74,7 +74,7 @@ static void add() {
     FILE* f = fopen("C:\\t\\pntstore.inf", "wb");
     fputs("[Version]\r\nSignature=\"$Windows NT$\"\r\nClass=System\r\nClassGuid={4d36e97d-e325-11ce-bfc1-08002be10318}\r\nProvider=%Me%\r\n"
           "DriverVer=01/01/2026,1.0.0.0\r\nCatalogFile=pntstore.cat\r\nPnpLockdown=1\r\n[Manufacturer]\r\n%Me%=Models,NTarm64\r\n[Models.NTarm64]\r\n"
-          "%Me%=Install,ROOT\\PNTSTORE\r\n[Install.NT]\r\n[Install.NT.Services]\r\nAddService=,2\r\n[Strings]\r\nMe=\"PocketNT test\"\r\n", f);
+          "%Me%=Install,ROOT\\PNTSTORE\r\n[Install.NT]\r\n[Install.NT.Services]\r\nAddService=,2\r\n[Strings]\r\nMe=\"Oriel test\"\r\n", f);
     fclose(f);
     SetupSetNonInteractiveMode(TRUE);
     SetLastError(0);
@@ -127,7 +127,7 @@ int main(int argc, char**) {
 
     auto p = property(added);
     printf("a property: %lx", ask(0x470813, p, 64));
-    p.type = 0x12, p.value = L"PocketNT", p.value_bytes = 18;
+    p.type = 0x12, p.value = L"Oriel", p.value_bytes = 12;
     printf(", set %lx", ask(0x470817, p, 8));
     p = property(plain);
     printf(", then %lx", ask(0x470813, p, 64));

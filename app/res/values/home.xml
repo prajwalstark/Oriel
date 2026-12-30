@@ -148,8 +148,8 @@
 
     <string name="lost_try_without_gpu">Windows has now stopped more than once before its desktop appeared. Starting without the phone\'s GPU often helps.</string>
     <string name="lost_without_gpu">Start without the GPU</string>
-    <string name="about_engine">Based on PocketNT</string>
-    <string name="about_engine_by">The engine that runs Windows programs, by Everett and contributors. GPL-3.0, changed for Oriel.</string>
+    <string name="about_engine">Where Oriel comes from</string>
+    <string name="about_engine_by">Its authors, the original project and the licenses</string>
     <string name="kept_explained">Every Windows program is a process of this app. Android 12 and later allow about 32 of these for all apps together, and end them without warning when there are more or when memory runs short. Browsers alone use ten or more.\n\nClosing other apps and opening fewer programs and tabs helps. So does letting this app use the battery without restrictions.</string>
     <string name="kept_command">Android 12L and 13 have no switch for this limit. A computer with adb can turn it off once, with this command:</string>
     <string name="kept_copy">Copy the command</string>

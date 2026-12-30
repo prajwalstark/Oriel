@@ -26,7 +26,7 @@ static void write(const wchar_t* path, const std::string& text) {
 static void look() {
     CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     CLSID id;
-    HRESULT hr = CLSIDFromProgID(L"PocketNT.Words", &id);
+    HRESULT hr = CLSIDFromProgID(L"Oriel.Words", &id);
     printf("the name: %08lx\n", hr);
     IDispatch* words = nullptr;
     if (SUCCEEDED(hr)) hr = CoCreateInstance(id, nullptr, CLSCTX_INPROC_SERVER, IID_IDispatch, reinterpret_cast<void**>(&words));
@@ -66,7 +66,7 @@ int main(int argc, char** argv) {
           "<dependency optional=\"yes\"><dependentAssembly><assemblyIdentity type=\"win32\" name=\"pntmissing\" version=\"1.0.0.0\"/></dependentAssembly></dependency>\r\n"
           "<dependency><dependentAssembly><assemblyIdentity type=\"win32\" name=\"pntsecond\\words\" version=\"1.0.0.0\"></assemblyIdentity></dependentAssembly></dependency></assembly>");
     std::string text = head + "<assemblyIdentity type=\"win32\" name=\"pntsecond\\words\" version=\"1.0.0.0\"/>\r\n<file name=\"pntwords.dll\">\r\n"
-          "  <comClass clsid=\"{EE09B103-97E0-11CF-978F-00A02463E06F}\" threadingModel = 'Both'\r\n    description=\"a > dictionary\"><progid>PocketNT.Words</progid></comClass>\r\n"
+          "  <comClass clsid=\"{EE09B103-97E0-11CF-978F-00A02463E06F}\" threadingModel = 'Both'\r\n    description=\"a > dictionary\"><progid>Oriel.Words</progid></comClass>\r\n"
           "  <typelib tlbid=\"{5F0B2D9A-0001-4C1B-9E57-706F636B6E74}\" version=\"1.0\" helpdir=\"\" resourceid=\"1\" flags=\"HASDISKIMAGE\"/>\r\n</file>\r\n";
     text += "<comInterfaceExternalProxyStub name=\"IFirst\" iid=\"{5F0B2D9A-0002-4C1B-9E57-706F636B6E74}\" numMethods=\"5\" proxyStubClsid32=\"{5F0B2D9A-0003-4C1B-9E57-706F636B6E74}\"/>\r\n";
     for (int i = 0; i < 1000; ++i) {  // more than fits in 64 KB

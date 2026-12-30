@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the Oriel Android app without Gradle: aapt2, javac, d8, apksigner.
-# Packages build/android/pocketnt as lib/arm64-v8a/libpocketnt.so and pntgpu, which draws for it
+# Packages build/android/oriel as lib/arm64-v8a/liboriel.so and pntgpu, which draws for it
 # with Vulkan, as libpntgpu.so, and pntsound, which has Android's audio, as libpntsound.so,
 # and pntsetup, which unpacks the Windows image, as libpntsetup.so. The Windows
 # programs of our own, the shell, the graphics driver and the audio library, are
@@ -27,7 +27,7 @@ else
 fi
 "$ROOT/scripts/collect.sh"
 fi
-[[ -f "$ROOT/prebuilt/lib/arm64-v8a/libpocketnt.so" ]] || { echo "[apk] nothing in prebuilt/: build without --prebuilt" >&2; exit 1; }
+[[ -f "$ROOT/prebuilt/lib/arm64-v8a/liboriel.so" ]] || { echo "[apk] nothing in prebuilt/: build without --prebuilt" >&2; exit 1; }
 
 rm -rf "$OUT"
 mkdir -p "$OUT/res" "$OUT/classes" "$OUT/dex" "$OUT/apk/lib/arm64-v8a" "$OUT/apk/assets"

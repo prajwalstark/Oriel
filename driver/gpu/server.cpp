@@ -149,9 +149,9 @@ void load() {
 #define vkCmdSetStencilOp later_vk::vkCmdSetStencilOp
 #define vkCmdBindVertexBuffers2 later_vk::vkCmdBindVertexBuffers2
 
-// For development: POCKETNT_GPU_LACKS=null,bc makes this GPU one that lacks these, as others do.
+// For development: ORIEL_GPU_LACKS=null,bc makes this GPU one that lacks these, as others do.
 bool lacks(const char* what) {
-    const char* all = getenv("POCKETNT_GPU_LACKS");
+    const char* all = getenv("ORIEL_GPU_LACKS");
     return all && ("," + std::string(all) + ",").find("," + std::string(what) + ",") != std::string::npos;
 }
 
@@ -211,7 +211,7 @@ void init_device() {
     // buffers, so that nothing is drawn where it should be (#148, #67); state set while drawing goes wrong up to r44 and, on GPUs such
     // as the G57, again up to r50 (#182); and so does rendering without a render pass, up to r51.
     const bool old_mali = g_props.vendorID == 0x13B5 && VK_API_VERSION_MAJOR(g_props.driverVersion) < 52;
-    g_old = !new_api || old_mali || getenv("POCKETNT_GPU_OLD");
+    g_old = !new_api || old_mali || getenv("ORIEL_GPU_OLD");
     g_xclipse = g_props.vendorID == 0x144Du || strstr(g_props.deviceName, "Xclipse") != nullptr;
     if (g_xclipse && (g_probe || g_verbose)) log("[gpu] xclipse fast path: plain memory, persistent pipeline cache");
     vkGetPhysicalDeviceMemoryProperties(g_physical, &g_memory);
@@ -600,7 +600,7 @@ int make_arena(const ArenaRequest& q) {
         fd = share_memory(q, Way(way), a, why);
         if (fd < 0) log("[gpu] no memory of %llu bytes: %s", static_cast<unsigned long long>(q.size), why);
     } else {
-        const char* wanted = getenv("POCKETNT_GPU_MEMORY");
+        const char* wanted = getenv("ORIEL_GPU_MEMORY");
         static constexpr Way kXclipseOrder[kWays] = {Plain, Exported, DmaBuf, Imported, Android};
         static constexpr Way kDefaultOrder[kWays] = {Exported, Plain, DmaBuf, Imported, Android};
         const Way* order = g_xclipse ? kXclipseOrder : kDefaultOrder;
@@ -1076,7 +1076,7 @@ Variant* variant(Shader& s, dxbc::Key& key) {
         s.failed = true;
         return nullptr;
     }
-    if (const char* to = getenv("POCKETNT_GPU_SPIRV")) {  // for looking at them
+    if (const char* to = getenv("ORIEL_GPU_SPIRV")) {  // for looking at them
         static int n = 0;
         if (FILE* f = fopen((std::string(to) + "/" + std::to_string(n++) + ".spv").c_str(), "wb")) fwrite(spirv.data(), 4, spirv.size(), f), fclose(f);
     }
@@ -1119,7 +1119,7 @@ u32 g_cache_new = 0;
 constexpr size_t kMaxPipelineCacheBytes = 64u << 20;
 
 std::string pipeline_cache_path() {
-    if (const char* env = getenv("POCKETNT_GPU_CACHE"); env && *env) return env;
+    if (const char* env = getenv("ORIEL_GPU_CACHE"); env && *env) return env;
     char name[128];
     snprintf(name, sizeof(name), "pntgpu-%04x-%04x-%x.vkcache",
              g_props.vendorID, g_props.deviceID, g_props.driverVersion);
@@ -3557,11 +3557,11 @@ static DeviceInfo query_device_info() {
     if (!draws_right()) {
         if (g_old) die("nothing is drawn right");
         // Once more without the newer ways to draw. The app has Windows' programs do the same when it reads this.
-        setenv("POCKETNT_GPU_OLD", "1", 1);
+        setenv("ORIEL_GPU_OLD", "1", 1);
         execl("/proc/self/exe", "pntgpu", "--probe", nullptr);
         die("cannot try again", errno);
     }
-    if (getenv("POCKETNT_GPU_OLD")) printf("[gpu] draws the older way\n");
+    if (getenv("ORIEL_GPU_OLD")) printf("[gpu] draws the older way\n");
     printf("ok\n");
     fflush(stdout);
     _exit(0);
@@ -3571,7 +3571,7 @@ static DeviceInfo query_device_info() {
 
 int main(int argc, char** argv) {
     prctl(PR_SET_NAME, "pntgpu");
-    g_verbose = getenv("POCKETNT_GPU_LOG") != nullptr;
+    g_verbose = getenv("ORIEL_GPU_LOG") != nullptr;
     if (argc > 1 && !strcmp(argv[1], "--probe")) {
         g_probe = true;
         probe();

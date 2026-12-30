@@ -33,7 +33,7 @@ Run "CREATE TABLE `Binary` (`Name` CHAR(72) NOT NULL, `Data` OBJECT NOT NULL PRI
 Run "CREATE TABLE `CustomAction` (`Action` CHAR(72) NOT NULL, `Type` SHORT NOT NULL, `Source` CHAR(72), `Target` CHAR(255) PRIMARY KEY `Action`)"
 Run "CREATE TABLE `InstallExecuteSequence` (`Action` CHAR(72) NOT NULL, `Condition` CHAR(255), `Sequence` SHORT PRIMARY KEY `Action`)"
 
-Rows "Property", "Property,Value", "'ProductCode','{7E0C2B52-5B1D-4E0A-9D0B-5B0D6A1F0C11}'; 'ProductName','PocketNT Test Package'; 'ProductVersion','1.0.0'; 'ProductLanguage','1033'; 'Manufacturer','PocketNT'; 'ALLUSERS','1'"
+Rows "Property", "Property,Value", "'ProductCode','{7E0C2B52-5B1D-4E0A-9D0B-5B0D6A1F0C11}'; 'ProductName','Oriel Test Package'; 'ProductVersion','1.0.0'; 'ProductLanguage','1033'; 'Manufacturer','Oriel'; 'ALLUSERS','1'"
 Rows "Directory", "Directory,Directory_Parent,DefaultDir", "'TARGETDIR','','SourceDir'; 'ProgramFiles64Folder','TARGETDIR','.'; 'INSTALLDIR','ProgramFiles64Folder','PNTTEST:.'; 'ProgramMenuFolder','TARGETDIR','.'"
 Rows "Component", "Component,ComponentId,Directory_,Attributes,KeyPath", "'Main','{7E0C2B52-5B1D-4E0A-9D0B-5B0D6A1F0C12}','INSTALLDIR',256,'payload'"
 Rows "Feature", "Feature,Level,Attributes", "'All',1,0"
@@ -41,7 +41,7 @@ Rows "FeatureComponents", "Feature_,Component_", "'All','Main'"
 Rows "File", "File,Component_,FileName,FileSize,Attributes,Sequence", "'payload','Main','payload.txt',16,512,1"
 Rows "Media", "DiskId,LastSequence", "1,1"
 Rows "Registry", "Registry,Root,Key,Name,Value,Component_", "'r',2,'Software\PntTestPackage','Installed','yes','Main'"
-Rows "Shortcut", "Shortcut,Directory_,Name,Component_,Target", "'s','ProgramMenuFolder','PNTTEST|PocketNT Test Package','Main','[#payload]'"
+Rows "Shortcut", "Shortcut,Directory_,Name,Component_,Target", "'s','ProgramMenuFolder','PNTTEST|Oriel Test Package','Main','[#payload]'"
 Rows "InstallExecuteSequence", "Action,Sequence", "'CostInitialize',800; 'FileCost',900; 'CostFinalize',1000; 'InstallValidate',1400; 'InstallInitialize',1500; 'ProcessComponents',1600; 'UnpublishFeatures',1800; 'RemoveRegistryValues',2600; 'RemoveShortcuts',3200; 'RemoveFiles',3500; 'InstallFiles',4000; 'CreateShortcuts',4500; 'WriteRegistryValues',5000; 'RegisterProduct',6100; 'PublishFeatures',6300; 'PublishProduct',6400; 'InstallFinalize',6600; 'TellOthers',6601"
 Rows "CustomAction", "Action,Type,Source,Target", "'TellOthers',1,'TestCA_X86','TellOthers'"
 Set r = installer.CreateRecord(2)
@@ -53,8 +53,8 @@ v.Close
 
 Set si = db.SummaryInformation(20)
 si.Property(2) = "Installation Database"
-si.Property(3) = "PocketNT Test Package"
-si.Property(4) = "PocketNT"
+si.Property(3) = "Oriel Test Package"
+si.Property(4) = "Oriel"
 si.Property(7) = "Arm64;1033"
 si.Property(9) = "{7E0C2B52-5B1D-4E0A-9D0B-5B0D6A1F0C13}"
 si.Property(14) = 500
