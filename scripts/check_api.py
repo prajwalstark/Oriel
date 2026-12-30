@@ -14,6 +14,8 @@ OLDEST = 29  # Android 10
 
 # Used only after a look at Build.VERSION.SDK_INT.
 GUARDED = {
+    # Older.appEnd() returns before it on Android 10
+    "android/app/ApplicationExitInfo.getProcessName()Ljava/lang/String;",
     "android/os/CombinedVibration.startParallel()Landroid/os/CombinedVibration$ParallelCombination;",
     "android/os/CombinedVibration$ParallelCombination.addVibrator(ILandroid/os/VibrationEffect;)Landroid/os/CombinedVibration$ParallelCombination;",
     "android/os/CombinedVibration$ParallelCombination.combine()Landroid/os/CombinedVibration;",

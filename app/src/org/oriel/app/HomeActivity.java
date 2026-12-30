@@ -89,6 +89,7 @@ public final class HomeActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Report.keepCrashes(getApplicationContext());
         ui = new Ui(this);
         session = Session.get(this);
         session.kernel.tidy();
@@ -97,6 +98,9 @@ public final class HomeActivity extends Activity {
             log = saved.getBoolean("log");
         }
         make();
+        // Android 16 and later ask only those who registered, and close the others.
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::onBackPressed);
         // Who wants the desktop at once gets it, but not when coming back from there.
         boolean launched = Intent.ACTION_MAIN.equals(getIntent().getAction()) && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER);
         if (saved == null && launched && session.kernel.installed() && prefs().getBoolean(OPEN_AT_ONCE, false)) toDesktop();
@@ -320,12 +324,13 @@ public final class HomeActivity extends Activity {
         String more;
         if (!there) more = getString(R.string.state_none_about);
         else if (s == OrielView.State.OFF) {
-            more = usualStart > 0 ? getString(R.string.state_off_usual, Math.max(1, Math.round(usualStart / 1000f))) : getString(R.string.state_off_about);
+            more = usualStart > 0 ? getString(R.string.state_off_usual, getString(R.string.span_seconds, Math.max(1, Math.round(usualStart / 1000f)))) : getString(R.string.state_off_about);
         } else if (s == OrielView.State.STARTING) more = getString(R.string.state_starting_about);
         else {
             int n = session.windows().size();
             String since = getString(R.string.state_since, Home.span(this, session.kernel.age() / 60000 * 60));
             if (session.kernel.age() < 60000) since = getString(R.string.state_just);
+            if (s == OrielView.State.ASLEEP) since = getString(R.string.state_paused);
             more = n == 0 ? since : since + ", " + getResources().getQuantityString(R.plurals.state_windows, n, n);
         }
         if (!more.contentEquals(about.getText())) about.setText(more);
@@ -349,7 +354,7 @@ public final class HomeActivity extends Activity {
                 Session.Window w = open.get(i);
                 if (n > 0) card.addView(ui.line());
                 String name = w.title.isEmpty() ? w.file() : w.title;
-                card.addView(ui.item(picture(w.icon), name, w.title.isEmpty() ? null : w.file(), null, () -> {
+                card.addView(ui.item(picture(w), name, w.title.isEmpty() ? null : w.file(), null, () -> {
                     if (session.running()) session.bringUp(this, w.hwnd);
                 }));
             }
@@ -513,8 +518,10 @@ public final class HomeActivity extends Activity {
         return one;
     }
 
-    private View picture(Bitmap icon) {
-        if (icon == null) return ui.icon(R.drawable.ic_menu_window, R.color.faint, 24);
+    /** Not every window has an icon to tell: File Explorer's has none. */
+    private View picture(Session.Window w) {
+        Bitmap icon = w.icon;
+        if (icon == null) return ui.icon(w.file().equalsIgnoreCase("explorer.exe") ? R.drawable.ic_menu_storage : R.drawable.ic_menu_window, R.color.faint, 24);
         ImageView v = new ImageView(this);
         v.setImageBitmap(icon);
         v.setLayoutParams(new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
@@ -577,7 +584,7 @@ public final class HomeActivity extends Activity {
         card.addView(in);
         card.addView(ui.line());
         card.addView(ui.item(ui.icon(R.drawable.ic_menu_clean, R.color.ink, 22), getString(R.string.bar_clean), getString(R.string.clean_short), null,
-                () -> Cleanup.show(this, this::look)));
+                this::cleanUp));
         return card;
     }
 
@@ -599,7 +606,7 @@ public final class HomeActivity extends Activity {
     private void act(String action) {
         switch (action) {
             case "free_space":
-                if (session.kernel.installed()) Cleanup.show(this, this::look);
+                if (session.kernel.installed()) cleanUp();
                 else open(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
                 break;
             case "phantom": Kept.show(this); break;
@@ -626,6 +633,13 @@ public final class HomeActivity extends Activity {
             case "report": Report.show(this); break;
             default: break;
         }
+    }
+
+    private void cleanUp() {
+        Cleanup.show(this, () -> {
+            session.closeDesktop();
+            look();
+        });
     }
 
     private void open(Intent i) {
@@ -655,6 +669,7 @@ public final class HomeActivity extends Activity {
         new AlertDialog.Builder(this).setTitle(R.string.stop_title).setMessage(R.string.stop_about)
                 .setPositiveButton(R.string.do_stop, (d, w) -> {
                     session.stop();
+                    session.closeDesktop();
                     show(false);
                     look();
                 }).setNegativeButton(R.string.cancel, null).show();
@@ -686,7 +701,7 @@ public final class HomeActivity extends Activity {
                 if (i > 0) card.addView(ui.line());
                 String level = Home.level(cause);
                 card.addView(ui.item(ui.icon(Ui.levelIcon(level), Ui.levelColour(level), 24), getString(Home.cause(cause)),
-                        DateUtils.getRelativeDateTimeString(this, s.optLong("at") * 1000, DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0),
+                        when(s.optLong("at") * 1000),
                         ui.text(Home.span(this, s.optLong("ran_s")), 14, R.color.faint), null));
             }
             all.addView(card, ui.wide(12));
@@ -709,6 +724,12 @@ public final class HomeActivity extends Activity {
         }
         all.addView(more);
         return scrolling(all);
+    }
+
+    private CharSequence when(long at) {
+        long ago = System.currentTimeMillis() - at;
+        return ago >= 0 && ago < DateUtils.MINUTE_IN_MILLIS ? getString(R.string.session_now)
+                : DateUtils.getRelativeDateTimeString(this, at, DateUtils.MINUTE_IN_MILLIS, DateUtils.WEEK_IN_MILLIS, 0);
     }
 
     private void fact(LinearLayout to, String number, int what) {

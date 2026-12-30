@@ -40,7 +40,8 @@ final class Cleanup {
                 wait.dismiss();
                 AlertDialog.Builder b = new AlertDialog.Builder(a).setTitle(R.string.bar_clean);
                 if (found < 1 << 20) b.setMessage(R.string.clean_nothing).setNegativeButton(R.string.close, null);
-                else b.setMessage(a.getString(R.string.clean_about, Formatter.formatShortFileSize(a, found)))
+                else b.setMessage(a.getString(a instanceof MainActivity ? R.string.clean_about : Session.get(a).running() ? R.string.clean_on : R.string.clean_off,
+                        Formatter.formatShortFileSize(a, found)))
                         .setPositiveButton(R.string.bar_clean, (d, w) -> clean(a, root, after)).setNegativeButton(R.string.cancel, null);
                 b.show();
             });

@@ -9,12 +9,13 @@
     <string name="state_none_about">Setup downloads Windows 11 for Arm from Microsoft and installs it on this phone. You need your own Windows license.</string>
     <string name="state_off">Windows is off</string>
     <string name="state_off_about">The first start takes a little longer.</string>
-    <string name="state_off_usual">It usually starts in about %1$d seconds.</string>
+    <string name="state_off_usual">It usually starts in about %1$s.</string>
     <string name="state_starting">Windows is starting</string>
     <string name="state_starting_about">You can leave this screen. It keeps starting.</string>
     <string name="state_on">Windows is running</string>
     <string name="state_asleep">Windows is asleep</string>
     <string name="state_just">Started just now</string>
+    <string name="state_paused">Paused in memory</string>
     <string name="state_since">Running for %1$s</string>
     <plurals name="state_windows">
         <item quantity="one">%1$d window open</item>
@@ -36,6 +37,8 @@
     <string name="programs_get_about">Browsers, editors, players and more</string>
     <string name="storage_taken">%1$s used by Oriel and Windows</string>
     <string name="storage_free">%1$s free</string>
+    <string name="clean_off">%1$s can be freed: temporary files, what browsers keep of web pages, and leftovers of programs that are gone. Your files stay.</string>
+    <string name="clean_on">%1$s can be freed: temporary files, what browsers keep of web pages, and leftovers of programs that are gone. Your files stay. Windows is shut down for this, so save your work there first.</string>
     <string name="clean_short">Removes temporary files and browser caches</string>
 
     <string name="check_system">Android version and processor</string>
@@ -89,6 +92,7 @@
     <string name="sessions_more">Details</string>
     <string name="sessions_forget">Clear history</string>
     <string name="sessions_forget_about">This removes the list of sessions. Windows and your files stay.</string>
+    <string name="session_now">Just now</string>
     <string name="cause_clean">Shut down normally</string>
     <string name="cause_space">Stopped: storage was full</string>
     <string name="cause_killed">Ended by Android</string>

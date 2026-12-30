@@ -25,21 +25,48 @@
 | Update over an installed version | The same phone, from Android Studio | Works |
 | Setup up to Microsoft's terms | The same phone | Works, says 14.1 GB needed and 114.7 GB free |
 
+## Tested with Windows on the phone
+
+Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in English, installed with Oriel by its owner.
+
+| What | Result |
+| --- | --- |
+| Download and installation | Done by the phone's owner; Windows ran afterwards |
+| Desktop, Start, taskbar, clock | Work. From the start to the shell it takes 1 to 2 seconds |
+| Task Manager, File Explorer, Command Prompt, Notepad, Microsoft Edge | Open, four of them at once. Edge shows its first page |
+| Keyboard of the phone | Comes by itself for Command Prompt, with the row of PC keys |
+| Home screen while Windows runs | State, time, open windows with titles and icons, programs, storage |
+| Back from the desktop, *Open desktop*, *Sleep*, *Resume* | Work; windows are as they were |
+| A window in an Android window of its own | Works, with Task Manager |
+| A program from the home screen while Windows is off | Starts Windows, then Notepad |
+| *Shut down* on the home screen, and in Windows' Start | Both lead to the home screen, and are in the history |
+| History: number, length and reason of 5 sessions | As they were |
+| The app ended from outside while Windows ran | In the history after the next start |
+| Windows without the GPU | Starts, Task Manager draws |
+| Log viewer, *Display* from the home screen, light and dark | Work |
+| *Free up space* while Windows is off | Finds 6.7 MB. Nothing was deleted, on purpose |
+| Updates over the installed app | Four times; Windows stays |
+
+## Found on the phone, and fixed
+
+1. Back on the home screen closed it, and could show the last picture of a Windows that was off. Android 16 and later ask activities to register for
+   Back. `check_tree.py` looks for this now.
+2. After *Shut down* on the home screen the old desktop stayed behind it.
+3. A program started without the desktop left the home screen at "Windows is starting", and the session would have counted as a failed start.
+4. A session that ended because Android ended the whole app was missing from the history.
+5. Texts: "Running for" while asleep, "about 1 seconds", "0 minutes ago", and a restart announced while Windows was off.
+
 ## Not tested yet
 
-These need Windows on the phone, which needs its owner to accept Microsoft's terms:
-
-- downloading and installing Windows with Oriel; starting it, the desktop, any Windows program, sound, controllers, the external screen;
-- the home screen while Windows runs: open windows, programs, *Sleep*, *Shut down*, the light in the window;
-- session history and the reasons for an end, as Android reports them; the offer to start without the GPU;
-- *Free up space* and *Install Windows again* from the home screen;
-- the log viewer with a real log.
-
-The engine's code for Windows itself is PocketNT's, changed only in names that can be seen. Its own tests (`tests/guest`) need an ARM64 computer with
-Windows' files, and were not run for Oriel.
-
-Also not tested: export and import of settings on a phone (the rules are tested in `core/`), Android 10 to 16, tablets, languages written from right to left,
-a screen reader, large text, other makers' phones, and the scripts on macOS.
+- Web pages, sound and recording, controllers, printers, the external screen, USB drives, x64 and 32-bit programs, installers;
+- a crash of Windows and an end by Android as they really happen: the reasons for them are tested in `core/` only. So is the offer to start without
+  the GPU, though starting without it works;
+- deleting with *Free up space*, *Install Windows again*, export and import of settings on a phone;
+- Android 10 to 16, tablets, languages written from right to left, a screen reader, large text, other makers' phones;
+- long use: the longest session was three minutes;
+- PocketNT's own tests of the engine (`tests/guest`), which need an ARM64 computer with Windows' files. The engine's code is PocketNT's, changed only in
+  names that can be seen;
+- the scripts on macOS.
 
 ## Running the tests
 

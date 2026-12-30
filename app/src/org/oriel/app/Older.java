@@ -172,6 +172,30 @@ final class Older {
     }
 
     /** How the app's own processes ended, but for those the user closed. Android 10 does not say. */
+    /**
+     * How the app's own process ended after `from`, as the exit code of a shell: 0 when the user or an update wanted it, 137 when Android
+     * did, 134 when it failed. Null when it is not known. `at` becomes the time of it.
+     */
+    static Integer appEnd(Context ctx, long from, long[] at) {
+        if (TEN) return null;
+        for (ApplicationExitInfo i : ctx.getSystemService(ActivityManager.class).getHistoricalProcessExitReasons(null, 0, 16)) {
+            if (!ctx.getPackageName().equals(i.getProcessName()) || i.getTimestamp() < from) continue;
+            at[0] = i.getTimestamp();
+            switch (i.getReason()) {
+                case ApplicationExitInfo.REASON_CRASH: case ApplicationExitInfo.REASON_CRASH_NATIVE:
+                case ApplicationExitInfo.REASON_ANR: case ApplicationExitInfo.REASON_INITIALIZATION_FAILURE:
+                    return 134;
+                case ApplicationExitInfo.REASON_USER_REQUESTED: case ApplicationExitInfo.REASON_USER_STOPPED:
+                case ApplicationExitInfo.REASON_EXIT_SELF: case ApplicationExitInfo.REASON_PERMISSION_CHANGE:
+                case 15: case 16:  // the package was changed, or updated: known since Android 14
+                    return 0;
+                default:
+                    return 137;
+            }
+        }
+        return null;
+    }
+
     static void ends(Context ctx, StringBuilder b) {
         if (TEN) return;
         for (ApplicationExitInfo e : ctx.getSystemService(ActivityManager.class).getHistoricalProcessExitReasons(ctx.getPackageName(), 0, 8)) {

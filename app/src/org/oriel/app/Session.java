@@ -86,6 +86,7 @@ final class Session implements Link.Listener {
     private Session(Context app) {
         this.app = app;
         kernel = new Kernel(app);
+        kernel.recover();
         sleep = new SessionSleep(app, this);
         external = new ExternalOutput(app, this);
         clipboard = app.getSystemService(ClipboardManager.class);
@@ -182,6 +183,11 @@ final class Session implements Link.Listener {
         link = null;
         kernel.stop();
         ended();
+    }
+
+    /** After the home screen ended Windows: the desktop would only show its last picture. */
+    void closeDesktop() {
+        if (!running() && desktop != null) desktop.finish();
     }
 
     /** The game controllers, while Windows runs; otherwise what they do is for the app. */
@@ -394,6 +400,7 @@ final class Session implements Link.Listener {
             if (!known && link != null) link.askForIcon(hwnd);
             for (ProgramActivity p : programs) if (p.hwnd() == hwnd) p.describe(w);
             if (known) return;
+            kernel.hasDesktop();  // programs start without the desktop being shown, too
             tell("window " + hwnd + " " + w.file() + " " + title);
             for (Map.Entry<ProgramActivity, String> s : starting.entrySet()) {
                 String want = s.getValue().split("\t")[0];
@@ -519,6 +526,7 @@ final class Session implements Link.Listener {
     public void onShell() {
         tell("shell");
         main.post(() -> {
+            kernel.hasDesktop();
             Link at = link;
             shellThere = true;
             tellLook();

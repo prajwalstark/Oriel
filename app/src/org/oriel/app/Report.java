@@ -449,12 +449,16 @@ final class Report {
 
     // ---- The app's own mistakes ----
 
+    private static boolean keeps;
+
     private static File crashFile(Context ctx) {
         return new File(ctx.getFilesDir(), "crash.txt");
     }
 
     /** Keeps what the app stumbled over for the next report. */
     static void keepCrashes(Context ctx) {
+        if (keeps) return;
+        keeps = true;
         File to = crashFile(ctx);
         Thread.UncaughtExceptionHandler before = Thread.getDefaultUncaughtExceptionHandler();
         String version = Updates.version(ctx);

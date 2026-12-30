@@ -49,6 +49,12 @@ def compare(where, texts, english, whole=True):
     bad.extend(f"{where}: {n} has {texts[n]}, the English text {english[n]}" for n in english if n in texts and english[n] != texts[n])
 
 
+# From Android 16 on, onBackPressed() of an activity that did not register for it is never called, and Back closes the activity.
+for f in sorted((ROOT / "app/src").rglob("*.java")):
+    text = f.read_text()
+    if re.search(r"class \w+ extends Activity\b", text) and "void onBackPressed()" in text and "registerOnBackInvokedCallback" not in text:
+        bad.append(f"{f.name}: has onBackPressed(), and does not register it")
+
 english = strings("values")
 languages = [d.name for d in sorted((ROOT / "app/res").glob("values-*")) if (d / "strings.xml").exists()]
 for d in languages:

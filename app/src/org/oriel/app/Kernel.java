@@ -263,6 +263,7 @@ final class Kernel {
         began = SystemClock.elapsedRealtime();
         written = false;
         diagnosis = null;
+        Core.began(ctx);
         new Thread(() -> {
             try {
                 int code = p.waitFor();
@@ -287,6 +288,7 @@ final class Kernel {
         if (seen != 0) return;
         seen = SystemClock.elapsedRealtime();
         note("the desktop is seen");
+        Core.desktop(ctx, seen - began);
     }
 
     boolean desktopSeen() {
@@ -344,7 +346,21 @@ final class Kernel {
         if (written) return diagnosis;
         written = true;
         long now = SystemClock.elapsedRealtime();
-        return diagnosis = Core.ended(ctx, exit, stopped, root().getUsableSpace(), now - began, seen == 0 ? 0 : seen - began);
+        return diagnosis = Core.ended(ctx, exit, stopped, root().getUsableSpace(), System.currentTimeMillis(), now - began, seen == 0 ? 0 : seen - began);
+    }
+
+    /**
+     * Writes down the session that ended because Android ended the app with it: nobody was there to do it then. Once, when the
+     * app starts.
+     */
+    synchronized void recover() {
+        long from = Core.openSince(ctx);
+        if (from == 0 || running()) return;
+        long[] at = {System.currentTimeMillis()};
+        Integer code = Older.appEnd(ctx, from, at);
+        boolean stopped = code != null && code == 0;
+        diagnosis = Core.ended(ctx, code, stopped, root().getUsableSpace(), at[0], Math.max(0, at[0] - from), Core.openDesktop(ctx));
+        if (!stopped) exit = code;  // for why()
     }
 
     /** What is known of the last session's end. */

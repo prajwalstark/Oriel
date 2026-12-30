@@ -53,7 +53,6 @@ abstract class PanelActivity extends Activity implements Link.Listener {
     private boolean keyboardShown;
     protected final Handler main = new Handler(Looper.getMainLooper());
     private boolean shown;
-    private static boolean keepsCrashes;
     private LocaleList language;
     private String theme;
     private TextView handle;
@@ -74,8 +73,7 @@ abstract class PanelActivity extends Activity implements Link.Listener {
         language = getResources().getConfiguration().getLocales();
         theme = theme(getResources().getConfiguration());
         session.setTheme(theme);
-        if (!keepsCrashes) Report.keepCrashes(getApplicationContext());
-        keepsCrashes = true;
+        Report.keepCrashes(getApplicationContext());
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(

@@ -94,6 +94,8 @@ final class Core {
     // ---- The sessions there were ----
 
     private static final String HISTORY = "sessions";
+    /** Of the session that runs: when it began, and how long its desktop took. If the app itself is ended, only these are left. */
+    private static final String OPEN = "open since", DESKTOP = "open desktop";
 
     private static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences("history", Context.MODE_PRIVATE);
@@ -120,15 +122,33 @@ final class Core {
         return history(ctx, null);
     }
 
+    static void began(Context ctx) {
+        prefs(ctx).edit().putLong(OPEN, System.currentTimeMillis()).remove(DESKTOP).commit();
+    }
+
+    static void desktop(Context ctx, long startMs) {
+        prefs(ctx).edit().putLong(DESKTOP, startMs).apply();
+    }
+
+    /** When the session began that ended together with the app, 0 if there is none. */
+    static long openSince(Context ctx) {
+        return prefs(ctx).getLong(OPEN, 0);
+    }
+
+    static long openDesktop(Context ctx) {
+        return prefs(ctx).getLong(DESKTOP, 0);
+    }
+
     static void forget(Context ctx) {
-        prefs(ctx).edit().clear().apply();
+        prefs(ctx).edit().remove(HISTORY).apply();
     }
 
     /**
      * Why a session ended, and what helps ("cause", "level", "signal", "actions"). It is written down with those before it.
      * `code` is null where that is not known; `stopped`: the user or Windows itself wanted the end.
      */
-    static synchronized JSONObject ended(Context ctx, Integer code, boolean stopped, long freeBytes, long ranMs, long startMs) {
+    static synchronized JSONObject ended(Context ctx, Integer code, boolean stopped, long freeBytes, long at, long ranMs, long startMs) {
+        prefs(ctx).edit().remove(OPEN).remove(DESKTOP).apply();
         try {
             JSONObject before = history(ctx, null);
             JSONObject end = new JSONObject().put("code", stopped ? 0 : code == null ? -1 : code).put("free_mb", freeBytes >> 20)
@@ -138,7 +158,7 @@ final class Core {
             JSONObject d = stopped ? new JSONObject().put("cause", "clean").put("level", "ok").put("signal", 0).put("actions", new JSONArray())
                     : ask("ended", end);
             if (d == null) return null;
-            JSONObject now = history(ctx, new JSONObject().put("at", System.currentTimeMillis() / 1000).put("ran_s", ranMs / 1000)
+            JSONObject now = history(ctx, new JSONObject().put("at", at / 1000).put("ran_s", ranMs / 1000)
                     .put("start_ms", startMs).put("cause", d.getString("cause")).put("code", end.getInt("code")));
             if (now != null) prefs(ctx).edit().putString(HISTORY, now.getJSONArray("sessions").toString()).apply();
             return d;
