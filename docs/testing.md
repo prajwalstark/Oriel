@@ -27,7 +27,7 @@
 | Signing with a key of one's own (`make_key.sh`, `sign_apk.sh`) | Linux, with a key for the test | Works, also with signs like `\` and `"` in the password. Wrong entries are asked again |
 | The same in Android Studio | The Mac, with a key for the test | The debug APK is signed with that key |
 | Moving a phone to one's own key (`switch_key.sh`) | The Mac and the same phone, by its owner; before that Linux, with a program in the place of `adb` | Works: Android took it as an update, with the date of the first installation kept. With a foreign key, two phones, or a refusal it stops and changes nothing (Linux only) |
-| Taking over what version 1.0.0 kept in Windows (`scripts/test_takeover.sh`) | ARM64 Linux, the engines of both versions, a made-up registry | Settings, programs, types of files, programs' own hives and the computer's name are there after the first and the second start. **Not run on a phone yet** |
+| Taking over what version 1.0.0 kept in Windows (`scripts/test_takeover.sh`) | ARM64 Linux, the engines of both versions, a made-up registry | Settings, programs, types of files, programs' own hives and the computer's name are there after the first and the second start |
 
 ## Tested with Windows on the phone
 
@@ -56,6 +56,7 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 | Log viewer, *Display* from the home screen, light and dark | Work |
 | *Free up space* while Windows is off | Finds 6.7 MB. Nothing was deleted, on purpose |
 | Updates over the installed app | Six times; Windows and its programs stay |
+| Version 1.0.1 over 1.0.0, both releases, with the Windows of 1.0.0 | Works, by the phone's owner: Windows was taken over |
 
 ## Found on the phone, and fixed
 
