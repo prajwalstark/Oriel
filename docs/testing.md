@@ -37,10 +37,12 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 | Download and installation | Done by the phone's owner; Windows ran afterwards |
 | Desktop, Start, taskbar, clock | Work. From the start to the shell it takes 1 to 2 seconds |
 | Task Manager, File Explorer, Command Prompt, Notepad, Microsoft Edge | Open, four of them at once. Edge shows its first page |
-| A YouTube video in Microsoft Edge | Its picture plays, seen while the owner used it. Sound was not checked |
-| *Get programs*: 7-Zip and VLC | Installed by the phone's owner, with icons on the desktop. VLC's window opens; no video was played in it |
+| A YouTube video in Microsoft Edge | Its picture plays, seen while the owner used it |
+| *Get programs*: 7-Zip and VLC | Installed by the phone's owner, with icons on the desktop. VLC's window opens |
 | *Get programs*: Notepad++ | Installed with Windows off at first, and twice over itself. "Installing", "is installed" and its *Open* show and work |
 | *Get programs* while the program is open | The app asks to close it first. Before that check was there: "was not installed", after 7-Zip could not replace its file |
+| The APK of version 1.0.0, a release and no debug build | Installed by the phone's owner over the debug build: Windows and its programs stay. Desktop, a web page in Edge, and *Shut down* work |
+| VLC | Plays a video, with picture and sound (the owner's test of the release) |
 | Keyboard of the phone | Comes by itself for Command Prompt, with the row of PC keys |
 | Home screen while Windows runs | State, time, open windows with titles and icons, programs, storage |
 | Back from the desktop, *Open desktop*, *Sleep*, *Resume* | Work; windows are as they were |
@@ -70,7 +72,7 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 
 - *Get programs* when the desktop screen is closed during the download, when Windows is shut down meanwhile, and when it takes longer than 15 minutes;
   VLC and Chrome installed again while they are open;
-- sound and recording, controllers, printers, the external screen, USB drives, x64 and 32-bit programs, installers, Chrome, Notepad++ and Everything;
+- recording, and sound in other programs than VLC, controllers, printers, the external screen, USB drives, x64 and 32-bit programs, installers, Chrome and Everything;
 - a crash of Windows and an end by Android as they really happen: the reasons for them are tested in `core/` only. So is the offer to start without
   the GPU, though starting without it works;
 - deleting with *Free up space*, *Install Windows again*, export and import of settings on a phone;
@@ -78,7 +80,7 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 - long use: the longest session was three minutes;
 - PocketNT's own tests of the engine (`tests/guest`), which need an ARM64 computer with Windows' files. The engine's code is PocketNT's, changed only in
   names that can be seen;
-- the other scripts on macOS: `make_key.sh` and `switch_key.sh` were run there, those that build were not.
+- the other scripts on macOS: `make_key.sh`, `switch_key.sh` and `sign_apk.sh --prebuilt` were run there; those that build the engine and the core were not.
 
 ## Running the tests
 

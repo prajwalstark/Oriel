@@ -15,8 +15,9 @@ screen, health checks, a history that explains why Windows stopped, and a core w
 
 ## Start
 
-1. Install the app from [Releases](https://github.com/prajwalstark/Oriel/releases), once there is one there. Until then, or to change it, build it
-   yourself: [Building](docs/building.md). Stay with one of the two: they are signed with different keys ([why that matters](docs/building.md#installing)).
+1. Download the APK from [Releases](https://github.com/prajwalstark/Oriel/releases/latest) on the phone and open it. Android asks whether the browser may
+   install apps. To change the app, build it yourself: [Building](docs/building.md). Stay with one of the two: they are signed with different keys
+   ([why that matters](docs/building.md#installing)).
 2. Open Oriel and tap **Set up Windows**. Choose a language, read and accept Microsoft's terms, and let it download 6.4 GB.
 3. Tap **Start Windows**.
 
