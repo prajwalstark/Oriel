@@ -1,0 +1,47 @@
+name: How it runs on my phone
+description: Oriel does not start, half works, or works. All three help.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way to report is from the app: **Sessions → Report a problem** fills in the phone, the chip and the version.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S23 Ultra, Android 17
+    validations: { required: true }
+  - type: input
+    id: chip
+    attributes:
+      label: Chip or GPU, if you know it
+      placeholder: Snapdragon 8 Gen 2, Adreno 740
+  - type: input
+    id: version
+    attributes:
+      label: Oriel version and language of Windows
+      description: The version is in the app under About.
+      placeholder: 1.0.0, English
+    validations: { required: true }
+  - type: dropdown
+    id: far
+    attributes:
+      label: How far does it get?
+      options:
+        - Setup does not finish
+        - The desktop does not appear
+        - The desktop appears, programs do not start
+        - Programs run, with problems
+        - All that I tried works
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+  - type: textarea
+    id: log
+    attributes:
+      label: Report from the app
+      description: |
+        Please attach the file that Report a problem saves in the phone's Download/Oriel folder, soon after the problem. Names of your files and web
+        addresses are taken out. Look through it for anything else that you do not want to publish.

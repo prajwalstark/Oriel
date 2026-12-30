@@ -1,0 +1,32 @@
+name: A program does not work
+description: A Windows program that does not start, crashes, or does something wrong.
+body:
+  - type: input
+    id: program
+    attributes:
+      label: Program and its version
+      placeholder: VLC 3.0.24, ARM64
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: Where it can be downloaded
+  - type: input
+    id: version
+    attributes:
+      label: Oriel version and phone
+      description: The version is in the app under About.
+      placeholder: 1.0.0, Galaxy S23 Ultra
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Report from the app
+      description: |
+        Please attach the file that Sessions → Report a problem saves in the phone's Download/Oriel folder, soon after the problem. Names of your files
+        and web addresses are taken out. Look through it for anything else that you do not want to publish.

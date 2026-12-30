@@ -1,24 +1,19 @@
 #!/usr/bin/env bash
-# Signs what build_apk.sh made with the key of the releases. It asks for the password, unless POCKETNT_KS_PASS has it.
+# Makes the APK to give to others: release/Oriel-VERSION.apk, signed with your key (scripts/make_key.sh). It cannot be debugged.
 #
-#   POCKETNT_RELEASE=1 scripts/build_apk.sh
-#   scripts/sign_apk.sh ~/pocketnt-release.jks
+#   scripts/sign_apk.sh              builds everything
+#   scripts/sign_apk.sh --prebuilt   only the app, with prebuilt/ as it is
 #
-# Android takes an update only with the key of the version before: whoever loses the key cannot update the app any more.
+# On GitHub it belongs to a release with the tag vVERSION, under this name: there the app looks for new versions.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
-BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
-if [[ -z "${JAVA_HOME:-}" && -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]]; then
-  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-fi
-[[ $# = 1 && -f "$1" ]] || { echo "usage: scripts/sign_apk.sh KEYSTORE" >&2; exit 2; }
-IN="$ROOT/build-apk/aligned.apk" OUT="$ROOT/build-apk/PocketNT-release.apk"
-[[ -f "$IN" ]] || { echo "Run scripts/build_apk.sh first" >&2; exit 1; }
-if "$BT/aapt2" dump badging "$IN" | grep -q application-debuggable; then
-  echo "This is a debug build. Build it with POCKETNT_RELEASE=1." >&2
-  exit 1
-fi
-"$BT/apksigner" sign --ks "$1" ${POCKETNT_KS_PASS:+--ks-pass env:POCKETNT_KS_PASS} --out "$OUT" "$IN"
-"$BT/apksigner" verify --print-certs "$OUT" | grep -E "certificate (DN|SHA-256)"
-echo "[apk] $OUT"
+source "$(dirname "$0")/signing.sh"
+own_key || { echo "[key] First make your key: scripts/make_key.sh" >&2; exit 1; }
+load_key
+
+ORIEL_RELEASE=1 "$ROOT/scripts/build_apk.sh" "$@"
+IN="$ROOT/build-apk/Oriel.apk" OUT="$ROOT/release/Oriel-$(prop versionName).apk"
+if "$BT/aapt2" dump badging "$IN" | grep -q application-debuggable; then echo "[key] This is a debug build." >&2; exit 1; fi
+[[ "$(signer_of "$IN")" == "$(ORIEL_CERT_PASS="$ORIEL_KS_PASS" cert_of "$KS" "$KS_ALIAS")" ]] || { echo "[key] It is not signed with your key." >&2; exit 1; }
+mkdir -p "$ROOT/release"
+cp "$IN" "$OUT"
+echo "[key] $OUT"

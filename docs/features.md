@@ -25,8 +25,8 @@ unchanged but for names.
 | Free up space | Works without starting Windows now |
 | Install Windows again | Works without starting Windows now |
 | Using or not using the GPU | On the home screen's settings; offered after failed starts |
-| Reports | More is taken out of them. Saved or shared, until `Brand.REPO` names a place for them |
-| Looking for new versions | Same code, off until `Brand.REPO` is set: PocketNT's versions are not Oriel's |
+| Reports | More is taken out of them. Opened as an issue in `Brand.REPO`, saved, or shared |
+| Looking for new versions | Same code, in `Brand.REPO`: PocketNT's versions are not Oriel's |
 | The app in 25 languages | Same texts. The new home screen is in English |
 | When Android ends Windows | Same steps; the explanation is in the app instead of on PocketNT's website |
 

@@ -39,15 +39,32 @@ The scripts run on macOS and Linux.
 
 ## Installing
 
-`release/Oriel-1.0.0-debug.apk` is ready to install: copy it to the phone and open it, or run `adb install -r release/Oriel-1.0.0-debug.apk`.
-Android Studio signs with your computer's debug key and this APK was signed with another one, so Android refuses to put one over the
-other: uninstall first. **That deletes Windows with everything in it.**
+Android takes an update of an app only if it is signed with the same key as the app that is there. With another key it asks to uninstall first, and
+**that deletes Windows with everything in it.** So use one key, and keep it.
 
-## Before you publish it
+## Your key
 
-1. Choose the app ID in `oriel.properties` for good. Android treats another ID as another app.
-2. Put your GitHub repository into `Brand.REPO`. That turns on the search for new versions and the form for problems.
-3. Make a key of your own and keep it safe. Without it nobody can update the app:
-   `keytool -genkeypair -keystore oriel.keystore -alias oriel -keyalg RSA -keysize 4096 -validity 10000`
-4. Build: `ORIEL_RELEASE=1 ORIEL_KEYSTORE=oriel.keystore ORIEL_KS_PASS=... ./scripts/build_apk.sh`
-5. Publish the source with it. The GPL gives everybody who gets the APK a right to it.
+```sh
+./scripts/make_key.sh      # once: asks for a password, and puts the key into ~/.oriel
+./scripts/switch_key.sh    # once for each phone that has an Oriel with this computer's debug key: keeps Windows
+```
+
+From then on Android Studio and the scripts sign with it, debug builds and releases alike, so one can be installed over the other. Without
+`~/.oriel` they take the debug key of the computer.
+
+- The key is outside the project, so that it cannot get to GitHub. `~/.oriel/signing.properties` has its password in plain text, for Gradle; only
+  your user can read the folder.
+- **Copy the folder to another place, and keep the password in a password manager.** If the key is lost, nobody can update the app any more. If
+  somebody else gets both, they can make updates that phones accept.
+- `switch_key.sh` lets the old key sign for the new one, which Android 9 and later accept. It never uninstalls anything: if Android refuses, all stays as
+  it was. After `make_key.sh` run it **before** you press Run, because Android Studio would offer to uninstall.
+
+## Publishing a version
+
+1. Raise `versionName` and `versionCode` in `oriel.properties`, and write into `CHANGELOG.md` what is new.
+2. `./scripts/sign_apk.sh` makes `release/Oriel-VERSION.apk`, signed with your key. With `--prebuilt` it takes `prebuilt/` as it is.
+3. Commit and push, then make a release on GitHub with the tag `vVERSION`, for example `v1.0.0`, and attach that file under its name. The app looks there for new
+   versions (`Brand.REPO`), and takes tags of this form only.
+
+The GPL gives everybody who gets the APK a right to its source. The tag in the public repository is that source, so publish no APK whose changes are not
+there. Android treats another `applicationId` as another app: leave it as it is.

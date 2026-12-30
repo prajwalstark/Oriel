@@ -24,6 +24,9 @@
 | Start on a phone | Samsung Galaxy S23 Ultra (SM-S918B), Android 17, dark | Home, Sessions and Settings; core answers; GPU passes the engine's drawing test |
 | Update over an installed version | The same phone, from Android Studio | Works |
 | Setup up to Microsoft's terms | The same phone | Works, says 14.1 GB needed and 114.7 GB free |
+| Signing with a key of one's own (`make_key.sh`, `sign_apk.sh`) | Linux, with a key for the test | Works, also with signs like `\` and `"` in the password. Wrong entries are asked again |
+| The same in Android Studio | The Mac, with a key for the test | The debug APK is signed with that key |
+| Moving a phone to one's own key (`switch_key.sh`) | Linux, with a program in the place of `adb` that takes updates as Android does | Works. With a foreign key, two phones, or a refusal it stops and changes nothing. **Not run with a real phone yet** |
 
 ## Tested with Windows on the phone
 

@@ -14,4 +14,4 @@ fails on a phone, health checks, history, and export and import of settings are 
 - The home screen is in English only. The rest has PocketNT's 25 languages.
 - An open window tapped on the home screen opens in an Android window of its own. The engine has no request to bring a window on the desktop to the front.
 - *Shut down* on the home screen ends Windows at once. Programs are not asked to save; Start's own *Shut down* inside Windows does ask.
-- The APK in `release/` is signed with a debug key, for trying out. [Publishing](building.md#before-you-publish-it) needs your own.
+- There is no published version yet: [Publishing](building.md#publishing-a-version).

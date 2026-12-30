@@ -6,17 +6,13 @@
 # programs of our own, the shell, the graphics driver and the audio library, are
 # assets: the app puts them into its root, so an update brings them along. They need zig.
 # With --prebuilt it takes the programs and libraries in prebuilt/ (scripts/collect.sh) instead of building them.
+# It is signed with your key (make_key.sh), or with this computer's debug key while there is none. For a release: sign_apk.sh.
 # ORIEL_APP_ID=org.oriel.app.test makes an app that can be installed beside the usual one.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
-BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -1)"
+source "$(dirname "$0")/signing.sh"
+load_key
 PLATFORM="$(ls -d "$SDK"/platforms/android-* | sort -V | tail -1)"
 ANDROID_JAR="$PLATFORM/android.jar"
-prop() { sed -n "s/^$1=//p" "$ROOT/oriel.properties"; }
-if [[ -z "${JAVA_HOME:-}" && -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]]; then
-  export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-fi
 JAVAC="${JAVA_HOME:+$JAVA_HOME/bin/}javac"
 
 OUT="$ROOT/build-apk"
@@ -59,7 +55,6 @@ cp "$OUT/base.apk" "$OUT/unsigned.apk"
 (cd "$OUT/apk" && zip -q -X -r "$OUT/unsigned.apk" lib assets)
 
 "$BT/zipalign" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
-KS="${ORIEL_KEYSTORE:-$HOME/.android/debug.keystore}"
-"$BT/apksigner" sign --ks "$KS" --ks-pass "pass:${ORIEL_KS_PASS:-android}" \
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias "$KS_ALIAS" --ks-pass env:ORIEL_KS_PASS \
   --out "$OUT/Oriel.apk" "$OUT/aligned.apk"
 echo "[apk] $OUT/Oriel.apk"

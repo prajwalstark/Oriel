@@ -12,6 +12,10 @@ require(rootProject.file("prebuilt/lib/arm64-v8a/libpocketnt.so").isFile) {
     "prebuilt/ is empty. Run scripts/build_apk.sh once, which builds the engine and the core: docs/building.md"
 }
 
+// The key that Oriel is signed with: scripts/make_key.sh. While there is none, Android Studio's debug key is used.
+val keyFolder = providers.gradleProperty("orielKeyDir").orNull ?: System.getenv("ORIEL_KEY_DIR") ?: (System.getProperty("user.home") + "/.oriel")
+val key = Properties().apply { File(keyFolder, "signing.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) } }
+
 android {
     namespace = "org.oriel.app"
     compileSdk = oriel.getProperty("compileSdk").toInt()
@@ -24,6 +28,17 @@ android {
         versionCode = oriel.getProperty("versionCode").toInt()
         versionName = oriel.getProperty("versionName")
         ndk { abiFilters += "arm64-v8a" }
+    }
+    // The same key for both, so that one can be installed over the other. Android Studio asks to uninstall the app otherwise,
+    // and Windows would go with it.
+    if (!key.isEmpty) {
+        val own = signingConfigs.create("own") {
+            storeFile = File(key.getProperty("storeFile"))
+            storePassword = key.getProperty("storePassword")
+            keyAlias = key.getProperty("keyAlias")
+            keyPassword = key.getProperty("storePassword")
+        }
+        buildTypes.configureEach { signingConfig = own }
     }
     sourceSets["main"].apply {
         manifest.srcFile("AndroidManifest.xml")

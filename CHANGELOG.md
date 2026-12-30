@@ -25,4 +25,5 @@ The first version, made from PocketNT 0.3.3 and what came after it up to commit 
   brings back the start that PocketNT has.
 - Reports leave out more: addresses in the network, and paths on memory cards.
 - Pauses between tries of a download vary a little, so that many phones do not all come back to the server at one moment.
-- The app looks for new versions, and opens the form for a problem, only once `Brand.REPO` names a repository. Until then a report is saved or shared.
+- The app looks for new versions, and opens the form for a problem, in Oriel's own repository.
+- Debug builds and releases are signed with the same key (`scripts/make_key.sh`), so that one can be installed over the other without losing Windows.

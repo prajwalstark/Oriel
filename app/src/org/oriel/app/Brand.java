@@ -8,7 +8,7 @@ final class Brand {
      * "owner/repository" on GitHub, where releases, problems and the source are. While it is empty the app looks for no new
      * versions, and a report is saved or shared instead of opened as an issue.
      */
-    static final String REPO = "";
+    static final String REPO = "prajwalstark/Oriel";
 
     /** What the engine is made from. The license asks to keep saying so. */
     static final String ENGINE = "https://github.com/everettjf/PocketNT";

@@ -5,9 +5,14 @@
 /.idea/
 /local.properties
 /core/.blood/
+# Keys never belong here: scripts/make_key.sh
 *.keystore
+*.jks
+*.p12
+signing.properties
+keystore.properties
 .DS_Store
 # Built by scripts/collect.sh. Android Studio needs it.
 /prebuilt/
-# The APK to try out
+# APKs belong to the releases on GitHub
 /release/
