@@ -145,7 +145,7 @@ final class Programs {
 
     private void ask(Program p, Runnable then) {
         String from = Newest.host(p.id, p.address);
-        new AlertDialog.Builder(a).setTitle(p.name).setMessage(a.getString(R.string.program_about, from, p.mb, p.needs))
+        new AlertDialog.Builder(a).setTitle(p.name).setMessage(a.getString(R.string.program_about, from, p.mb, p.needs) + "\n\n" + a.getString(R.string.program_no_wizard))
                 .setPositiveButton(has(p) ? R.string.program_again : R.string.program_get, (d, w) -> get(p, then))
                 .setNegativeButton(R.string.cancel, null).show();
     }
@@ -195,7 +195,17 @@ final class Programs {
             }
             String why = wrong, run = line;
             a.runOnUiThread(() -> {
-                if (a.isDestroyed()) return;
+                if (a.isDestroyed()) {  // the desktop was left meanwhile; Windows may still run
+                    if (cancelled || then != null) return;
+                    if (run == null || !Session.get(a).running()) {
+                        say(R.string.program_failed, p);
+                        return;
+                    }
+                    begin(p);
+                    Session.get(a).link().start(CMD + run);
+                    follow(p);
+                    return;
+                }
                 shown.dismiss();
                 if (cancelled) return;
                 if (why != null) {
@@ -205,9 +215,74 @@ final class Programs {
                     return;
                 }
                 if (then != null) then.run();
-                else a.launch("C:\\Windows\\System32\\cmd.exe\t/c\t" + run);
+                else {
+                    begin(p);
+                    a.launch(CMD + run);
+                    follow(p);
+                }
             });
         }, "pocketnt-program").start();
+    }
+
+    // ---- How the installation goes ----
+
+    private static final String CMD = "C:\\Windows\\System32\\cmd.exe\t/c\t";
+    private static final int STARTING = 20, LONGEST = 15 * 60;  // seconds: until Windows runs, and until something must be wrong
+
+    private File mark(Program p, String how) {
+        return new File(root, "ProgramData/PocketNT/" + p.id + "." + how);
+    }
+
+    private void begin(Program p) {
+        mark(p, "done").delete();
+        mark(p, "failed").delete();
+        say(R.string.program_installing, p);
+    }
+
+    /** A line that is seen from anywhere, also when the desktop is not in front. */
+    private void say(int what, Program p) {
+        Context app = a.getApplicationContext();
+        android.widget.Toast.makeText(app, app.getString(what, p.name), android.widget.Toast.LENGTH_LONG).show();
+    }
+
+    /** Starts it as its icon does (get.cmd): 7-Zip has a window in another file, and Chrome is told to leave out its first page. */
+    private void open(Program p) {
+        String exe = "C:\\Program Files\\" + p.exe.replace('/', '\\');
+        if (p == SEVEN_ZIP) exe = exe.replace("7z.exe", "7zFM.exe");
+        a.launch(p.id.equals("chrome") ? exe + "\t--no-first-run\t--no-default-browser-check" : exe);
+    }
+
+    /** get.cmd has a window that closes by itself, and may be behind others. So the app says when it is done, or did not work. */
+    private void follow(Program p) {
+        Context app = a.getApplicationContext();
+        android.os.Handler main = new android.os.Handler(app.getMainLooper());
+        main.postDelayed(new Runnable() {
+            private int seconds;
+
+            @Override
+            public void run() {
+                boolean done = mark(p, "done").isFile(), failed = mark(p, "failed").isFile();
+                if (!done && !failed) {
+                    seconds++;
+                    if (!Session.get(app).running() && seconds > STARTING) say(R.string.program_failed, p);  // Windows was closed over it
+                    else if (seconds >= LONGEST) say(R.string.program_slow, p);
+                    else main.postDelayed(this, 1000);
+                    return;
+                }
+                boolean there = done && has(p);
+                if (there) Session.get(app).listPrograms();
+                if (a.isDestroyed() || a.isFinishing() || !a.isShown()) {
+                    say(there ? R.string.program_ready : R.string.program_failed, p);
+                    return;
+                }
+                AlertDialog.Builder b = new AlertDialog.Builder(a).setNegativeButton(R.string.close, null);
+                if (there) b.setTitle(a.getString(R.string.program_ready, p.name)).setMessage(R.string.program_ready_about)
+                        .setPositiveButton(R.string.program_open, (d, w) -> open(p));
+                else b.setTitle(a.getString(R.string.program_failed, p.name)).setMessage(R.string.program_not_ready)
+                        .setPositiveButton(R.string.net_retry, (d, w) -> get(p, null));
+                b.show();
+            }
+        }, 1000);
     }
 
     private void fail(Program p, String why) {

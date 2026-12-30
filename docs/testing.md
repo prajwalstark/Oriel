@@ -34,6 +34,8 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 | Download and installation | Done by the phone's owner; Windows ran afterwards |
 | Desktop, Start, taskbar, clock | Work. From the start to the shell it takes 1 to 2 seconds |
 | Task Manager, File Explorer, Command Prompt, Notepad, Microsoft Edge | Open, four of them at once. Edge shows its first page |
+| A YouTube video in Microsoft Edge | Its picture plays, seen while the owner used it. Sound was not checked |
+| *Get programs*: 7-Zip and VLC | Installed by the phone's owner, with icons on the desktop. VLC's window opens; no video was played in it |
 | Keyboard of the phone | Comes by itself for Command Prompt, with the row of PC keys |
 | Home screen while Windows runs | State, time, open windows with titles and icons, programs, storage |
 | Back from the desktop, *Open desktop*, *Sleep*, *Resume* | Work; windows are as they were |
@@ -55,10 +57,13 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 3. A program started without the desktop left the home screen at "Windows is starting", and the session would have counted as a failed start.
 4. A session that ended because Android ended the whole app was missing from the history.
 5. Texts: "Running for" while asleep, "about 1 seconds", "0 minutes ago", and a restart announced while Windows was off.
+6. *Get programs* installed VLC, but said nothing afterwards, and a maximised window hid the icon. The app now says how it went. **This change is built,
+   but has not run on a phone yet.**
 
 ## Not tested yet
 
-- Web pages, sound and recording, controllers, printers, the external screen, USB drives, x64 and 32-bit programs, installers;
+- the messages of *Get programs* (see 6 above): done, did not work, takes long, and the desktop screen closed during the download;
+- sound and recording, controllers, printers, the external screen, USB drives, x64 and 32-bit programs, installers, Chrome, Notepad++ and Everything;
 - a crash of Windows and an end by Android as they really happen: the reasons for them are tested in `core/` only. So is the offer to start without
   the GPU, though starting without it works;
 - deleting with *Free up space*, *Install Windows again*, export and import of settings on a phone;

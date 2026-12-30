@@ -82,6 +82,8 @@ powershell -NoProfile -Command "$s = New-Object -ComObject WScript.Shell; foreac
 exit /b
 
 :failed
+rem The app looks for this, and for the one below, and says how it went.
+echo no>%1.failed
 echo.
 echo   This did not work. Is there enough free space on the phone? Please try again.
 pause
