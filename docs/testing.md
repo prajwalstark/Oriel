@@ -26,7 +26,7 @@
 | Setup up to Microsoft's terms | The same phone | Works, says 14.1 GB needed and 114.7 GB free |
 | Signing with a key of one's own (`make_key.sh`, `sign_apk.sh`) | Linux, with a key for the test | Works, also with signs like `\` and `"` in the password. Wrong entries are asked again |
 | The same in Android Studio | The Mac, with a key for the test | The debug APK is signed with that key |
-| Moving a phone to one's own key (`switch_key.sh`) | Linux, with a program in the place of `adb` that takes updates as Android does | Works. With a foreign key, two phones, or a refusal it stops and changes nothing. **Not run with a real phone yet** |
+| Moving a phone to one's own key (`switch_key.sh`) | The Mac and the same phone, by its owner; before that Linux, with a program in the place of `adb` | Works: Android took it as an update, with the date of the first installation kept. With a foreign key, two phones, or a refusal it stops and changes nothing (Linux only) |
 
 ## Tested with Windows on the phone
 
@@ -78,7 +78,7 @@ Samsung Galaxy S23 Ultra (SM-S918B), Android 17, Windows 11 build 26300.10251 in
 - long use: the longest session was three minutes;
 - PocketNT's own tests of the engine (`tests/guest`), which need an ARM64 computer with Windows' files. The engine's code is PocketNT's, changed only in
   names that can be seen;
-- the scripts on macOS.
+- the other scripts on macOS: `make_key.sh` and `switch_key.sh` were run there, those that build were not.
 
 ## Running the tests
 
