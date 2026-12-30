@@ -1,0 +1,40 @@
+/// A download that stopped: when to try again, and when to say so.
+namespace oriel.retry
+
+@derive(std.Json)
+pub struct Stop {
+    /// Tries in a row that brought nothing.
+    pub fails: i64
+    /// Since something came, in seconds.
+    pub stalled_s: i64
+    pub online: bool
+    /// The network costs money, and the user has not agreed to that.
+    pub metered: bool
+    pub free_mb: i64
+    pub left_mb: i64
+    /// Anything: phones that lost the same server do not all come back at the same moment.
+    pub seed: i64
+}
+
+@derive(std.Json)
+pub struct Next {
+    /// "again", "space" or "connection"
+    pub what: str
+    pub wait_ms: i64
+}
+
+pub const PATIENCE_S: i64 = 1800
+
+pub fn next(s: Stop) -> Next {
+    if s.left_mb > 0 && s.free_mb < s.left_mb { return Next { what: "space", wait_ms: 0 } }
+    if s.stalled_s > PATIENCE_S { return Next { what: "connection", wait_ms: 0 } }
+    // Without a network, or with one that costs, the app hears of a change: until then there is no use in trying often.
+    if !s.online || s.metered { return Next { what: "again", wait_ms: 30000 } }
+    let doubled = std.num.clamp(s.fails, 0, 4).to_u64()
+    let base: i64 = 3000
+    for _ in 0..doubled { base *= 2 }
+    if base > 30000 { base = 30000 }
+    let spread = base / 5
+    let seed = if s.seed < 0 { 0 } else { s.seed }
+    Next { what: "again", wait_ms: base - spread / 2 + seed % (spread + 1) }
+}

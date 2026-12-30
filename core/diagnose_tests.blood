@@ -1,0 +1,60 @@
+namespace oriel.diagnose
+
+fn usual(code: i64) -> End {
+    End { code, free_mb: 20000, ran_s: 600, desktop_seen: true, sdk: 36, kills: 0, failed_starts: 0, gpu: true }
+}
+
+test "a normal end needs nothing" {
+    let d = ended(usual(0))
+    assert d.cause == "clean" && d.level == "ok" && d.actions.is_empty()
+}
+
+test "full storage explains any code" {
+    for code in [0i64, 127, 137, 139, -1] {
+        assert ended(End { free_mb: 99, ..usual(code) }).cause == "space"
+    }
+    assert ended(End { free_mb: 100, ..usual(0) }).cause == "clean"
+}
+
+test "ended by Android, once and often" {
+    let once = ended(usual(137))
+    assert once.cause == "killed" && once.signal == 9 && once.actions[0] == "phantom"
+    assert ended(End { kills: 2, ..usual(137) }).cause == "killed_often"
+    assert ended(End { sdk: 30, ..usual(137) }).actions[0] == "battery"
+}
+
+test "calls that Android forbids, crashes, and the kernel's own last words" {
+    assert ended(usual(159)).cause == "forbidden"
+    let crash = ended(usual(139))
+    assert crash.cause == "crashed" && crash.signal == 11
+    assert ended(usual(127)).cause == "fatal"
+    assert ended(usual(-1)).cause == "unknown"
+    assert ended(usual(1)).cause == "unknown"
+}
+
+test "starts that fail again and again lead to doing without the GPU" {
+    let first = End { desktop_seen: false, ran_s: 3, ..usual(139) }
+    assert ended(first).actions[0] == "report"
+    let again = End { failed_starts: 1, desktop_seen: false, ran_s: 3, ..usual(139) }
+    assert ended(again).actions[0] == "gpu_off"
+    let without = End { failed_starts: 1, desktop_seen: false, ran_s: 3, gpu: false, ..usual(139) }
+    assert ended(without).actions[0] == "report"
+}
+
+test "every end has a cause and a level" (seed: u64, mut random: std.Tape) {
+    let e = End {
+        code: random.pick(260).to_i64() - 2
+        free_mb: random.pick(300).to_i64()
+        ran_s: random.pick(1000).to_i64()
+        desktop_seen: random.pick(2) == 1
+        sdk: 29 + random.pick(9).to_i64()
+        kills: random.pick(5).to_i64()
+        failed_starts: random.pick(3).to_i64()
+        gpu: random.pick(2) == 1
+    }
+    let d = ended(e)
+    assert !d.cause.is_empty()
+    assert d.level == "ok" || d.level == "warning" || d.level == "error"
+    // Whoever is told that something went wrong is also told what to do.
+    assert d.level == "ok" || !d.actions.is_empty()
+}

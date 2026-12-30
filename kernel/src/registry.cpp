@@ -1657,14 +1657,14 @@ static void load_display_keys() {
     if (RegNode* machine = reg_child(*g_root, u"MACHINE")) {
         const HostGpuInfo& hw = host_gpu_info();
         std::u16string name = host_gpu_name();
-        if (name.empty()) name = u"PocketNT Graphics (Vulkan)";
+        if (name.empty()) name = u"Oriel Graphics (Vulkan)";
         char id_buf[96];
         std::snprintf(id_buf, sizeof id_buf, "PCI\\VEN_%04X&DEV_%04X&SUBSYS_00000000&REV_00",
                       hw.valid ? hw.vendor_id : 0x1010u, hw.valid ? hw.device_id : 0x4E54u);
         const std::u16string match_id = widen(id_buf);
         const std::u16string ver = u"10." + widen(std::to_string(g_config.build)) + u".1.0";
-        const std::u16string bios = hw.valid ? u"PocketNT Vulkan " + widen(hw.driver_name + (hw.driver_info.empty() ? "" : " " + hw.driver_info))
-                                             : std::u16string(u"PocketNT");
+        const std::u16string bios = hw.valid ? u"Oriel Vulkan " + widen(hw.driver_name + (hw.driver_info.empty() ? "" : " " + hw.driver_info))
+                                             : std::u16string(u"Oriel");
         const u64 dedicated = std::min<u64>(host_memory().total / 8, 1ull << 30) & ~u64{0xFFFFF};
         const std::u16string video_key = u"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Video\\{504E5400-0001-4000-8000-000000000002}\\0000";
 
@@ -1683,7 +1683,7 @@ static void load_display_keys() {
                 RegNode& ctrl = ensure(*ccs, u"Control", false);
                 RegNode& vid0 = ensure(ensure(ensure(ctrl, u"Video", true), u"{504E5400-0001-4000-8000-000000000002}", true), u"0000", true);
                 set_sz(vid0, u"DriverDesc", name);
-                set_sz(vid0, u"ProviderName", u"PocketNT");
+                set_sz(vid0, u"ProviderName", u"Oriel");
                 set_sz(vid0, u"DriverVersion", ver);
                 set_sz(vid0, u"DriverDate", u"1-1-2026");
                 set_sz(vid0, u"MatchingDeviceId", match_id);
@@ -2246,8 +2246,8 @@ void registry_init(const std::string& root, const std::u16string& user_sid) {
     RegNode* tcp = system.get();
     for (const std::u16string& k : {widen(set), std::u16string(u"Services"), std::u16string(u"Tcpip"), std::u16string(u"Parameters")})
         tcp = &ensure(*tcp, k, false);
-    set_sz(*tcp, u"Hostname", u"PocketNT");
-    set_sz(*tcp, u"NV Hostname", u"PocketNT");
+    set_sz(*tcp, u"Hostname", u"Oriel");
+    set_sz(*tcp, u"NV Hostname", u"Oriel");
 
     RegNode& services = ensure(ensure(*system, widen(set), false), u"Services", false);
     for (const char16_t* stack : {u"Tcpip", u"Tcpip6"}) {

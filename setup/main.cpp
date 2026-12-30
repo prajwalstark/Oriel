@@ -283,7 +283,7 @@ int thread_count() {
 const Wim::Edition& edition(const Wim& wim, const char* index) {
     for (auto& e : wim.editions())
         if (e.index == std::atoi(index)) {
-            if (e.architecture != 12) fail("This edition is not for ARM64. PocketNT needs Windows 11 for Arm.");
+            if (e.architecture != 12) fail("This edition is not for ARM64. Oriel needs Windows 11 for Arm.");
             return e;
         }
     fail("The image has no edition %s.", index);

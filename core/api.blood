@@ -1,0 +1,59 @@
+/// The one door into this library: a request is the name of a question, a line's end, and what belongs to it.
+namespace oriel.api
+
+@derive(std.Json)
+struct Problem { error: str }
+
+@derive(std.Json)
+struct Question { settings: Vec<oriel.settings.Setting> }
+
+const VERSION: str = "1.0.0"
+
+fn bytes(s: str) -> std.bytes.Bytes {
+    let b = std.bytes.Bytes.with_capacity(s.len())
+    b.push_str(s)
+    move b
+}
+
+fn problem(what: str) -> std.bytes.Bytes {
+    bytes(std.json.encode(Problem { error: what.clone() }))
+}
+
+fn asked(name: str, body: [u8]) -> std.bytes.Bytes fails { std.json.Bad, std.Malformed } {
+    if name == "clean" { return oriel.redact.clean(body) }
+    if name == "version" { return bytes(VERSION) }
+    let text = std.bytes.to_str(body)?
+    match name {
+        "health" => bytes(std.json.encode(oriel.health.assess(std.json.decode<oriel.health.Phone>(text)?)))
+        "ended" => bytes(std.json.encode(oriel.diagnose.ended(std.json.decode<oriel.diagnose.End>(text)?)))
+        "history" => bytes(std.json.encode(oriel.history.add(std.json.decode<oriel.history.Add>(text)?)))
+        "retry" => bytes(std.json.encode(oriel.retry.next(std.json.decode<oriel.retry.Stop>(text)?)))
+        "settings.keys" => bytes(std.json.encode(oriel.settings.keys()))
+        "settings.write" => bytes(std.json.encode(oriel.settings.write(std.json.decode<Question>(text)?.settings)))
+        "settings.read" => bytes(std.json.encode(oriel.settings.read(std.json.decode<oriel.settings.File>(text)?)))
+        _ => problem("unknown question")
+    }
+}
+
+pub fn answer(request: [u8]) -> std.bytes.Bytes {
+    let end: u64 = 0
+    while end < request.len() && request[end] != '\n' { end += 1 }
+    let name = std.bytes.to_str(request[..end]) ?? ""
+    let from = if end < request.len() { end + 1 } else { end }
+    asked(name, request[from..]) catch {
+        std.json.Bad { .. } => problem("the question cannot be read")
+        std.Malformed { .. } => problem("the question is not text")
+    }
+}
+
+/// The length of the answer. When there is no room for it, nothing is written, and the length that is needed comes back
+/// as a negative number.
+@export("oriel_call")
+pub fn call(request: [u8], mut out: [u8]) -> i64 {
+    let a = answer(request)
+    let n = a.len()
+    if n > out.len() { return -n.to_i64() }
+    let from = a.view_of()
+    for i in 0..n { out[i] = from[i] }
+    n.to_i64()
+}

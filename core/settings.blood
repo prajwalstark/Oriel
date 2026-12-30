@@ -1,0 +1,100 @@
+/// The settings that a file can carry to another phone: which there are, and which values each may have.
+namespace oriel.settings
+
+@derive(std.Json)
+pub struct Setting {
+    pub key: str
+    /// "bool" or "int"
+    pub kind: str
+    pub value: str
+}
+
+@derive(std.Json)
+pub struct File {
+    pub format: str
+    pub version: i64
+    pub settings: Vec<Setting>
+}
+
+@derive(std.Json)
+pub struct Read {
+    /// "" when the file could be read, else "format" or "version"
+    pub problem: str
+    pub settings: Vec<Setting>
+    /// Keys that this version does not know, or whose values it does not take.
+    pub dropped: Vec<str>
+}
+
+pub const FORMAT: str = "oriel-settings"
+pub const VERSION: i64 = 1
+
+struct Rule { key: str, low: i64, high: i64, bool: bool = false }
+
+/// Only what the user chose. What the app remembers for itself (what it asked before, this phone's GPU) stays on the phone.
+fn rules() -> Vec<Rule> {
+    [
+        Rule { key: "theme", low: 0, high: 2 },
+        Rule { key: "display_scale_percent", low: 0, high: 350 },
+        Rule { key: "display_res_percent", low: 0, high: 100 },
+        Rule { key: "display_res_w", low: 640, high: 7680 },
+        Rule { key: "display_res_h", low: 400, high: 4320 },
+        Rule { key: "display_shape", low: 0, high: 8 },
+        Rule { key: "lies", low: 0, high: 2 },
+        Rule { key: "pointer size", low: 50, high: 400 },
+        Rule { key: "sleep after seconds", low: 0, high: 1800 },
+        Rule { key: "display_smooth_zoom", low: 0, high: 1, bool: true },
+        Rule { key: "display_zoom", low: 0, high: 1, bool: true },
+        Rule { key: "display_stretch", low: 0, high: 1, bool: true },
+        Rule { key: "stay clear", low: 0, high: 1, bool: true },
+        Rule { key: "keyboard button", low: 0, high: 1, bool: true },
+        Rule { key: "keyboard back", low: 0, high: 1, bool: true },
+        Rule { key: "dock shown", low: 0, high: 1, bool: true },
+        Rule { key: "keep the screen on", low: 0, high: 1, bool: true },
+        Rule { key: "look for updates", low: 0, high: 1, bool: true },
+        Rule { key: "open the desktop", low: 0, high: 1, bool: true },
+        Rule { key: "external_auto", low: 0, high: 1, bool: true },
+        Rule { key: "external_fill", low: 0, high: 1, bool: true },
+    ]
+}
+
+pub fn keys() -> Vec<str> {
+    let all: Vec<str> = []
+    for r in rules() { all.push(r.key.clone()) }
+    all
+}
+
+fn fits(s: Setting) -> bool {
+    for r in rules() {
+        if r.key != s.key { continue }
+        if r.bool { return s.kind == "bool" && (s.value == "true" || s.value == "false") }
+        if s.kind != "int" { return false }
+        let n = std.num.parse_i64(s.value) catch { _ => { return false } }
+        return n >= r.low && n <= r.high
+    }
+    false
+}
+
+/// What goes into the file: the settings that belong there, in the order of the rules.
+pub fn write(all: Vec<Setting>) -> File {
+    let kept: Vec<Setting> = []
+    for r in rules() {
+        for s in all {
+            if s.key == r.key && fits(s) {
+                kept.push(s.clone())
+                break
+            }
+        }
+    }
+    File { format: FORMAT, version: VERSION, settings: kept }
+}
+
+pub fn read(f: File) -> Read {
+    if f.format != FORMAT { return Read { problem: "format", settings: [], dropped: [] } }
+    if f.version < 1 || f.version > VERSION { return Read { problem: "version", settings: [], dropped: [] } }
+    let kept: Vec<Setting> = []
+    let dropped: Vec<str> = []
+    for s in f.settings {
+        if fits(s) { kept.push(s.clone()) } else { dropped.push(s.key.clone()) }
+    }
+    Read { problem: "", settings: kept, dropped }
+}

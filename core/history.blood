@@ -1,0 +1,76 @@
+/// The sessions of Windows there were, and what they say together.
+namespace oriel.history
+
+@derive(std.Json)
+pub struct Session {
+    /// When it ended, in seconds since 1970.
+    pub at: i64
+    pub ran_s: i64
+    /// From the start to the desktop, in milliseconds; 0: it never came.
+    pub start_ms: i64
+    pub cause: str
+    pub code: i64
+}
+
+@derive(std.Json)
+pub struct Add {
+    pub sessions: Vec<Session>
+    /// None or one.
+    pub add: Vec<Session>
+    pub now: i64
+}
+
+@derive(std.Json)
+pub struct History {
+    /// The latest first.
+    pub sessions: Vec<Session>
+    pub total: i64
+    pub total_s: i64
+    pub kills_week: i64
+    pub crashes_week: i64
+    /// Before the latest session, one after the other.
+    pub failed_starts: i64
+    /// Of those of the sessions kept that came to a desktop; 0 without any.
+    pub usual_start_ms: i64
+}
+
+pub const MOST: u64 = 50
+const WEEK_S: i64 = 604800
+
+fn sound(s: Session, now: i64) -> bool {
+    // A clock that was wrong for a while must not keep a session at the top for years.
+    s.at > 0 && s.at <= now + 86400 && s.ran_s >= 0 && s.start_ms >= 0 && !s.cause.is_empty()
+}
+
+pub fn add(a: Add) -> History {
+    let all: Vec<Session> = []
+    for s in a.add { if sound(s, a.now) { all.push(s.clone()) } }
+    for s in a.sessions { if sound(s, a.now) { all.push(s.clone()) } }
+    all.sort_by { x, y => y.at.cmp(x.at) }
+    if all.len() > MOST { all.truncate(MOST) }
+
+    let total_s: i64 = 0
+    let kills: i64 = 0
+    let crashes: i64 = 0
+    let starts: Vec<i64> = []
+    for s in all {
+        total_s = std.i64.saturating_add(total_s, s.ran_s)
+        if s.start_ms > 0 { starts.push(s.start_ms) }
+        if a.now - s.at <= WEEK_S {
+            match s.cause {
+                "killed" | "killed_often" => kills += 1
+                "crashed" | "fatal" | "forbidden" => crashes += 1
+                _ => {}
+            }
+        }
+    }
+    let failed: i64 = 0
+    for s in all {
+        if s.start_ms > 0 || s.cause == "clean" { break }
+        failed += 1
+    }
+    starts.sort()
+    let usual = if starts.is_empty() { 0 } else { starts[starts.len() / 2] }
+    let total = all.len().to_i64()
+    History { sessions: move all, total, total_s, kills_week: kills, crashes_week: crashes, failed_starts: failed, usual_start_ms: usual }
+}

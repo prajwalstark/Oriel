@@ -1,0 +1,188 @@
+/// What goes into a report that a person sends to others: a log without what names the person or their files.
+namespace oriel.redact
+
+/// Where a file's name ends, in a log.
+fn ends_name(c: u8) -> bool {
+    c == '"' || c == '\'' || c == '<' || c == '>' || c == '|' || c == '\r' || c == '\n'
+}
+
+fn is_slash(c: u8) -> bool { c == '/' || c == '\\' }
+
+fn is_digit(c: u8) -> bool { c >= '0' && c <= '9' }
+
+fn is_word(c: u8) -> bool {
+    is_digit(c) || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_'
+}
+
+fn is_mail(c: u8) -> bool { is_word(c) || c == '.' || c == '+' || c == '-' }
+
+fn lower(c: u8) -> u8 {
+    if c >= 'A' && c <= 'Z' { c + 32 } else { c }
+}
+
+/// Whether `word`, which is in small letters, stands at `at`, in capitals or not.
+fn stands(s: [u8], at: u64, word: [u8]) -> bool {
+    if at + word.len() > s.len() { return false }
+    for i in 0..word.len() {
+        if lower(s[at + i]) != word[i] { return false }
+    }
+    true
+}
+
+/// Behind any slashes at `at`; `at` itself if there are none.
+fn past_slashes(s: [u8], at: u64) -> u64 {
+    let i = at
+    while i < s.len() && is_slash(s[i]) { i += 1 }
+    i
+}
+
+fn past_name(s: [u8], at: u64) -> u64 {
+    let i = at
+    while i < s.len() && !ends_name(s[i]) { i += 1 }
+    i
+}
+
+/// The end of "http://", "https://" or "ftp://" at `at`, 0 if there is none.
+fn scheme(s: [u8], at: u64) -> u64 {
+    if stands(s, at, b"https://") { return at + 8 }
+    if stands(s, at, b"http://") { return at + 7 }
+    if stands(s, at, b"ftp://") { return at + 6 }
+    0
+}
+
+/// The end of `Users\user\Documents` and the like, where something follows it; 0 otherwise.
+fn own_folder(s: [u8], at: u64) -> u64 {
+    if !stands(s, at, b"users") { return 0 }
+    let i = past_slashes(s, at + 5)
+    if i == at + 5 || !stands(s, i, b"user") { return 0 }
+    let j = past_slashes(s, i + 4)
+    if j == i + 4 { return 0 }
+    let end = folder_at(s, j)
+    if end == 0 || past_slashes(s, end) == end { return 0 }
+    end
+}
+
+fn folder_at(s: [u8], at: u64) -> u64 {
+    if stands(s, at, b"desktop") { return at + 7 }
+    if stands(s, at, b"documents") { return at + 9 }
+    if stands(s, at, b"downloads") { return at + 9 }
+    if stands(s, at, b"pictures") { return at + 8 }
+    if stands(s, at, b"music") { return at + 5 }
+    if stands(s, at, b"videos") { return at + 6 }
+    0
+}
+
+/// The end of the root of the phone's storage or of a memory card at `at`, where something follows it; 0 otherwise.
+fn storage(s: [u8], at: u64) -> u64 {
+    let end: u64 = 0
+    if stands(s, at, b"/sdcard") {
+        end = at + 7
+    } else if stands(s, at, b"/storage/emulated/") {
+        end = at + 18
+        while end < s.len() && is_digit(s[end]) { end += 1 }
+        if end == at + 18 { return 0 }
+    } else if stands(s, at, b"/storage/") {
+        // A card: 1A2B-3C4D
+        end = at + 9
+        while end < s.len() && (is_word(s[end]) || s[end] == '-') { end += 1 }
+        if end != at + 18 || s[at + 13] != '-' { return 0 }
+    } else {
+        return 0
+    }
+    if end < s.len() && s[end] == '/' { end } else { 0 }
+}
+
+/// The end of an address such as 192.168.1.20 at `at`; 0 if there is none, or one that says nothing about anybody.
+fn address(s: [u8], at: u64) -> u64 {
+    if at > 0 && (is_word(s[at - 1]) || s[at - 1] == '.') { return 0 }
+    let i = at
+    let first: u32 = 0
+    for part in 0..4 {
+        let n: u32 = 0
+        let begin = i
+        while i < s.len() && is_digit(s[i]) && i - begin < 4 {
+            n = n * 10 + (s[i] - '0').to_u32()
+            i += 1
+        }
+        if i == begin || n > 255 { return 0 }
+        if part == 0 { first = n }
+        if part < 3 {
+            if i >= s.len() || s[i] != '.' { return 0 }
+            i += 1
+        }
+    }
+    if i < s.len() && (is_word(s[i]) || (s[i] == '.' && i + 1 < s.len() && is_digit(s[i + 1]))) { return 0 }
+    if first == 127 || first == 0 || first == 255 { 0 } else { i }
+}
+
+/// The end of what follows an @ in a mail address, 0 if that is no address.
+fn mail_end(s: [u8], at: u64) -> u64 {
+    let i = at + 1
+    while i < s.len() && (is_word(s[i]) || s[i] == '-') { i += 1 }
+    if i == at + 1 || i + 1 >= s.len() || s[i] != '.' || !(is_word(s[i + 1]) || s[i + 1] == '-') { return 0 }
+    i += 1
+    while i < s.len() && (is_word(s[i]) || s[i] == '-' || s[i] == '.') { i += 1 }
+    i
+}
+
+/// Without web and mail addresses, the names of the user's files, and network addresses.
+pub fn clean(s: [u8]) -> std.bytes.Bytes {
+    let out = std.bytes.Bytes.with_capacity(s.len())
+    let i: u64 = 0
+    while i < s.len() {
+        let c = s[i]
+        if c == 'h' || c == 'H' || c == 'f' || c == 'F' {
+            let end = scheme(s, i)
+            if end > 0 {
+                out.push_bytes(s[i..end])
+                out.push_str("...")
+                i = end
+                while i < s.len() && s[i] > ' ' && s[i] != '"' && s[i] != '\'' && s[i] != '<' && s[i] != '>' { i += 1 }
+                continue
+            }
+        } else if c == '@' {
+            let end = mail_end(s, i)
+            let before = out.len()
+            while before > 0 && is_mail(out.view_of()[before - 1]) { before -= 1 }
+            if end > 0 && before < out.len() {
+                out.truncate(before)
+                out.push_str("...@...")
+                i = end
+                continue
+            }
+        } else if c == 'u' || c == 'U' {
+            let end = own_folder(s, i)
+            if end > 0 {
+                out.push_bytes(s[i..end])
+                out.push_str("/...")
+                i = past_name(s, end)
+                continue
+            }
+        } else if c == 'd' || c == 'D' {
+            let alone = i == 0 || !is_word(s[i - 1])
+            if alone && i + 2 < s.len() && s[i + 1] == ':' && is_slash(s[i + 2]) {
+                out.push_str("D:/...")
+                i = past_name(s, i + 2)
+                continue
+            }
+        } else if c == '/' {
+            let end = storage(s, i)
+            if end > 0 {
+                out.push_bytes(s[i..end])
+                out.push_str("/...")
+                i = past_name(s, end)
+                continue
+            }
+        } else if is_digit(c) {
+            let end = address(s, i)
+            if end > 0 {
+                out.push_str("x.x.x.x")
+                i = end
+                continue
+            }
+        }
+        out.push_byte(c)
+        i += 1
+    }
+    move out
+}

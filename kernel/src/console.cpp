@@ -74,7 +74,7 @@ struct Host {
     u16 emitted_attr = 7;
     u32 cursor_size = 25;
     bool cursor_visible = true;
-    std::u16string title = u"PocketNT", original_title = u"PocketNT";
+    std::u16string title = u"Oriel", original_title = u"Oriel";
     std::deque<InputRecord> input;
     std::u16string pending_line;   // cooked input not yet handed out
     std::string pending_bytes;     // raw terminal bytes not yet parsed

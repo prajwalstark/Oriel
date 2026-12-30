@@ -1,0 +1,31 @@
+namespace oriel.retry
+
+fn stop(fails: i64) -> Stop {
+    Stop { fails, stalled_s: 10, online: true, metered: false, free_mb: 9000, left_mb: 5000, seed: 300 }
+}
+
+test "longer each time, up to half a minute" {
+    assert next(stop(0)).wait_ms == 3000
+    assert next(stop(1)).wait_ms == 5700
+    assert next(stop(9)).wait_ms == 27300
+}
+
+test "it ends when there is no room, or nothing came for half an hour" {
+    assert next(Stop { free_mb: 4999, ..stop(0) }).what == "space"
+    assert next(Stop { stalled_s: 1801, ..stop(0) }).what == "connection"
+    assert next(Stop { stalled_s: 1800, ..stop(0) }).what == "again"
+}
+
+test "never at once, and never much longer than half a minute" (seed: u64, mut random: std.Tape) {
+    let s = Stop {
+        fails: random.pick(100).to_i64()
+        stalled_s: random.pick(1800).to_i64()
+        online: random.pick(2) == 1
+        metered: random.pick(2) == 1
+        free_mb: 9000
+        left_mb: 5000
+        seed: random.pick(1_000_000).to_i64()
+    }
+    let n = next(s)
+    assert n.what == "again" && n.wait_ms >= 2700 && n.wait_ms <= 33000
+}

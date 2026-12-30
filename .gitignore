@@ -1,0 +1,13 @@
+/build/
+/build-apk/
+/app/build/
+/.gradle/
+/.idea/
+/local.properties
+/core/.blood/
+*.keystore
+.DS_Store
+# Built by scripts/collect.sh. Android Studio needs it.
+/prebuilt/
+# The APK to try out
+/release/

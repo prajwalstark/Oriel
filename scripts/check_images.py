@@ -16,7 +16,7 @@ import tempfile
 import urllib.error
 import urllib.request
 
-SOURCE = pathlib.Path(__file__).resolve().parent.parent / "app/src/com/pocketnt/app/WindowsImage.java"
+SOURCE = pathlib.Path(__file__).resolve().parent.parent / "app/src/org/oriel/app/WindowsImage.java"
 
 
 def images():

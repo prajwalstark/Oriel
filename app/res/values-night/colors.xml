@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ink">#FFFFFF</color>
-    <color name="faint">#B4C2DC</color>
-    <color name="back">#0A1530</color>
-    <color name="card">#14234A</color>
-    <color name="button">#2A3D6B</color>
-    <color name="accent">#4CC2FF</color>
-    <color name="on_accent">#00202E</color>
-    <color name="warning">#F2A541</color>
-    <color name="bar">#F51C2436</color>
+    <color name="ink">#E8EFED</color>
+    <color name="faint">#9BADA8</color>
+    <color name="back">#0F1615</color>
+    <color name="card">#182220</color>
+    <color name="button">#2A3835</color>
+    <color name="accent">#6FD3BF</color>
+    <color name="on_accent">#00201B</color>
+    <color name="warning">#F0B35A</color>
+    <color name="bar">#F5182220</color>
     <color name="bar_line">#30FFFFFF</color>
     <color name="bar_rule">#26FFFFFF</color>
-    <color name="grip">#C00A1530</color>
+    <color name="grip">#C00F1615</color>
     <color name="grip_line">#90FFFFFF</color>
     <color name="log_ink">#CFD8DC</color>
     <color name="keys">#F0202428</color>
@@ -21,7 +21,9 @@
     <color name="dock_key">#33101014</color>
     <color name="dock_wheel">#55101014</color>
     <color name="dock_ridge">#59FFFFFF</color>
-    <color name="star_card">#3D3520</color>
-    <color name="star">#FFC73A</color>
-    <color name="star_ink">#3A2A00</color>
+    <color name="card_line">#26332F</color>
+    <color name="nav">#141D1B</color>
+    <color name="touched">#336FD3BF</color>
+    <color name="good">#6CCB96</color>
+    <color name="error">#F2A59E</color>
 </resources>

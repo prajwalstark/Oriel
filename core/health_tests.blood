@@ -1,0 +1,69 @@
+namespace oriel.health
+
+fn good() -> Phone {
+    Phone {
+        sdk: 36, arm64: true, page_kb: 4, ram_mb: 11000, free_mb: 60000, need_mb: 14000, installed: true, gpu: "ok",
+        notifications: true, battery_free: true, files: true, kills: 0,
+    }
+}
+
+fn state_of(h: Health, id: str) -> str {
+    for c in h.checks {
+        if c.id == id { return "${c.level}/${c.state}" }
+    }
+    "none"
+}
+
+test "a phone that is fine" {
+    let h = assess(good())
+    assert h.level == "ok" && h.fit && h.checks.len() == 7
+    for c in h.checks { assert c.level == "ok" && c.action.is_empty() }
+}
+
+test "phones that cannot run Windows" {
+    assert state_of(assess(Phone { sdk: 28, ..good() }), "system") == "error/old"
+    assert state_of(assess(Phone { arm64: false, ..good() }), "system") == "error/processor"
+    let pages = assess(Phone { page_kb: 16, ..good() })
+    assert state_of(pages, "system") == "error/pages" && !pages.fit && pages.checks[0].value == 16
+}
+
+test "room before the installation and after it" {
+    let before = Phone { installed: false, free_mb: 13999, ..good() }
+    assert state_of(assess(before), "space") == "error/needs" && !assess(before).fit
+    assert assess(Phone { installed: false, free_mb: 14000, ..good() }).fit
+    assert state_of(assess(Phone { free_mb: 2000, ..good() }), "space") == "warning/low"
+    assert state_of(assess(Phone { free_mb: 50, ..good() }), "space") == "error/full"
+}
+
+test "what is only worth knowing leaves the phone fine" {
+    let h = assess(Phone { files: false, notifications: false, battery_free: false, gpu: "off", ..good() })
+    assert h.level == "ok"
+    assert h.checks[0].level == "info"
+}
+
+test "Android that ends Windows leads to the setting that this version has" {
+    assert assess(Phone { kills: 3, ..good() }).checks[0].action == "phantom"
+    assert assess(Phone { kills: 3, sdk: 30, ..good() }).checks[0].action == "battery"
+}
+
+test "the worst comes first, and each is there once" (seed: u64, mut random: std.Tape) {
+    let gpus = ["ok", "off", "unfit", "unknown"]
+    let h = assess(Phone {
+        sdk: 27 + random.pick(11).to_i64()
+        arm64: random.pick(4) > 0
+        page_kb: if random.pick(3) == 0 { 16 } else { 4 }
+        ram_mb: random.pick(9000).to_i64()
+        free_mb: random.pick(30000).to_i64()
+        need_mb: 14000
+        installed: random.pick(2) == 1
+        gpu: gpus[random.pick(4)].clone()
+        notifications: random.pick(2) == 1
+        battery_free: random.pick(2) == 1
+        files: random.pick(2) == 1
+        kills: random.pick(3).to_i64()
+    })
+    assert h.checks.len() == 7
+    for i in 1..h.checks.len() { assert rank(h.checks[i - 1].level) <= rank(h.checks[i].level) }
+    // Nobody is told that all is well while Windows cannot run.
+    assert h.fit || h.level == "error"
+}

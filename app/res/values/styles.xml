@@ -13,4 +13,10 @@
         <item name="android:windowSplashScreenBackground">@color/start</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/nothing</item>
     </style>
+    <style name="Home" parent="Apps">
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowSplashScreenBackground">@color/start</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    </style>
 </resources>

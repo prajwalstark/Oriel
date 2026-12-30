@@ -1,0 +1,127 @@
+/// What about this phone helps Windows, or keeps it from running.
+namespace oriel.health
+
+@derive(std.Json)
+pub struct Phone {
+    /// Android's API level.
+    pub sdk: i64
+    pub arm64: bool
+    pub page_kb: i64
+    pub ram_mb: i64
+    pub free_mb: i64
+    /// What an installation needs, with the download; less if some of that is there.
+    pub need_mb: i64
+    pub installed: bool
+    /// "ok", "off" where the user does without it, "unfit" where it does not fit, "unknown" until that is tried.
+    pub gpu: str
+    pub notifications: bool
+    pub battery_free: bool
+    pub files: bool
+    /// How often Android ended Windows in the last seven days.
+    pub kills: i64
+}
+
+/// The words for each are the app's: `id` and `state` name them, `value` goes into them.
+@derive(std.Json)
+pub struct Check {
+    pub id: str
+    pub level: str
+    pub state: str
+    pub value: i64
+    /// What a tap does; empty where there is nothing to do.
+    pub action: str
+}
+
+@derive(std.Json)
+pub struct Health {
+    /// The worst level there is.
+    pub level: str
+    /// Whether Windows can be installed, or started, at all.
+    pub fit: bool
+    /// The worst first.
+    pub checks: Vec<Check>
+}
+
+const LOW_MB: i64 = 2048
+
+fn check(id: str, level: str, state: str, value: i64, action: str) -> Check {
+    Check { id: id.clone(), level: level.clone(), state: state.clone(), value, action: action.clone() }
+}
+
+fn rank(level: str) -> u64 {
+    match level {
+        "error" => 0
+        "warning" => 1
+        "info" => 2
+        _ => 3
+    }
+}
+
+pub fn assess(p: Phone) -> Health {
+    let all: Vec<Check> = []
+    let fit = p.sdk >= 29 && p.arm64 && p.page_kb == 4
+    if p.sdk < 29 {
+        all.push(check("system", "error", "old", p.sdk, ""))
+    } else if !p.arm64 {
+        all.push(check("system", "error", "processor", 0, ""))
+    } else if p.page_kb != 4 {
+        // Windows' files and programs count on pages of 4 KB.
+        all.push(check("system", "error", "pages", p.page_kb, ""))
+    } else {
+        all.push(check("system", "ok", "fits", p.sdk, ""))
+    }
+
+    let room = if p.installed { oriel.diagnose.NO_SPACE_MB } else { p.need_mb }
+    if p.free_mb < room {
+        all.push(check("space", "error", if p.installed { "full" } else { "needs" }, if p.installed { p.free_mb } else { p.need_mb }, "free_space"))
+    } else if p.installed && p.free_mb < LOW_MB {
+        all.push(check("space", "warning", "low", p.free_mb, "free_space"))
+    } else {
+        all.push(check("space", "ok", "enough", p.free_mb, ""))
+    }
+
+    // Phones say less than they have: one sold with 4 GB has some 3.6.
+    if p.ram_mb < 3500 {
+        all.push(check("memory", "warning", "little", p.ram_mb, ""))
+    } else {
+        all.push(check("memory", "ok", "enough", p.ram_mb, ""))
+    }
+
+    match p.gpu {
+        "ok" => all.push(check("gpu", "ok", "draws", 0, ""))
+        "off" => all.push(check("gpu", "info", "off", 0, "gpu_on"))
+        "unfit" => all.push(check("gpu", "warning", "unfit", 0, "report"))
+        _ => all.push(check("gpu", "info", "unknown", 0, ""))
+    }
+
+    if p.kills > 0 {
+        let action = if p.sdk >= 31 { "phantom" } else { "battery" }
+        all.push(check("background", "warning", "killed", p.kills, action))
+    } else if !p.battery_free {
+        all.push(check("background", "info", "restricted", 0, "battery"))
+    } else {
+        all.push(check("background", "ok", "free", 0, ""))
+    }
+
+    if p.notifications {
+        all.push(check("notifications", "ok", "on", 0, ""))
+    } else {
+        all.push(check("notifications", "info", "off", 0, "notifications"))
+    }
+    if p.files {
+        all.push(check("files", "ok", "on", 0, ""))
+    } else {
+        all.push(check("files", "info", "off", 0, "files"))
+    }
+
+    // Stable: among equals the order above stays.
+    let checks: Vec<Check> = []
+    for level in 0..4 {
+        for c in all {
+            if rank(c.level) == level { checks.push(c.clone()) }
+        }
+    }
+    let worst = checks[0].level.clone()
+    // What is only worth knowing does not make a phone that is fine any less so.
+    Health { level: if worst == "info" { "ok" } else { move worst }, fit: fit && p.free_mb >= room, checks }
+}

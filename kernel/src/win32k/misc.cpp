@@ -776,7 +776,7 @@ NTSYS(NtUserEnumDisplayDevices) {
     bool monitor = c.arg(0) && *gp<u16>(c.arg(0)) != 0;
     u32 cb = *gp<u32>(out);
     put_text(out + 4, monitor ? u"\\\\.\\DISPLAY1\\Monitor0" : u"\\\\.\\DISPLAY1", 32);
-    std::u16string adapter = u"PocketNT Display";
+    std::u16string adapter = u"Oriel Display";
     std::u16string device_id = u"ROOT\\DISPLAY";
     std::u16string device_key;
     if (!monitor && gpu_enabled()) {

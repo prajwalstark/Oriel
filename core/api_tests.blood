@@ -1,0 +1,43 @@
+namespace oriel.api
+
+fn ask(request: str) -> str {
+    let raw = std.bytes.of_str(request)
+    answer(raw.view_of()).to_str() ?? "not text"
+}
+
+test "each question has its answer" {
+    assert ask("version") == "1.0.0"
+    assert ask("clean\nsee https://x.y/z") == "see https://..."
+    assert ask("ended\n{\"code\":137,\"free_mb\":5000,\"ran_s\":5,\"desktop_seen\":true,\"sdk\":36,\"kills\":0,\"failed_starts\":0,\"gpu\":true}")
+        == "{\"cause\":\"killed\",\"level\":\"warning\",\"signal\":9,\"actions\":[\"phantom\",\"battery\",\"close_apps\"]}"
+    assert ask("history\n{\"sessions\":[],\"add\":[],\"now\":5}").contains("\"total\":0")
+    assert ask("retry\n{\"fails\":0,\"stalled_s\":0,\"online\":true,\"metered\":false,\"free_mb\":9,\"left_mb\":1,\"seed\":0}") == "{\"what\":\"again\",\"wait_ms\":2700}"
+    assert ask("settings.write\n{\"settings\":[{\"key\":\"theme\",\"kind\":\"int\",\"value\":\"1\"}]}").contains("oriel-settings")
+}
+
+test "questions that make no sense get an answer, too" {
+    for s in ["", "\n", "nonsense", "health", "health\n{", "ended\n{\"code\":\"x\"}", "settings.read\n[]", "retry\nnull"] {
+        assert ask(s).contains("\"error\"")
+    }
+}
+
+test "without room only the length comes back" {
+    let request = std.bytes.of_str("version")
+    let small: Vec<u8> = Vec.filled(3, 7)
+    assert call(request.view_of(), mut small.items.slice_mut(0, 3)) == -5
+    assert small[0] == 7
+    let enough: Vec<u8> = Vec.filled(5, 0)
+    assert call(request.view_of(), mut enough.items.slice_mut(0, 5)) == 5
+    assert enough[4] == '0'
+}
+
+test "no request brings it down" (seed: u64, mut random: std.Tape) {
+    let names = ["health", "ended", "history", "retry", "settings.read", "settings.write", "clean", "x"]
+    let parts = ["{", "}", "[", "]", "\"code\"", ":", ",", "1", "-9223372036854775808", "\"", "null", "true", "\\u0000", "\"sessions\""]
+    let s = std.bytes.Bytes.new()
+    s.push_str(names[random.pick(8)])
+    s.push_byte('\n')
+    let n = random.pick(20)
+    for _ in 0..n { s.push_str(parts[random.pick(14)]) }
+    let _ = answer(s.view_of())
+}

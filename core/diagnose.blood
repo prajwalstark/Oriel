@@ -1,0 +1,63 @@
+/// Why Windows ended, and what helps.
+namespace oriel.diagnose
+
+@derive(std.Json)
+pub struct End {
+    /// The exit code of the session's process, as a shell gives it: 128 and the signal for one that was killed. -1: not known.
+    pub code: i64
+    pub free_mb: i64
+    pub ran_s: i64
+    pub desktop_seen: bool
+    /// Android's API level.
+    pub sdk: i64
+    /// How often Android ended Windows in the last seven days, without this time.
+    pub kills: i64
+    /// How often Windows ended before its desktop came, one time after the other, without this time.
+    pub failed_starts: i64
+    pub gpu: bool
+}
+
+@derive(std.Json)
+pub struct Diagnosis {
+    pub cause: str
+    pub level: str
+    pub signal: i64
+    /// What the user can do, the most useful first.
+    pub actions: Vec<str>
+}
+
+pub const NO_SPACE_MB: i64 = 100
+
+const SIGKILL: i64 = 9
+const SIGSYS: i64 = 31
+
+pub fn ended(e: End) -> Diagnosis {
+    let signal: i64 = if e.code > 128 && e.code < 193 { e.code - 128 } else { 0 }
+    // Full storage has effects that look like anything else, so it comes first.
+    if e.free_mb < NO_SPACE_MB {
+        return Diagnosis { cause: "space", level: "error", signal, actions: ["free_space"] }
+    }
+    if signal == SIGKILL {
+        let often = e.kills >= 2
+        let actions: Vec<str> = []
+        // The limit on child processes came with Android 12, and its switch among the developer options with 14.
+        if e.sdk >= 31 { actions.push("phantom") }
+        actions.push("battery")
+        actions.push("close_apps")
+        return Diagnosis { cause: if often { "killed_often" } else { "killed" }, level: "warning", signal, actions }
+    }
+    if signal == SIGSYS {
+        return Diagnosis { cause: "forbidden", level: "error", signal, actions: ["report"] }
+    }
+    if signal > 0 || e.code == 127 {
+        let actions: Vec<str> = []
+        // A driver that crashes takes the start with it each time; without the GPU there is at least a desktop.
+        if e.gpu && !e.desktop_seen && e.failed_starts >= 1 { actions.push("gpu_off") }
+        actions.push("report")
+        return Diagnosis { cause: if signal > 0 { "crashed" } else { "fatal" }, level: "error", signal, actions }
+    }
+    if e.code == 0 && e.desktop_seen {
+        return Diagnosis { cause: "clean", level: "ok", signal, actions: [] }
+    }
+    Diagnosis { cause: "unknown", level: "warning", signal, actions: ["report"] }
+}

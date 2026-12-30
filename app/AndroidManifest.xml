@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.pocketnt.app"
-    android:versionCode="53"
-    android:versionName="0.3.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The id, the versions and the versions of Android come from oriel.properties, by Gradle or scripts/build_apk.sh. -->
 
-    <!-- It needs Android 10 (29); Older has what differs before 12. On older ones it can be installed to say so: OldAndroid. -->
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
     <uses-permission android:name="android.permission.CAPTURE_KEYBOARD" />
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- For the download of Windows: whether it costs money, and going on with the screen off. -->
@@ -33,6 +29,19 @@
         android:requestLegacyExternalStorage="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/App">
+        <!-- Where the app begins: whether Windows runs, how the phone is for it, and the settings. -->
+        <activity
+            android:name=".HomeActivity"
+            android:enabled="@bool/fits"
+            android:exported="true"
+            android:theme="@style/Home"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|smallestScreenSize|density|locale|layoutDirection"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".MainActivity"
             android:enabled="@bool/fits"
@@ -42,10 +51,6 @@
             android:resizeableActivity="true"
             android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|touchscreen|uiMode|smallestScreenSize|density|locale|layoutDirection"
             android:windowSoftInputMode="adjustResize|stateHidden">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <!-- Files other apps open with Windows, or give to it. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -87,13 +92,13 @@
             android:icon="@drawable/ic_start"
             android:label="@string/apps_title"
             android:launchMode="singleTask"
-            android:taskAffinity="com.pocketnt.app.apps"
+            android:taskAffinity="org.oriel.app.apps"
             android:theme="@style/Apps"
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <!-- The same among Android's apps, for who switches it on in the menu: ProgramActivity.listApps. -->
         <activity-alias
             android:name=".StartIcon"
-            android:targetActivity="com.pocketnt.app.AppsActivity"
+            android:targetActivity="org.oriel.app.AppsActivity"
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_start"
@@ -122,13 +127,13 @@
         </service>
         <provider
             android:name=".WindowsFiles"
-            android:authorities="com.pocketnt.app.files"
+            android:authorities="${applicationId}.files"
             android:exported="false"
             android:grantUriPermissions="true" />
         <!-- Drive C: in Android's file manager. Only the system can ask it, for what the user chose. -->
         <provider
             android:name=".WindowsDocuments"
-            android:authorities="com.pocketnt.app.documents"
+            android:authorities="${applicationId}.documents"
             android:enabled="@bool/fits"
             android:exported="true"
             android:grantUriPermissions="true"

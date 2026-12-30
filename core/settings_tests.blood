@@ -1,0 +1,33 @@
+namespace oriel.settings
+
+fn set(key: str, kind: str, value: str) -> Setting {
+    Setting { key: key.clone(), kind: kind.clone(), value: value.clone() }
+}
+
+test "what was written can be read, and is the same" {
+    let f = write([set("display_zoom", "bool", "false"), set("theme", "int", "2"), set("told of gpu", "int", "1")])
+    assert f.settings.len() == 2 && f.settings[0].key == "theme"
+    let text = std.json.encode(f)
+    let back = read(std.json.decode<File>(text)?)
+    assert back.problem == "" && back.dropped.is_empty() && back.settings.len() == 2
+    assert back.settings[1].value == "false"
+}
+
+test "values out of range, of another kind, or unknown are dropped, the others stay" {
+    let r = read(File { format: "oriel-settings", version: 1, settings: [
+        set("theme", "int", "3"), set("theme", "bool", "true"), set("display_scale_percent", "int", "150"),
+        set("display_zoom", "bool", "yes"), set("gpu off", "bool", "true"), set("lies", "int", "1x"),
+    ] })
+    assert r.settings.len() == 1 && r.settings[0].value == "150"
+    assert r.dropped.len() == 5
+}
+
+test "files of something else, or of a later version" {
+    assert read(File { format: "other", version: 1, settings: [] }).problem == "format"
+    assert read(File { format: "oriel-settings", version: 2, settings: [] }).problem == "version"
+}
+
+test "no key has two rules" {
+    let seen = Set.new<str>()
+    for k in keys() { assert seen.insert(k.clone()) }
+}

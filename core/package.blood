@@ -1,0 +1,8 @@
+/// The part of Oriel that decides things: what is wrong, what helps, what a report may say, when to try again.
+/// It has no access to files, the network or the clock (`caps: []`): the app asks, and gets an answer.
+Package {
+    name: "oriel"
+    version: "1.0.0"
+    caps: []
+    ffi: Ffi { symbols: ["oriel_*"] }
+}

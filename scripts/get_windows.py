@@ -11,7 +11,7 @@ import re
 import subprocess
 import sys
 
-SOURCE = pathlib.Path(__file__).resolve().parent.parent / "app/src/com/pocketnt/app/WindowsImage.java"
+SOURCE = pathlib.Path(__file__).resolve().parent.parent / "app/src/org/oriel/app/WindowsImage.java"
 
 language, out = sys.argv[1:]
 text = SOURCE.read_text(encoding="utf-8")

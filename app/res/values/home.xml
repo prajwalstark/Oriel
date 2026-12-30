@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen. -->
+<resources>
+    <string name="nav_home">Home</string>
+    <string name="nav_sessions">Sessions</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="state_none">Windows isn\'t installed yet</string>
+    <string name="state_none_about">Setup downloads Windows 11 for Arm from Microsoft and installs it on this phone. You need your own Windows license.</string>
+    <string name="state_off">Windows is off</string>
+    <string name="state_off_about">The first start takes a little longer.</string>
+    <string name="state_off_usual">It usually starts in about %1$d seconds.</string>
+    <string name="state_starting">Windows is starting</string>
+    <string name="state_starting_about">You can leave this screen. It keeps starting.</string>
+    <string name="state_on">Windows is running</string>
+    <string name="state_asleep">Windows is asleep</string>
+    <string name="state_just">Started just now</string>
+    <string name="state_since">Running for %1$s</string>
+    <plurals name="state_windows">
+        <item quantity="one">%1$d window open</item>
+        <item quantity="other">%1$d windows open</item>
+    </plurals>
+    <string name="do_setup">Set up Windows</string>
+    <string name="do_start">Start Windows</string>
+    <string name="do_open">Open desktop</string>
+    <string name="do_stop">Shut down</string>
+    <string name="stop_title">Shut down Windows?</string>
+    <string name="stop_about">Programs close without asking to save. To let them ask, shut down from Start inside Windows instead.</string>
+
+    <string name="home_open">Open windows</string>
+    <string name="home_programs">Programs</string>
+    <string name="home_phone">This phone</string>
+    <string name="home_storage">Storage</string>
+    <string name="programs_none">No programs listed yet</string>
+    <string name="programs_all">All programs</string>
+    <string name="programs_get_about">Browsers, editors, players and more</string>
+    <string name="storage_taken">%1$s used by Oriel and Windows</string>
+    <string name="storage_free">%1$s free</string>
+    <string name="clean_short">Removes temporary files and browser caches</string>
+
+    <string name="check_system">Android version and processor</string>
+    <string name="check_system_fits">Android %1$s on a 64-bit Arm processor</string>
+    <string name="check_system_old">Windows needs Android 10 or later.</string>
+    <string name="check_system_processor">Windows needs a 64-bit Arm processor. This device has another kind.</string>
+    <string name="check_space">Free space</string>
+    <string name="check_space_enough">%1$s free</string>
+    <string name="check_space_low">Only %1$s left. Windows may stop when it runs out.</string>
+    <string name="check_space_full">Only %1$s left. Windows can\'t run like this.</string>
+    <string name="check_space_needs">Setup needs %1$s. Free up some space, then come back.</string>
+    <string name="check_memory">Memory</string>
+    <string name="check_memory_little">%1$s. Large programs may close by themselves.</string>
+    <string name="check_gpu">Graphics</string>
+    <string name="check_gpu_draws">The phone\'s GPU draws Direct3D 11 and OpenGL.</string>
+    <string name="check_gpu_off">The GPU is turned off, so the processor draws. This is slower.</string>
+    <string name="check_gpu_unfit">This GPU or its driver doesn\'t fit, so the processor draws. This is slower.</string>
+    <string name="check_gpu_unknown">Checked before Windows first starts</string>
+    <string name="check_background">Running in the background</string>
+    <plurals name="check_background_killed">
+        <item quantity="one">Android ended Windows once in the last week.</item>
+        <item quantity="other">Android ended Windows %1$d times in the last week.</item>
+    </plurals>
+    <string name="check_background_restricted">Android may end Windows to save battery. Set battery use to unrestricted to prevent this.</string>
+    <string name="check_background_free">Android lets Windows keep running.</string>
+    <string name="check_notifications">Notifications</string>
+    <string name="check_notifications_on">On. One is shown while Windows runs.</string>
+    <string name="check_notifications_off">Off. You won\'t see that Windows is running in the background.</string>
+    <string name="check_files">Phone files in Windows</string>
+    <string name="check_files_on">Your phone\'s storage is drive D: in Windows.</string>
+    <string name="check_files_off">Allow access to see your phone\'s storage as drive D:.</string>
+    <string name="checks_less">Show less</string>
+    <plurals name="checks_fine">
+        <item quantity="one">%1$d check passed</item>
+        <item quantity="other">%1$d checks passed</item>
+    </plurals>
+
+    <string name="fix_space">Free up</string>
+    <string name="fix_settings">Settings</string>
+    <string name="fix_gpu_on">Turn on</string>
+    <string name="fix_gpu_off">Turn off the GPU</string>
+    <string name="fix_report">Report</string>
+    <string name="fix_no_page">This phone has no app or settings page for that.</string>
+
+    <string name="fact_sessions">sessions kept</string>
+    <string name="fact_start">usual start</string>
+    <string name="fact_stops">unexpected stops this week</string>
+    <string name="sessions_none">No sessions yet</string>
+    <string name="sessions_none_about">Each time Windows stops, this page says when, for how long it ran and why it ended.</string>
+    <string name="sessions_no_core">A part of the app is missing, so sessions aren\'t recorded. Installing the app again may fix this.</string>
+    <string name="sessions_more">Details</string>
+    <string name="sessions_forget">Clear history</string>
+    <string name="sessions_forget_about">This removes the list of sessions. Windows and your files stay.</string>
+    <string name="cause_clean">Shut down normally</string>
+    <string name="cause_space">Stopped: storage was full</string>
+    <string name="cause_killed">Ended by Android</string>
+    <string name="cause_forbidden">Stopped: Android blocked a system call</string>
+    <string name="cause_crashed">Crashed</string>
+    <string name="cause_fatal">Stopped because of an error</string>
+    <string name="cause_unknown">Stopped, reason unknown</string>
+    <string name="span_seconds">%1$d s</string>
+    <string name="span_minutes">%1$d min</string>
+    <string name="span_hours">%1$d h %2$d min</string>
+
+    <string name="log_short">What the last session wrote down</string>
+    <string name="log_keys">Important</string>
+    <string name="log_all">Everything</string>
+    <string name="log_loading">Reading the log</string>
+    <string name="log_nothing">Nothing here for the last session.</string>
+    <string name="report_short">File names, web, mail and network addresses are taken out</string>
+    <string name="report_save">Save</string>
+    <string name="report_saved">The report is a text file on your phone:\n\n%1$s</string>
+
+    <string name="set_look">Appearance</string>
+    <string name="set_windows">Windows</string>
+    <string name="set_keep">Backup and repair</string>
+    <string name="set_app">App</string>
+    <string name="set_display_about">Scale, resolution, shape and orientation</string>
+    <string name="set_features_about">Which Windows services start</string>
+    <string name="set_at_once">Open the desktop at once</string>
+    <string name="set_at_once_about">Skips this screen when you open the app</string>
+    <string name="set_gpu">Use the GPU</string>
+    <string name="set_gpu_about">Turn this off if programs look wrong or Windows crashes while it starts</string>
+    <string name="set_export">Export settings</string>
+    <string name="set_export_about">Saves the app\'s settings to a file</string>
+    <string name="set_import">Import settings</string>
+    <string name="set_import_about">Takes settings from such a file</string>
+    <string name="set_again_about">Keeps your personal folders. Programs and Windows settings are removed.</string>
+    <string name="set_exported">Settings exported</string>
+    <plurals name="set_imported">
+        <item quantity="one">%1$d setting imported</item>
+        <item quantity="other">%1$d settings imported</item>
+    </plurals>
+    <string name="set_not_ours">That file has no Oriel settings in it.</string>
+    <string name="set_failed">The file couldn\'t be read or written. Try another folder.</string>
+
+    <string name="lost_try_without_gpu">Windows has now stopped more than once before its desktop appeared. Starting without the phone\'s GPU often helps.</string>
+    <string name="lost_without_gpu">Start without the GPU</string>
+    <string name="about_engine">Based on PocketNT</string>
+    <string name="about_engine_by">The engine that runs Windows programs, by Everett and contributors. GPL-3.0, changed for Oriel.</string>
+    <string name="kept_explained">Every Windows program is a process of this app. Android 12 and later allow about 32 of these for all apps together, and end them without warning when there are more or when memory runs short. Browsers alone use ten or more.\n\nClosing other apps and opening fewer programs and tabs helps. So does letting this app use the battery without restrictions.</string>
+    <string name="kept_command">Android 12L and 13 have no switch for this limit. A computer with adb can turn it off once, with this command:</string>
+    <string name="kept_copy">Copy the command</string>
+</resources>

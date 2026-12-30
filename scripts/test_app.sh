@@ -5,12 +5,12 @@
 #   scripts/test_app.sh               build, install, run all
 #   NO_BUILD=1 scripts/test_app.sh
 #
-# It is a build for development with a name of its own, com.pocketnt.app.test, so the usual app is left alone. Install
+# It is a build for development with a name of its own, org.oriel.app.test, so the usual app is left alone. Install
 # Windows in it once, by hand; it stays. The screen has to be on and unlocked.
 set -uo pipefail  # so no grep -q below: what it leaves unread is an error
 cd "$(dirname "$0")/.."
-ID=${POCKETNT_APP_ID:-com.pocketnt.app.test}
-MAIN=$ID/com.pocketnt.app.MainActivity
+ID=${POCKETNT_APP_ID:-org.oriel.app.test}
+MAIN=$ID/org.oriel.app.MainActivity
 
 if [ "${NO_BUILD:-0}" != 1 ]; then
     POCKETNT_APP_ID=$ID ./scripts/build_apk.sh >/dev/null || exit 1

@@ -1,7 +1,7 @@
 format: 32 bits, depth 24, stencil 8, two buffers, a driver's
 set: 1, get: 1
 context: 1, current: 1
-vendor: PocketNT
+vendor: Oriel
 wgl extensions: WGL_ARB_extensions_string WGL_EXT_extensions_string WGL_ARB_pixel_format WGL_ARB_create_context WGL_ARB_create_context_profile WGL_EXT_swap_control
 viewport: 0 0 200 100
 cleared: ff8000ff

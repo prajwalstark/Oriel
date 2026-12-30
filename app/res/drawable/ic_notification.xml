@@ -1,4 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The oriel in one colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M4,4h7v7h-7z M13,4h7v7h-7z M4,13h7v7h-7z M13,13h7v7h-7z" />
+    <group android:scaleX="0.115" android:scaleY="0.115" android:translateX="0.5" android:translateY="2.2">
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M54,10H146L166,26H34zM22,32L64,26H136L178,32V118L136,130H64L22,118zM28,38V62.6L62,60V33zM28,65.6V113.5L62,123V63.4zM69,33V60H98.2V33zM101.8,33V60H131V33zM69,63.4V123H98.2V63.4zM101.8,63.4V123H131V63.4zM138,33V60L172,62.6V38zM138,63.4V123L172,113.5V65.6zM16,121L62,134H138L184,121V125L138,139H62L16,125zM58,142H142L118,157H82z" />
+    </group>
 </vector>

@@ -58,7 +58,7 @@ bool is_removed(const std::u16string& id) {
 struct Found {
     std::u16string kind;  // ROOT\\kind is what programs know it by, or this itself with a \\ in it
     const char16_t *cls, *class_name;
-    std::u16string name, friendly, maker = u"PocketNT", instance;  // instance: its number if it has none
+    std::u16string name, friendly, maker = u"Oriel", instance;  // instance: its number if it has none
     u32 index = 0;  // of one that comes and goes, so that the others keep their numbers
     std::u16string parent = kRoot;
 };
@@ -73,7 +73,7 @@ std::vector<ListedDevice> find_devices() {
         d.values = {{u"HardwareID", hardware}, {u"DeviceDesc", f.name}, {u"ClassGUID", f.cls}, {u"Class", f.class_name}, {u"Driver", d.driver_key}};
         if (!f.maker.empty()) d.values.push_back({u"Mfg", f.maker});
         if (!f.friendly.empty()) d.values.push_back({u"FriendlyName", f.friendly});
-        d.driver = {{u"DriverDesc", f.friendly.empty() ? f.name : f.friendly}, {u"ProviderName", u"PocketNT"}};
+        d.driver = {{u"DriverDesc", f.friendly.empty() ? f.name : f.friendly}, {u"ProviderName", u"Oriel"}};
         all.push_back(std::move(d));
         return all.back();
     };
@@ -83,7 +83,7 @@ std::vector<ListedDevice> find_devices() {
     for (u32 i = 0; i < g_config.cpus; ++i) add({u"PROCESSOR", kProcessor, u"Processor", u"ARM64 Processor", widen(cpu.name), widen(cpu.vendor)});
     // The names that Direct3D has for the adapter, and EnumDisplayDevices.
     const auto [adapter, id] = win32k::dxgk::shown_adapter();
-    ListedDevice& disp = add({id, kDisplay, u"Display", adapter, u"", u"PocketNT"});
+    ListedDevice& disp = add({id, kDisplay, u"Display", adapter, u"", u"Oriel"});
     disp.values[0].second += u'\0' + std::u16string(u"ROOT\\DISPLAY");
     const std::u16string drv_ver = u"10." + widen(std::to_string(g_config.build)) + u".1.0";
     disp.driver.push_back({u"DriverVersion", drv_ver});
@@ -93,8 +93,8 @@ std::vector<ListedDevice> find_devices() {
         char id_buf[96];
         std::snprintf(id_buf, sizeof id_buf, "PCI\\VEN_%04X&DEV_%04X&SUBSYS_00000000&REV_00",
                       hw.valid ? hw.vendor_id : 0x1010u, hw.valid ? hw.device_id : 0x4E54u);
-        const std::u16string bios = hw.valid ? u"PocketNT Vulkan " + widen(hw.driver_name + (hw.driver_info.empty() ? "" : " " + hw.driver_info))
-                                             : std::u16string(u"PocketNT");
+        const std::u16string bios = hw.valid ? u"Oriel Vulkan " + widen(hw.driver_name + (hw.driver_info.empty() ? "" : " " + hw.driver_info))
+                                             : std::u16string(u"Oriel");
         disp.values.push_back({u"LocationInformation", u"PCI bus 0, device 0, function 0"});
         disp.driver.push_back({u"MatchingDeviceId", widen(id_buf)});
         disp.driver.push_back({u"HardwareInformation.AdapterString", adapter});
@@ -105,7 +105,7 @@ std::vector<ListedDevice> find_devices() {
     add({u"DISK", kDisk, u"DiskDrive", u"Disk drive", u"Android Storage"});  // as nt/volume.cpp says
     for (const Interface& i : interfaces())
         if (i.type == 6 || i.type == 71 || i.type == 243)
-            add({u"NET", kNet, u"Net", interface_description(i), u"", u"PocketNT", upcase(widen(i.name)), i.index}).driver.push_back({u"NetCfgInstanceId", i.guid});
+            add({u"NET", kNet, u"Net", interface_description(i), u"", u"Oriel", upcase(widen(i.name)), i.index}).driver.push_back({u"NetCfgInstanceId", i.guid});
     add({u"MEDIA", kMedia, u"MEDIA", u"Android audio"});
     const u32 pads = pads_there();  // once: one that goes meanwhile leaves no half behind
     for (int k = 0; pads >> k / 2; ++k) {  // game controllers are two devices each

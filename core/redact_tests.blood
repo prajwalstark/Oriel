@@ -1,0 +1,60 @@
+namespace oriel.redact
+
+fn cleaned(s: str) -> str {
+    let raw = std.bytes.of_str(s)
+    clean(raw.view_of()).to_str() ?? "not text"
+}
+
+test "web addresses keep only their kind" {
+    assert cleaned("get https://example.com/a?b=c now") == "get https://... now"
+    assert cleaned("\"HTTP://x\" and ftp://y") == "\"HTTP://...\" and ftp://..."
+    assert cleaned("https") == "https"
+}
+
+test "mail addresses go, other uses of @ stay" {
+    assert cleaned("from jane.doe+x@mail.example.org: hi") == "from ...@...: hi"
+    assert cleaned("socket @pocketnt.12.3") == "socket @pocketnt.12.3"
+    assert cleaned("a@b") == "a@b"
+}
+
+test "the user's own files are not named" {
+    assert cleaned("open C:\\Users\\user\\Documents\\tax 2026.pdf\nnext") == "open C:\\Users\\user\\Documents/...\nnext"
+    assert cleaned("\"C:/users/USER/desktop/x.txt\" ok") == "\"C:/users/USER/desktop/...\" ok"
+    assert cleaned("C:\\Users\\user\\AppData\\Local\\Temp") == "C:\\Users\\user\\AppData\\Local\\Temp"
+    assert cleaned("D:\\Photos\\me.jpg") == "D:/..."
+    assert cleaned("and:/x") == "and:/x"
+}
+
+test "the phone's storage and memory cards" {
+    assert cleaned("/storage/emulated/0/DCIM/a.jpg") == "/storage/emulated/0/..."
+    assert cleaned("/sdcard/x|y") == "/sdcard/...|y"
+    assert cleaned("/storage/1A2B-3C4D/Music/song.mp3") == "/storage/1A2B-3C4D/..."
+    assert cleaned("/storage/emulated/0") == "/storage/emulated/0"
+}
+
+test "network addresses go, versions stay" {
+    assert cleaned("connect 192.168.1.20:443") == "connect x.x.x.x:443"
+    assert cleaned("bind 127.0.0.1:80 0.0.0.0") == "bind 127.0.0.1:80 0.0.0.0"
+    assert cleaned("build 10.0.26300.10251") == "build 10.0.26300.10251"
+    assert cleaned("version 0.3.5, 1.2.3.4.5") == "version 0.3.5, 1.2.3.4.5"
+    assert cleaned("file 6.1.760.16 of 10.0.0.255") == "file 6.1.760.16 of x.x.x.x"
+}
+
+test "text in other alphabets comes through whole" {
+    assert cleaned("żółć 図 https://例え.jp ok") == "żółć 図 https://... ok"
+}
+
+const PIECES: [str; 16] = [
+    "https://", "a@b.cd", "@", ".", "C:\\Users\\user\\Music\\", "D:\\", "/sdcard/", "/storage/emulated/0/",
+    "10.1.2.3", "1.", "x y", "\n", "\"", "|", "é", "/storage/1A2B-3C4D/",
+]
+
+test "cleaning twice is cleaning once, and never breaks the text" (seed: u64, mut random: std.Tape) {
+    let s = std.bytes.Bytes.new()
+    let n = random.pick(24)
+    for _ in 0..n { s.push_str(PIECES[random.pick(16)]) }
+    let once = clean(s.view_of())
+    let twice = clean(once.view_of())
+    assert once.view_of() == twice.view_of()
+    assert std.bytes.is_valid_utf8(once.view_of())
+}

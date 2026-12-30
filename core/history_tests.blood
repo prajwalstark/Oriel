@@ -1,0 +1,37 @@
+namespace oriel.history
+
+const NOW: i64 = 1_800_000_000
+
+fn session(ago_s: i64, start_ms: i64, cause: str) -> Session {
+    Session { at: NOW - ago_s, ran_s: 60, start_ms, cause: cause.clone(), code: 0 }
+}
+
+test "the latest is first, and old ones make room" {
+    let h = History { sessions: [], total: 0, total_s: 0, kills_week: 0, crashes_week: 0, failed_starts: 0, usual_start_ms: 0 }
+    for i in 0i64..60 {
+        let one = Session { at: NOW + i, ran_s: 10, start_ms: 1000, cause: "clean", code: 0 }
+        h = add(Add { sessions: h.sessions.clone(), add: [move one], now: NOW + i })
+    }
+    assert h.total == 50 && h.total_s == 500
+    assert h.sessions[0].at == NOW + 59 && h.sessions[49].at == NOW + 10
+}
+
+test "a week, and no longer" {
+    let h = add(Add { sessions: [session(10, 900, "killed"), session(604800, 900, "crashed"), session(604801, 900, "killed")], add: [], now: NOW })
+    assert h.kills_week == 1 && h.crashes_week == 1
+}
+
+test "starts that failed in a row end at the last desktop" {
+    let h = add(Add { sessions: [session(1, 0, "crashed"), session(2, 0, "fatal"), session(3, 800, "crashed"), session(4, 0, "crashed")], add: [], now: NOW })
+    assert h.failed_starts == 2
+}
+
+test "the usual start is the one in the middle" {
+    let h = add(Add { sessions: [session(1, 90000, "clean"), session(2, 4000, "clean"), session(3, 0, "crashed"), session(4, 5000, "clean")], add: [], now: NOW })
+    assert h.usual_start_ms == 5000
+}
+
+test "what cannot be true is left out" {
+    let bad: Vec<Session> = [session(-200000, 1, "clean"), Session { ran_s: -1, ..session(5, 1, "clean") }, session(5, 1, "")]
+    assert add(Add { sessions: bad, add: [], now: NOW }).total == 0
+}

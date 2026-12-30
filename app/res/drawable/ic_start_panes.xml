@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Start button of PocketNT's taskbar (shell/taskbar.cpp): four panes. -->
+<!-- The oriel in one colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M35,33h16a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-16a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2zM57,33h16a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-16a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2zM35,55h16a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-16a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2zM57,55h16a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-16a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="33" android:startY="33" android:endX="75" android:endY="75"
-                android:startColor="#6FDCFF" android:endColor="#0A6FD6" />
-        </aapt:attr>
-    </path>
+    <group android:scaleX="0.29" android:scaleY="0.29" android:translateX="25" android:translateY="30">
+        <path android:fillColor="#0B6B5D" android:fillType="evenOdd" android:pathData="M54,10H146L166,26H34zM22,32L64,26H136L178,32V118L136,130H64L22,118zM28,38V62.6L62,60V33zM28,65.6V113.5L62,123V63.4zM69,33V60H98.2V33zM101.8,33V60H131V33zM69,63.4V123H98.2V63.4zM101.8,63.4V123H131V63.4zM138,33V60L172,62.6V38zM138,63.4V123L172,113.5V65.6zM16,121L62,134H138L184,121V125L138,139H62L16,125zM58,142H142L118,157H82z" />
+    </group>
 </vector>
