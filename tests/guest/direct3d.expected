@@ -1,0 +1,12 @@
+Direct3D 12: client area 320x240
+  30 frames; read back ff0080ff ffff0000 ff00ff00
+  pixel 80,60 is 0080ff
+  pixel 240,60 is ff0000
+  pixel 80,180 is 00ff00
+Direct3D 9: client area 320x240
+  read back ff8000 0000ff 00ff00
+  pixel 80,60 is 0080ff
+  pixel 240,60 is ff0000
+  pixel 80,180 is 00ff00
+exit code 0
+[exit 0]

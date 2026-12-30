@@ -1,0 +1,19 @@
+spinning: stands still 1, goes on 1, counts 0 1 2 1
+spinning: ended 0 with 5
+calling: stands still 1, goes on 1, counts 0 1 2 1
+calling: ended 0 with 5
+waiting: context 1, in ntdll 1
+waiting: ended 0 with 6
+priority class: 20 40 4000 20
+redirected: set 1, ran 1, ended 0 with 7
+new: context 1, starts at its routine 1
+new: ended 0
+section bitmap: 1, pixel 010203, before it 0
+section bitmap: written pixel 4080c0
+large stack: 1
+remote open resume: ok 1, prev 1, ended 0 with 42
+remote process resume: ok 1, status 0, ended 0 with 42
+started with class 40
+started with class 40
+started with class 20
+[exit 0]

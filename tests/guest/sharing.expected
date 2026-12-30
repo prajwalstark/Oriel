@@ -1,0 +1,30 @@
+size: 10
+size: 10
+lookup error: 2
+lookup error: 3
+read, both share reading: 0
+read, the first shares nothing: 32
+read, the second shares nothing: 32
+write to one that shares reading: 32
+read one that is written to, without sharing that: 32
+read one that is written to: 0
+attributes of one that shares nothing: 0
+delete access without sharing it: 32
+in another process: 32
+in another process, closed: 0
+a duplicate is left: 32
+lock all of it: 1
+read next to the lock: 0
+delete while it is open: 32, there
+downgrade lock: 1 0 1 0 1, upgrade denied: 1
+delete while it is mapped: 5, there
+replace while it is mapped: 5
+replace: 0
+write to a running program: 32
+delete a running program: 5
+flush a view: 1, private memory: 0
+the file has 'abc345678!'
+a page to copy: 1, was 2, this view has 'X', the other 'a', the file 'a'
+delete at last: 0, gone
+flush code in a child: 1
+[exit 0]

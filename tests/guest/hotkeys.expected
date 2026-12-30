@@ -1,0 +1,30 @@
+register: 1 1
+thread: 1
+again: 0, error 1409
+sent 4: 12 9 
+hot key 1: modifiers 1, key 9
+sent 4: 5b 45 
+hot key 2: modifiers 8, key 45
+sent 6: 11 10 4b 
+hot key 3 for the thread
+sent 2: 41 
+character a
+sent 4: 10 42 
+character B
+unregister: 1 0
+sent 4: 5b 45 
+character e
+sent 3
+click at 50, 20
+shell hook: 1
+shell: created
+shell: activated
+shell: redraw
+shell: flash
+sent 2: 5b 
+shell: task list
+sent 4: 11 1b 
+shell: task list
+shell: destroyed
+after its window: 1
+[exit 0]

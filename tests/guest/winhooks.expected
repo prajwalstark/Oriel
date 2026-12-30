@@ -1,0 +1,52 @@
+cbt: create HookTest 'One' 300x200
+the older one, too
+window: nccreate
+cbt: activate
+cbt: setfocus
+cbt: minmax
+cbt: minmax
+refused 3
+made: 0
+refused 4
+destroyed: 0
+again: 0, error 1404
+ansi: 'Three'
+before: 2 3
+after: result 5
+sent: 5
+sent: 9
+got: 5, left
+got: 5, removed
+window: 7
+filtered: 0 0
+window: nccreate
+other thread: 1
+bad: 0, error 1426
+pump hook: 1
+pump: wait 1
+pump: peek 1
+pump: get 1
+message 5, 6
+pump: peek 0
+unhooked: 1
+ll: down vk 41 injected 1 extra 1234
+ll: up vk 41 injected 1 extra 1234
+ll: down vk 42 injected 1 extra 0
+ll: up vk 42 injected 1 extra 0
+key: down 41
+key: up 41
+hot key C: 1
+ll: down vk 42 injected 1 extra 0
+ll: up vk 42 injected 1 extra 0
+hot key B: 0
+mouse hook: 0, message 200, data 0, flags 1, extra 77
+mouse hook: 0, message 201, data 0, flags 1, extra 77
+mouse hook: 0, message 202, data 0, flags 1, extra 77
+mouse hook: 0, message 20a, data -120, flags 1, extra 77
+passed: moved 3, down 1, up 1, wheel 1, held 0
+mouse hook: 0, message 200, data 0, flags 1, extra 77
+mouse hook: 0, message 201, data 0, flags 1, extra 77
+mouse hook: 0, message 202, data 0, flags 1, extra 77
+mouse hook: 0, message 20a, data -120, flags 1, extra 77
+kept: moved 0, down 0, up 0, wheel 0, held 0
+[exit 0]

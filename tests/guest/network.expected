@@ -1,0 +1,9 @@
+nslookup 0
+ping 0
+ping nobody 1
+http 200
+https 200
+expired certificate 35
+netstat 0
+.NET 200
+[exit 0]

@@ -1,0 +1,43 @@
+system 192, device 192 x 192
+awareness 1
+screen 2560 x 1600
+caption 46: 23 29 35 46 69
+scroll bar 34: 17 21 26 34 51
+icon 64: 32 40 48 64 96
+small icon 32: 16 20 24 32 48
+menu 40: 20 25 30 40 60
+border 1: 1 1 1 1 1
+message font at 0: -24
+message font at 96: -12
+message font at 144: -18
+message font at 192: -24
+dialog units 16 x 32
+font of the user interface: 26 to 34 high
+window 192
+monitor 2560 x 1600
+overlapped: -13,-59,13,13 as created
+caption: -13,-59,13,13 as created
+dialog: -13,-59,13,13 as created
+tool window: -13,-59,13,13 as created
+dialog frame: -3,-3,3,3 as created
+sizing only: -12,-12,12,12 as created
+border: -1,-1,1,1 as created
+client edge: -2,-2,2,2 as created
+static edge: -1,-1,1,1 as created
+set awareness: 1
+awareness 2, system 192
+caption 46
+overlapped: -13,-59,13,13 as created
+caption: -13,-59,13,13 as created
+dialog: -13,-59,13,13 as created
+tool window: -13,-59,13,13 as created
+dialog frame: -3,-3,3,3 as created
+sizing only: -12,-12,12,12 as created
+border: -1,-1,1,1 as created
+client edge: -2,-2,2,2 as created
+static edge: -1,-1,1,1 as created
+user32: monitor 2560 x 1600, awareness 2, set once more: 0, error 5
+gone: 1
+loaded again: monitor 2560 x 1600, awareness 2, set once more: 0, error 5
+a new thread: monitor 2560 x 1600, awareness 2, set once more: 0, error 5
+[exit 0]

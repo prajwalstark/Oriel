@@ -1,0 +1,14 @@
+mix format: 48000 Hz, 2 channels, 32 bits
+WASAPI: ok
+position: 1.0 s
+waveOut: ok
+close: 0
+PlaySound: ok
+DirectSound: ok
+XAudio2: ok
+Media Foundation: ok
+waveIn: ok
+recorded: 16000 bytes
+volume: 0.50
+exit code 0
+[exit 0]

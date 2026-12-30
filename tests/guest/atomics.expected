@@ -1,0 +1,7 @@
+one by one: right
+four threads: added, compared, in pairs
+four threads that are stopped again and again: added, compared, in pairs
+where they were: in the program
+no access: 1 fault, at its address in the program, then 42
+read only: 1 fault, at its address in the program, then 42
+[exit 0]

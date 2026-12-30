@@ -1,0 +1,16 @@
+cpu name: present
+cpu vendor: present
+cpu identifier: valid
+brand string: matches
+id registers: consistent
+frequencies: consistent
+topology: consistent
+cpu sets: consistent
+caches: consistent
+memory: consistent
+storage: present
+smbios: consistent
+system identity: consistent
+dxgi adapter: present
+exit code 0
+[exit 0]

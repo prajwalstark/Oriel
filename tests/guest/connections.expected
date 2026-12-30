@@ -1,0 +1,20 @@
+AcceptEx waits: 1
+accepted: 1, here 16 1, there 16 1
+all of TCP: 0, listening 1, connected 2, of others 0
+connections: 0, listening 0, connected 2, of others 0
+listeners: 0, listening 1, connected 0, of others 0
+after the end: 0, listening 0, connected 0, of others 0
+closed in a wait: 0, listening 0, connected 0, of others 0
+then: connects 0, the port is free 1, still in the wait 1
+told of new addresses: 997, by now 258
+no longer: 1, 0
+adapters: 0, zones 1
+cards: any 1, with an address 1, the same again 1, loopback without 1
+list of devices: 0, 1
+devices for input: 1, first: 0, 259
+classes of devices end with 25
+online: any 1, connected 1, alike 1, used 1
+with data: second 0 6 second, first 258, then 0 3 one
+by an event: told 20, taken 20, nothing there 0
+disconnected: at once 0, 997, told 1, the read 1
+[exit 0]

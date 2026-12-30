@@ -1,0 +1,23 @@
+at first: nothing
+before 80000000
+a video plays: system display
+before 80000003
+it stopped: nothing
+not allowed: 0
+in a thread: display
+after the thread: nothing
+request ok
+made: nothing
+set 1 1
+set twice: display
+cleared 1
+cleared once: display
+cleared 1
+cleared twice: nothing
+set again: display
+closed: nothing
+it asked: yes
+another process: display
+after the process: nothing
+exit code 0
+[exit 0]

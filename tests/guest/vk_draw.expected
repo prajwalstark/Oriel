@@ -1,0 +1,30 @@
+device: 0
+queue: 1
+image: 0
+view: 0
+pass: 0
+pass with depth: -8
+frame: 0
+layout: 0
+vertex shader: 0
+fragment shader: 0
+pipeline: 0
+pipeline that blends: -8
+commands: 0
+drawn: 0
+mapped: 0
+mapped twice: 1
+picture copied: 0
+buffer copied: 0
+mapped: 0
+center: 255,0,0,255
+corner: 0,0,255,255
+above it: 0,0,255,255
+below it: 0,0,255,255
+right of the scissor: 0,0,255,255
+part, left: 255,0,0,255
+part, right: 0,0,255,255
+part, between rows: 7,7,7,7
+commands that are gone: 1
+done
+[exit 0]

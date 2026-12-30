@@ -1,0 +1,5 @@
+24 bits: 3 formats, bitmap 15, header of 40: 15, header of 124: 15
+32 bits, from the top: 3 formats, bitmap 15, header of 40: 15, header of 124: 15
+version 5: 3 formats, bitmap 15, header of 40: 15, header of 124: 15
+a bitmap: 3 formats, bitmap 15, header of 40: 15, header of 124: 15
+[exit 0]

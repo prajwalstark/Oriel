@@ -1,0 +1,26 @@
+.txt: opens
+.jpg: opens
+.png: opens
+.tif: opens
+.mp4: opens
+.mkv: opens
+.mp3: opens
+.wav: opens
+.pdf: opens
+.html: opens
+.log: opens
+.docx: opens
+ms-settings: opens
+mailto: opens
+https: opens
+AllProtocols: opens
+http by name: opens
+https by name: opens
+AllProtocols by name: opens
+this user's type: PntOwn, opens
+deleted: 1
+set: 1
+kept: 1, heard: 1
+put back: 1
+exit code 0
+[exit 0]

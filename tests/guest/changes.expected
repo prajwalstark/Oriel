@@ -1,0 +1,30 @@
+before: 258
+new directory: 1
+  action 1 new
+rename: 1
+  action 4 new
+  action 5 renamed
+remove: 1
+  action 2 renamed
+in a subdirectory: 1
+  action 1 sub\deep
+gone there: 1
+  action 2 sub\deep
+cancelled: 0 995
+first: 258
+write: 1
+then: 0
+next: 1
+quiet: 258
+deleted: 0
+write: 1
+attributes 22
+set: 1
+attributes 5
+write: -5
+delete: 0 5
+attributes 80
+time: 0
+delete: 1
+remove: 1
+[exit 0]

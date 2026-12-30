@@ -1,0 +1,8 @@
+fso True
+shell C:\Windows
+dict 1
+exec from child
+reg 7
+xml text
+missing 429
+[exit 0]

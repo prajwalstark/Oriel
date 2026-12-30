@@ -1,0 +1,4 @@
+icd negotiate: 0, version 5
+vulkan 1: yes
+gpu: named, limits right, queues yes
+[exit 0]

@@ -1,0 +1,18 @@
+keys that do not come back: 0
+41:1e 57:11 25:4b 0d:1c 10:2a a1:36 65:4c 7b:58 
+01e 'A' 1; 01d 'Ctrl' 4; 11d 'Right Ctrl' 10; 036 'Right Shift' 11; 236 'Shift' 5; 14b 'Left' 4; 04b 'Num 4' 5; 039 'Space' 5; 057 'F11' 3; 033 ',' 1; 153 'Delete' 6; 
+down vk 57 scan 11
+down vk 57 scan 11 again
+up   vk 57 scan 11
+down vk 25 scan 4b extended
+up   vk 25 scan 4b extended
+down vk 44 scan 20
+up   vk 44 scan 20
+down vk 28 scan 50 extended
+up   vk 28 scan 50 extended
+down vk 11 scan 1d extended
+up   vk 11 scan 1d extended
+down vk 10 scan 36
+up   vk 10 scan 36
+source of a message: 14 right, 0 wrong
+[exit 0]

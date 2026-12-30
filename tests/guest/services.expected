@@ -1,0 +1,5 @@
+SERVICE_NAME: rpcss 
+0
+        BINARY_PATH_NAME   : C:\Windows\system32\svchost.exe -k rpcss -p
+missing: 1060
+[exit 0]

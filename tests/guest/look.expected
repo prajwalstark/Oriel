@@ -1,0 +1,28 @@
+dialog units: 8 x 16
+overlapped: -8,-31,8,8 as created
+caption: -8,-31,8,8 as created
+dialog: -8,-31,8,8 as created
+tool window: -8,-31,8,8 as created
+dialog frame: -3,-3,3,3 as created
+sizing only: -7,-7,7,7 as created
+border: -1,-1,1,1 as created
+client edge: -2,-2,2,2 as created
+static edge: -1,-1,1,1 as created
+icon 32512: drawn, its copy too
+icon 32513: drawn, its copy too
+icon 32514: drawn, its copy too
+icon 32515: drawn, its copy too
+icon 32516: drawn, its copy too
+icon 32518: drawn, its copy too
+an icon without alpha, copied larger: the same shape
+arrow: there
+colour on colour: even, one of the pixels
+halftone: even, the average
+scrolled down: yes, rows 1 1 2 3 4 5, anew 0,0,4,1, the region too
+scrolled up: yes, rows 3 4 5 6 5 6, anew 0,4,4,6, the region too
+scrolled in a part: yes, rows 1 2 2 3 4 6, anew 0,1,4,2, the region too
+scrolled all out: yes, rows 1 2 3 4 5 6, anew 0,0,4,6, the region too
+squares in a rectangle: full, inside empty and empty
+squares in a rectangle: full, inside full and empty
+appended: one two three
+[exit 0]

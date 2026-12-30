@@ -1,0 +1,12 @@
+before: C:\Users\user, C:\Users\user, type 0
+loaded: C:\Users\user, C:\Users\user, type 0
+  its registry: yes
+unloaded: C:\Users\user, C:\Users\user, type 0
+  the person's own registry: there
+loaded: C:\Users\user, C:\Users\user, type 0
+  its registry: yes
+unloaded: C:\Users\user, C:\Users\user, type 0
+  the person's own registry: there
+temporary folders made: 0
+exit code 0
+[exit 0]
